@@ -1645,6 +1645,18 @@ MonoBehaviour:
     m_Localized: Kalite
     m_Metadata:
       m_Items: []
+  - m_Id: 30295933240467456
+    m_Localized: "G\xFCnl\xFCk \xF6d\xFCller"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30295933353713664
+    m_Localized: "{0}. G\xFCn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30295933353713665
+    m_Localized: "\u0130ndirim"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

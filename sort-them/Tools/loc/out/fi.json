@@ -390,5 +390,8 @@
   "ui.graphics": "Grafiikka",
   "ui.gfx.performance": "Suorituskyky",
   "ui.gfx.balanced": "Tasapaino",
-  "ui.gfx.quality": "Laatu"
+  "ui.gfx.quality": "Laatu",
+  "ui.daily.title": "Päivittäiset palkinnot",
+  "ui.daily.day": "Päivä {0}",
+  "ui.daily.sale": "Alennus"
 }

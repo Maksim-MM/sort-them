@@ -1615,6 +1615,18 @@ MonoBehaviour:
     m_Key: ui.gfx.quality
     m_Metadata:
       m_Items: []
+  - m_Id: 30295933240467456
+    m_Key: ui.daily.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30295933353713664
+    m_Key: ui.daily.day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30295933353713665
+    m_Key: ui.daily.sale
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items:
     - rid: 5306512629804826721

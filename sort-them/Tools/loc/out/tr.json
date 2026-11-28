@@ -395,5 +395,8 @@
   "ui.graphics": "Grafikler",
   "ui.gfx.performance": "Performans",
   "ui.gfx.balanced": "Dengeli",
-  "ui.gfx.quality": "Kalite"
+  "ui.gfx.quality": "Kalite",
+  "ui.daily.title": "Günlük ödüller",
+  "ui.daily.day": "{0}. Gün",
+  "ui.daily.sale": "İndirim"
 }

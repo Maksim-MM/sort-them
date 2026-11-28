@@ -1640,6 +1640,18 @@ MonoBehaviour:
     m_Localized: Qualidade
     m_Metadata:
       m_Items: []
+  - m_Id: 30295933240467456
+    m_Localized: "Recompensas di\xE1rias"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30295933353713664
+    m_Localized: Dia {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30295933353713665
+    m_Localized: Desconto
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

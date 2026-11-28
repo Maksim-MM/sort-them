@@ -390,5 +390,8 @@
   "ui.graphics": "Graphics",
   "ui.gfx.performance": "Prestaties",
   "ui.gfx.balanced": "Gebalanceerd",
-  "ui.gfx.quality": "Kwaliteit"
+  "ui.gfx.quality": "Kwaliteit",
+  "ui.daily.title": "Dagelijkse beloningen",
+  "ui.daily.day": "Dag {0}",
+  "ui.daily.sale": "Korting"
 }

@@ -1645,6 +1645,18 @@ MonoBehaviour:
     m_Localized: "Jako\u015B\u0107"
     m_Metadata:
       m_Items: []
+  - m_Id: 30295933240467456
+    m_Localized: Codzienne nagrody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30295933353713664
+    m_Localized: "Dzie\u0144 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30295933353713665
+    m_Localized: "Zni\u017Cka"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -395,5 +395,8 @@
   "ui.graphics": "Grafik",
   "ui.gfx.performance": "Leistung",
   "ui.gfx.balanced": "Ausgewogen",
-  "ui.gfx.quality": "Qualität"
+  "ui.gfx.quality": "Qualität",
+  "ui.daily.title": "Tägliche Belohnungen",
+  "ui.daily.day": "Tag {0}",
+  "ui.daily.sale": "Rabatt"
 }

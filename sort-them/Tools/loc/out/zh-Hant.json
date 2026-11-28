@@ -390,5 +390,8 @@
   "ui.graphics": "畫面",
   "ui.gfx.performance": "效能",
   "ui.gfx.balanced": "平衡",
-  "ui.gfx.quality": "品質"
+  "ui.gfx.quality": "品質",
+  "ui.daily.title": "每日獎勵",
+  "ui.daily.day": "第{0}天",
+  "ui.daily.sale": "折扣"
 }

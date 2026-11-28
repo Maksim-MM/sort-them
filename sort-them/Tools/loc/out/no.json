@@ -390,5 +390,8 @@
   "ui.graphics": "Grafikk",
   "ui.gfx.performance": "Ytelse",
   "ui.gfx.balanced": "Balansert",
-  "ui.gfx.quality": "Kvalitet"
+  "ui.gfx.quality": "Kvalitet",
+  "ui.daily.title": "Daglige belønninger",
+  "ui.daily.day": "Dag {0}",
+  "ui.daily.sale": "Rabatt"
 }

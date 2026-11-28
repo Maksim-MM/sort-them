@@ -390,5 +390,8 @@
   "ui.graphics": "Grafik",
   "ui.gfx.performance": "Prestanda",
   "ui.gfx.balanced": "Balanserad",
-  "ui.gfx.quality": "Kvalitet"
+  "ui.gfx.quality": "Kvalitet",
+  "ui.daily.title": "Dagliga belöningar",
+  "ui.daily.day": "Dag {0}",
+  "ui.daily.sale": "Rabatt"
 }

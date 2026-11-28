@@ -390,5 +390,8 @@
   "ui.graphics": "画面",
   "ui.gfx.performance": "性能",
   "ui.gfx.balanced": "平衡",
-  "ui.gfx.quality": "画质"
+  "ui.gfx.quality": "画质",
+  "ui.daily.title": "每日奖励",
+  "ui.daily.day": "第{0}天",
+  "ui.daily.sale": "折扣"
 }

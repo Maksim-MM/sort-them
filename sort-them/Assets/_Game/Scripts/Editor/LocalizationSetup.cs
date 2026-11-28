@@ -105,6 +105,9 @@ namespace SortThem.Editor
             LocUtil.Set("ui.vibration", "Вибрация", "Vibration");
             LocUtil.Set("ui.lightbar", "Световая панель", "Light Bar");
             LocUtil.Set("ui.graphics", "Графика", "Graphics");
+            LocUtil.Set("ui.daily.title", "Ежедневные награды", "Daily Rewards");
+            LocUtil.Set("ui.daily.day", "День {0}", "Day {0}");
+            LocUtil.Set("ui.daily.sale", "Скидка", "Sale");
             LocUtil.Set("ui.gfx.performance", "Производительность", "Performance");
             LocUtil.Set("ui.gfx.balanced", "Баланс", "Balanced");
             LocUtil.Set("ui.gfx.quality", "Качество", "Quality");

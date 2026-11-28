@@ -1640,6 +1640,18 @@ MonoBehaviour:
     m_Localized: Kvalitet
     m_Metadata:
       m_Items: []
+  - m_Id: 30295933240467456
+    m_Localized: "Dagliga bel\xF6ningar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30295933353713664
+    m_Localized: Dag {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30295933353713665
+    m_Localized: Rabatt
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

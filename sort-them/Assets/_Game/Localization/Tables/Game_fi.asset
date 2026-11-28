@@ -1641,6 +1641,18 @@ MonoBehaviour:
     m_Localized: Laatu
     m_Metadata:
       m_Items: []
+  - m_Id: 30295933240467456
+    m_Localized: "P\xE4ivitt\xE4iset palkinnot"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30295933353713664
+    m_Localized: "P\xE4iv\xE4 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30295933353713665
+    m_Localized: Alennus
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

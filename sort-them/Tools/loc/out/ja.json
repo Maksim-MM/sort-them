@@ -390,5 +390,8 @@
   "ui.graphics": "グラフィック",
   "ui.gfx.performance": "パフォーマンス",
   "ui.gfx.balanced": "バランス",
-  "ui.gfx.quality": "クオリティ"
+  "ui.gfx.quality": "クオリティ",
+  "ui.daily.title": "デイリー報酬",
+  "ui.daily.day": "{0}日目",
+  "ui.daily.sale": "セール"
 }

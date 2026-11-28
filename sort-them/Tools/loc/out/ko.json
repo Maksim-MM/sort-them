@@ -390,5 +390,8 @@
   "ui.graphics": "그래픽",
   "ui.gfx.performance": "성능",
   "ui.gfx.balanced": "균형",
-  "ui.gfx.quality": "품질"
+  "ui.gfx.quality": "품질",
+  "ui.daily.title": "일일 보상",
+  "ui.daily.day": "{0}일차",
+  "ui.daily.sale": "할인"
 }

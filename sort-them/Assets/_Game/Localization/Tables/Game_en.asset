@@ -1639,6 +1639,18 @@ MonoBehaviour:
     m_Localized: Quality
     m_Metadata:
       m_Items: []
+  - m_Id: 30295933240467456
+    m_Localized: Daily Rewards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30295933353713664
+    m_Localized: Day {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30295933353713665
+    m_Localized: Sale
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

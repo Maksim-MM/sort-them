@@ -390,5 +390,8 @@
   "ui.graphics": "Графіка",
   "ui.gfx.performance": "Продуктивність",
   "ui.gfx.balanced": "Баланс",
-  "ui.gfx.quality": "Якість"
+  "ui.gfx.quality": "Якість",
+  "ui.daily.title": "Щоденні нагороди",
+  "ui.daily.day": "День {0}",
+  "ui.daily.sale": "Знижка"
 }

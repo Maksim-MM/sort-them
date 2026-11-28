@@ -42,7 +42,11 @@ namespace SortThem
                 var cell = new DailyCell { Root = root, Border = root.GetComponent<Image>() };
                 cell.Day = UiFactory.Text(fill, "Day", (i + 1).ToString(), 20f, TextAlignmentOptions.Center, Color.white);
                 cell.Day.fontStyle = FontStyles.Bold;
-                UiFactory.Anchor(cell.Day.rectTransform, new Vector2(0f, 0.74f), Vector2.one, Vector2.zero, Vector2.zero);
+                cell.Day.enableAutoSizing = true;
+                cell.Day.fontSizeMin = 10f;
+                cell.Day.fontSizeMax = 20f;
+                cell.Day.textWrappingMode = TextWrappingModes.NoWrap;
+                UiFactory.Anchor(cell.Day.rectTransform, new Vector2(0f, 0.74f), Vector2.one, new Vector2(8f, 0f), new Vector2(-40f, 0f));
                 cell.Value = UiFactory.Text(fill, "Value", "", 34f, TextAlignmentOptions.Center, Color.white);
                 cell.Value.fontStyle = FontStyles.Bold;
                 cell.Value.enableAutoSizing = true;
@@ -58,7 +62,7 @@ namespace SortThem
                 cell.Tick = new GameObject("Tick", typeof(RectTransform));
                 var tick = (RectTransform)cell.Tick.transform;
                 tick.SetParent(fill, false);
-                UiFactory.Anchored(tick, new Vector2(1f, 1f), new Vector2(-6f, -6f), new Vector2(26f, 26f));
+                UiFactory.Anchored(tick, new Vector2(1f, 1f), new Vector2(-4f, -6f), new Vector2(26f, 26f));
                 var green = new Color(0.45f, 1f, 0.5f, 1f);
                 var shortBar = UiFactory.Image(tick, "Short", null, green, Image.Type.Simple);
                 UiFactory.Anchored(shortBar.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-5.5f, -3f), new Vector2(4f, 11f));
@@ -144,7 +148,8 @@ namespace SortThem
             int count = DailyRewards.Rewards.Length;
             int today = DailyRewards.Index;
             if (!claimable && today == 0) today = count;
-            _dailyTitle.text = (claimable ? today + 1 : today) + " / " + count;
+            string dayFormat = Loc.Get("ui.daily.day", "День {0}");
+            _dailyTitle.text = Loc.Get("ui.daily.title", "Ежедневные награды") + ": " + string.Format(dayFormat, claimable ? today + 1 : today) + " / " + count;
             _dailyButtonLabel.text = claimable ? Loc.Get("ctl.interact", "Взять") : Loc.Get("ui.close", "Закрыть");
             for (int i = 0; i < _dailyCells.Count; i++)
             {
@@ -156,6 +161,7 @@ namespace SortThem
                 cell.Border.color = done ? DailyDone : now ? ArcadeFocus : ArcadeNeon;
                 cell.Root.localScale = Vector3.one * (now ? 1.06f : 1f);
                 cell.Day.color = text;
+                cell.Day.text = string.Format(dayFormat, i + 1);
                 cell.Value.color = text;
                 cell.Note.color = text;
                 cell.Value.text = DailyValue(reward, done);
@@ -167,10 +173,10 @@ namespace SortThem
         {
             switch (reward.Kind)
             {
-                case DailyKind.Money: return "$" + reward.Amount;
-                case DailyKind.Spin: return "-100%";
-                case DailyKind.Discount: return "-" + DailyRewards.DiscountPercent + "%";
-                default: return revealed ? "$" + reward.Amount : "?";
+                case DailyKind.Money: return "+$" + reward.Amount;
+                case DailyKind.Spin: return "<size=45%>" + Loc.Get("ui.daily.sale", "Скидка") + "</size>\n100%";
+                case DailyKind.Discount: return "<size=45%>" + Loc.Get("ui.daily.sale", "Скидка") + "</size>\n" + DailyRewards.DiscountPercent + "%";
+                default: return "+$" + reward.Amount;
             }
         }
 
@@ -192,7 +198,7 @@ namespace SortThem
             if (gm == null || !DailyRewards.Claim(gm, out var reward)) return;
             Sfx.PlayUi(gm.Config.PurchaseClip);
             string note = DailyNote(reward, true);
-            Messages.Show(note.Length > 0 ? note + " · " + DailyValue(reward, true) : "+$" + reward.Amount);
+            Messages.Show(note.Length > 0 ? note + " · " + Loc.Get("ui.daily.sale", "Скидка") + " " + (reward.Kind == DailyKind.Spin ? 100 : DailyRewards.DiscountPercent) + "%" : "+$" + reward.Amount);
             RefreshTerminal();
             RefreshSlot();
             gm.Save.SaveNow("daily");
