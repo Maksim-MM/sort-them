@@ -36,6 +36,7 @@ namespace SortThem
         {
             public Vector3[] V, N;
             public ushort[] U, V2;
+            public sbyte[] W;
             public int[] T;
         }
 
@@ -274,7 +275,7 @@ namespace SortThem
                 float m20 = mat.m20, m21 = mat.m21, m22 = mat.m22, m23 = mat.m23 - origin.z;
                 var R = m.R; var G = m.G; var B = m.B;
                 int baseIndex = v;
-                var sv = src.V; var sn = src.N; var su = src.U; var sv2 = src.V2;
+                var sv = src.V; var sn = src.N; var su = src.U; var sv2 = src.V2; var sw = src.W;
                 for (int i = 0; i < sv.Length; i++, v++)
                 {
                     var a = sv[i];
@@ -290,7 +291,7 @@ namespace SortThem
                     if (pz < minZ) minZ = pz; if (pz > maxZ) maxZ = pz;
                     ref var o = ref _verts[v];
                     o.X = Half(px); o.Y = Half(py); o.Z = Half(pz); o.W = 0x3C00;
-                    o.NX = SNorm(nx); o.NY = SNorm(ny); o.NZ = SNorm(nz); o.NW = 0;
+                    o.NX = SNorm(nx); o.NY = SNorm(ny); o.NZ = SNorm(nz); o.NW = sw[i];
                     o.R = Ambient(R.x * nx + R.y * ny + R.z * nz + R.w);
                     o.G = Ambient(G.x * nx + G.y * ny + G.z * nz + G.w);
                     o.B = Ambient(B.x * nx + B.y * ny + B.z * nz + B.w);
@@ -354,6 +355,17 @@ namespace SortThem
                 s.U = new ushort[uv.Length];
                 s.V2 = new ushort[uv.Length];
                 for (int i = 0; i < uv.Length; i++) { s.U[i] = Half(uv[i].x); s.V2[i] = Half(uv[i].y); }
+                s.W = new sbyte[uv.Length];
+                if (mesh.GetVertexAttributeFormat(VertexAttribute.Normal) == VertexAttributeFormat.SNorm8 && mesh.GetVertexAttributeDimension(VertexAttribute.Normal) == 4)
+                {
+                    int stream = mesh.GetVertexAttributeStream(VertexAttribute.Normal);
+                    int stride = mesh.GetVertexBufferStride(stream), offset = mesh.GetVertexAttributeOffset(VertexAttribute.Normal) + 3;
+                    using (var data = Mesh.AcquireReadOnlyMeshData(mesh))
+                    {
+                        var raw = data[0].GetVertexData<byte>(stream);
+                        for (int i = 0; i < s.W.Length; i++) s.W[i] = (sbyte)raw[i * stride + offset];
+                    }
+                }
             }
             _sources[mesh] = s;
             return s;

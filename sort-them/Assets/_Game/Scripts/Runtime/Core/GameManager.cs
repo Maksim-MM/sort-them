@@ -93,9 +93,22 @@ namespace SortThem
                 UnityEngine.Physics.defaultSolverIterations = Config.MobileSolverIterations;
             }
             else Time.maximumDeltaTime = Config.DesktopMaxStep;
+            ApplyCarLook();
             if (Platform.HighEnd) ConsoleLook.Apply(Config);
             var cam = Camera.main;
             if (cam != null && Config.NoDistanceSort) cam.opaqueSortMode = UnityEngine.Rendering.OpaqueSortMode.NoDistanceSort;
+        }
+
+        void ApplyCarLook()
+        {
+            var dir = Config.CarKeyDirection.sqrMagnitude > 0f ? Config.CarKeyDirection.normalized : Vector3.up;
+            Shader.SetGlobalVector("_CarKeyDir", new Vector4(dir.x, dir.y, dir.z, Config.CarKeyStrength));
+            var under = Config.CarUndersideColor.linear;
+            Shader.SetGlobalVector("_CarDarkLift", new Vector4(under.r, under.g, under.b, 1f));
+            var wheel = Config.CarWheelColor.linear;
+            Shader.SetGlobalVector("_CarWheelLift", new Vector4(wheel.r, wheel.g, wheel.b, 1f));
+            Shader.SetGlobalVector("_CarPileAO", new Vector4(Config.CarPileShadeFloor, 1f / Mathf.Max(0.01f, Config.CarPileShadeHeight), Config.CarPileShadeStrength, 0f));
+            Shader.SetGlobalFloat("_CarShadowAmbient", Config.CarShadowAmbient);
         }
 
         void OnDestroy()

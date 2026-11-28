@@ -1,0 +1,6 @@
+A_current	3.45 ms
+B_int09	3.39 ms
+C_int09_hiSamples	3.64 ms
+D_plus_fullres	6.03 ms
+E_plus_depthnormals	6.13 ms
+F_off	3.15 ms

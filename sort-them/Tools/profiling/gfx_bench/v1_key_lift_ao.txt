@@ -1,0 +1,10 @@
+label=v1_key_lift_ao date=2026-11-28 15:43 loose=2794 res=2239x1691 highEnd=False
+level	seg	frames	fps	ms	p99ms	loopMs	cpuMain	cpuRender	gpuMs	draws	setpass	batches	trisK	rp	msaa	scale
+PC	far	418	139.4	7.17	14.54	5.73	3.70	2.94	0.00	1749	69	1749	5589	PC_RPAsset	1	1.00
+PC	mid	344	114.6	8.72	17.80	7.34	3.48	2.46	0.00	1253	59	1253	6240	PC_RPAsset	1	1.00
+PC	sweep	1109	138.5	7.22	15.21	5.72	2.70	1.79	0.51	702	46	702	3847	PC_RPAsset	1	1.00
+PC	down	380	126.7	7.89	15.22	6.61	2.12	1.16	0.00	171	25	171	890	PC_RPAsset	1	1.00
+Desktop	far	343	114.3	8.75	17.82	7.20	3.98	3.07	0.00	1750	69	1750	5252	Desktop_RPAsset	4	1.00
+Desktop	mid	291	97.1	10.30	20.86	8.84	3.75	2.59	0.00	1253	59	1253	6240	Desktop_RPAsset	4	1.00
+Desktop	sweep	920	115.0	8.70	18.12	7.04	2.86	1.92	0.53	704	46	704	3829	Desktop_RPAsset	4	1.00
+Desktop	down	360	120.0	8.33	10.94	6.98	2.27	1.19	0.00	171	25	171	890	Desktop_RPAsset	4	1.00

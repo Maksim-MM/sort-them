@@ -1599,6 +1599,22 @@ MonoBehaviour:
     m_Key: ui.credits_body
     m_Metadata:
       m_Items: []
+  - m_Id: 30290981428387840
+    m_Key: ui.graphics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30290981554216960
+    m_Key: ui.gfx.performance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30290981554216961
+    m_Key: ui.gfx.balanced
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30290981554216962
+    m_Key: ui.gfx.quality
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items:
     - rid: 5306512629804826721

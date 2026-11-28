@@ -1,0 +1,10 @@
+label=console_variants date=2026-11-28 16:35 res=3059x2043 rp=Console_RPAsset
+variant	seg	frames	fps	ms	p99ms	loopMs	draws	trisK
+shadows+ssao	mid	311	103.1	9.70	20.54	8.02	2129	23022
+shadows+ssao	sweep	977	162.7	6.15	14.67	4.48	1337	13046
+ssao_only	mid	450	149.8	6.68	13.11	5.06	1549	14351
+ssao_only	sweep	1237	206.1	4.85	8.06	3.36	957	7269
+none	mid	547	181.9	5.50	7.69	3.99	794	7170
+none	sweep	1374	228.9	4.37	6.07	2.99	501	3659
+shadows_only	mid	371	123.1	8.12	17.18	6.49	1250	19017
+shadows_only	sweep	1161	193.3	5.17	9.52	3.63	871	9668

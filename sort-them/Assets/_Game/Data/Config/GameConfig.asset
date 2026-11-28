@@ -159,6 +159,7 @@ MonoBehaviour:
   AdCooldown: 60
   AdInitialDelay: 90
   RewardedDiscount: 0.25
+  ShelfGiftReward: 15
   PremiumDiscount: 0.5
   LodDistancesMobile:
   - 0
@@ -168,10 +169,18 @@ MonoBehaviour:
   - 10
   - 20
   - 35
+  CarKeyDirection: {x: 0.35, y: 0.85, z: 0.4}
+  CarKeyStrength: 0.6
+  CarUndersideColor: {r: 0.283, g: 0.293, b: 0.313, a: 1}
+  CarWheelColor: {r: 0.106, g: 0.106, b: 0.118, a: 1}
+  CarPileShadeFloor: 0.05
+  CarPileShadeHeight: 0.7
+  CarPileShadeStrength: 0.45
+  CarShadowAmbient: 0.55
   ConsoleVolume: {fileID: 11400000, guid: b98369a797500481ca9dd7a6b26b6483, type: 2}
   ConsoleSunIntensity: 0.6
   ConsoleFogColor: {r: 0.86, g: 0.9, b: 1, a: 1}
-  ConsoleFogDensity: 0.012
+  ConsoleFogDensity: 0
   ConsoleWood:
   - Material: {fileID: 2100000, guid: 738529ad251a540788c417d3407dce9e, type: 2}
     Normal:
@@ -285,6 +294,7 @@ MonoBehaviour:
     BumpScale: 1.3
     SmoothnessScale: 0.7
     EnvironmentReflections: 1
+  ConsoleRendererData: {fileID: 11400000, guid: f288ae1f4751b564a96ac7587541f7a2, type: 2}
   BombPrefab: {fileID: 3635098191875021876, guid: aa6357fcfca9a4b6a9e7853ac627be89, type: 3}
   BombChance: 0.35
   BombFuseTime: 3

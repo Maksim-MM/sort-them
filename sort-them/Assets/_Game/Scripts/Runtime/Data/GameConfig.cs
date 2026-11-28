@@ -130,12 +130,23 @@ namespace SortThem
         [UnityEngine.Serialization.FormerlySerializedAs("LodDistances")] public float[] LodDistancesMobile = { 0f, 4f, 10f };
         public float[] LodDistancesDesktop = { 10f, 20f, 35f };
 
+        [Header("Car look")]
+        public Vector3 CarKeyDirection = new Vector3(0.35f, 0.85f, 0.4f);
+        public float CarKeyStrength = 0.6f;
+        public Color CarUndersideColor = new Color(0.283f, 0.293f, 0.313f, 1f);
+        public Color CarWheelColor = new Color(0.106f, 0.106f, 0.118f, 1f);
+        public float CarPileShadeFloor = 0.05f;
+        public float CarPileShadeHeight = 0.7f;
+        public float CarPileShadeStrength = 0.45f;
+        public float CarShadowAmbient = 0.55f;
+
         [Header("Console look")]
         public VolumeProfile ConsoleVolume;
         public float ConsoleSunIntensity = 0.6f;
         public Color ConsoleFogColor = new Color(0.86f, 0.9f, 1f, 1f);
         public float ConsoleFogDensity = 0.012f;
         public ConsoleWoodMap[] ConsoleWood;
+        public UnityEngine.Rendering.Universal.ScriptableRendererData ConsoleRendererData;
 
         [Header("Bomb")]
         public GameObject BombPrefab;

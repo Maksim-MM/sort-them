@@ -86,6 +86,9 @@ namespace SortThem
         TMP_Text _vibrationLabel;
         Button _lightBarButton;
         GameObject _lightBarRow;
+        Button _graphicsButton;
+        GameObject _graphicsRow;
+        TMP_Text _graphicsLabel;
         TMP_Text _lightBarLabel;
         const float SliderStep = 0.05f;
         float _navRepeatAt;
@@ -211,6 +214,8 @@ namespace SortThem
             RefreshTerminal();
             RefreshSlot();
             RefreshVibration();
+            RefreshLightBar();
+            RefreshGraphics();
             RefreshLanguage();
             RefreshUpgrade();
             RefreshControls();
@@ -1173,7 +1178,7 @@ namespace SortThem
         void BuildSettings()
         {
             const float rowH = 56f, gap = 8f, pad = 20f;
-            int rows = (Platform.IsMobile || Platform.IsWeb ? 5 : 6) + (Platform.HasLightBar ? 1 : 0);
+            int rows = (Platform.IsMobile || Platform.IsWeb ? 5 : 6) + (Platform.HasLightBar ? 1 : 0) + (Platform.HighEnd ? 1 : 0);
             float screenH = pad * 2f + rows * rowH + (rows - 1) * gap;
             var w = BuildArcadeWindow("Settings", new Vector2(900f, ArcadeHeight(screenH, false, true)), "ui.settings", "Настройки", false, true);
             _settings = w.Root;
@@ -1208,6 +1213,14 @@ namespace SortThem
             UiFactory.Anchor(_lightBarButton.GetComponent<RectTransform>(), new Vector2(0.72f, 0.14f), new Vector2(1f, 0.86f), Vector2.zero, new Vector2(-10f, 0f));
             _settingsItems.Add(_lightBarButton);
             RefreshLightBar();
+
+            var graphicsRow = ArcadeRow(_settingsList, "Graphics", "ui.graphics", "Графика", rowH);
+            _graphicsRow = graphicsRow.parent.gameObject;
+            _graphicsButton = ArcadeButton(graphicsRow, "Toggle", () => { Settings.SetGraphics((Settings.Graphics + 1) % 3); RefreshGraphics(); }, ArcadeNeon, 18f);
+            _graphicsLabel = _graphicsButton.GetComponentInChildren<TMP_Text>();
+            UiFactory.Anchor(_graphicsButton.GetComponent<RectTransform>(), new Vector2(0.60f, 0.14f), new Vector2(1f, 0.86f), Vector2.zero, new Vector2(-10f, 0f));
+            _settingsItems.Add(_graphicsButton);
+            RefreshGraphics();
 
             FinishArcadeScreen(w.Screen);
             var back = Bind(ArcadePanelButton(w, "Back", () => CloseSettings(true), ArcadeNeon, 150f, true), "ui.back", "Назад");
@@ -1387,6 +1400,12 @@ namespace SortThem
             if (_vibrationLabel != null) _vibrationLabel.text = Settings.Vibration ? Loc.Get("ui.on", "Вкл") : Loc.Get("ui.off", "Выкл");
         }
 
+        void RefreshGraphics()
+        {
+            if (_graphicsLabel == null) return;
+            _graphicsLabel.text = Settings.Graphics == 0 ? Loc.Get("ui.gfx.performance", "Производительность") : Settings.Graphics == 2 ? Loc.Get("ui.gfx.quality", "Качество") : Loc.Get("ui.gfx.balanced", "Баланс");
+        }
+
         void RefreshLightBar()
         {
             if (_lightBarLabel != null) _lightBarLabel.text = Settings.LightBar ? Loc.Get("ui.on", "Вкл") : Loc.Get("ui.off", "Выкл");
@@ -1401,6 +1420,8 @@ namespace SortThem
             RefreshLanguage();
             if (_vibrationRow != null) _vibrationRow.SetActive(!Platform.IsMobile && !Platform.IsWeb);
             if (_lightBarRow != null) _lightBarRow.SetActive(Platform.HasLightBar);
+            if (_graphicsRow != null) _graphicsRow.SetActive(Platform.HighEnd);
+            RefreshGraphics();
             _settings.gameObject.SetActive(true);
             _focused = FirstCandidate(_settingsItems);
         }

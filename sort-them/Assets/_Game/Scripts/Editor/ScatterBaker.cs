@@ -97,7 +97,7 @@ namespace SortThem.Editor
                         p = gm.Config.UnstuckCenter + new Vector3((float)rng.NextDouble() * 2f - 1f, (float)rng.NextDouble(), (float)rng.NextDouble() * 2f - 1f);
                         rescued++;
                     }
-                    entries[i] = new LevelLayoutData.Entry { CarIndex = order[i], Position = p, Rotation = t.rotation };
+                    entries[i] = new LevelLayoutData.Entry { CarIndex = order[i], Position = p, Rotation = WheelsDown(t.rotation) };
                 }
                 layout.Instances = entries;
                 EditorUtility.SetDirty(layout);
@@ -105,6 +105,91 @@ namespace SortThem.Editor
                 EditorUtility.SetDirty(gm);
                 AssetDatabase.SaveAssets();
                 Debug.Log("SortThem: baked " + entries.Length + " cars in " + steps + " + " + settleSteps + " steps (" + ((steps + settleSteps) * dt).ToString("0.0") + " s simulated), rescued " + rescued + ", all sleeping=" + AllSleeping(spawned));
+            }
+            finally
+            {
+                EditorUtility.ClearProgressBar();
+                Object.DestroyImmediate(root.gameObject);
+                Physics.simulationMode = prevMode;
+            }
+        }
+
+        static Quaternion WheelsDown(Quaternion q) => (q * Vector3.up).y < 0f ? q * Quaternion.Euler(0f, 0f, 180f) : q;
+
+        [MenuItem("SortThem/5c. Flip Overturned Cars in Layout")]
+        public static void FlipOverturned()
+        {
+            if (EditorApplication.isPlaying) { Debug.LogError("SortThem: останови Play."); return; }
+            var layout = AssetDatabase.LoadAssetAtPath<LevelLayoutData>(Paths.Layout);
+            if (layout == null) { Debug.LogError("SortThem: no layout at " + Paths.Layout); return; }
+            int flipped = 0;
+            var entries = layout.Instances;
+            for (int i = 0; i < entries.Length; i++)
+            {
+                var q = WheelsDown(entries[i].Rotation);
+                if (q == entries[i].Rotation) continue;
+                entries[i].Rotation = q;
+                flipped++;
+            }
+            EditorUtility.SetDirty(layout);
+            AssetDatabase.SaveAssets();
+            Debug.Log("SortThem: flipped " + flipped + " of " + entries.Length + " cars wheels-down");
+        }
+
+        [MenuItem("SortThem/5d. Resettle Layout")]
+        public static void Resettle()
+        {
+            if (EditorApplication.isPlaying) { Debug.LogError("SortThem: останови Play."); return; }
+            var gm = Object.FindFirstObjectByType<GameManager>();
+            var layout = AssetDatabase.LoadAssetAtPath<LevelLayoutData>(Paths.Layout);
+            if (gm == null || gm.Config == null || layout == null) { Debug.LogError("SortThem: open Main scene with GameManager first"); return; }
+            var prevMode = Physics.simulationMode;
+            Physics.simulationMode = SimulationMode.Script;
+            var root = new GameObject("__Resettle").transform;
+            const float dt = 0.02f;
+            const int maxSteps = 8000;
+            try
+            {
+                var cars = new List<CarInstance>();
+                CarSpawner.SpawnFromLayout(layout, root, cars);
+                foreach (var c in cars) { c.SetDisplayScale(gm.Config.LooseScale); c.Body.isKinematic = false; c.Body.WakeUp(); }
+                Physics.SyncTransforms();
+                int steps = 0, awake = cars.Count;
+                float maxSpeed = 0f;
+                while (steps < maxSteps)
+                {
+                    Physics.Simulate(dt);
+                    steps++;
+                    if (steps % 50 != 0) continue;
+                    awake = 0; maxSpeed = 0f;
+                    foreach (var c in cars)
+                    {
+                        if (c.Body.IsSleeping()) continue;
+                        awake++;
+                        maxSpeed = Mathf.Max(maxSpeed, c.Body.linearVelocity.magnitude);
+                    }
+                    EditorUtility.DisplayProgressBar("Resettling layout", "step " + steps + ", awake " + awake, steps / (float)maxSteps);
+                    if (awake == 0 || (steps >= 500 && maxSpeed < 0.02f)) break;
+                }
+                var entries = layout.Instances;
+                var half = gm.Config.LevelHalfExtents;
+                int lost = 0, flipped = 0;
+                float moved = 0f, maxMoved = 0f;
+                for (int i = 0; i < entries.Length && i < cars.Count; i++)
+                {
+                    var t = cars[i].transform;
+                    var p = t.position;
+                    if (p.y < gm.Config.FloorY - 0.2f || Mathf.Abs(p.x) > half.x || Mathf.Abs(p.z) > half.z) { lost++; continue; }
+                    float d = Vector3.Distance(p, entries[i].Position);
+                    moved += d; maxMoved = Mathf.Max(maxMoved, d);
+                    var q = WheelsDown(t.rotation);
+                    if (q != t.rotation) flipped++;
+                    entries[i].Position = p;
+                    entries[i].Rotation = q;
+                }
+                EditorUtility.SetDirty(layout);
+                AssetDatabase.SaveAssets();
+                Debug.Log("SortThem: resettled " + entries.Length + " cars in " + steps + " steps, awake " + awake + ", max speed " + maxSpeed.ToString("0.000") + ", avg moved " + (moved / Mathf.Max(1, entries.Length)).ToString("0.000") + " m, max moved " + maxMoved.ToString("0.00") + " m, flipped " + flipped + ", lost (kept old pose) " + lost);
             }
             finally
             {

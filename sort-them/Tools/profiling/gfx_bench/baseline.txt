@@ -1,0 +1,10 @@
+label=baseline date=2026-11-28 15:38 loose=2794 res=2239x1691 highEnd=False
+level	seg	frames	fps	ms	p99ms	loopMs	cpuMain	cpuRender	gpuMs	draws	setpass	batches	trisK	rp	msaa	scale
+PC	far	318	106.6	9.38	25.75	7.52	4.09	3.11	2.12	1751	69	1751	5242	PC_RPAsset	1	1.00
+PC	mid	259	86.4	11.57	25.84	9.72	3.84	2.55	0.24	1252	59	1252	6240	PC_RPAsset	1	1.00
+PC	sweep	1113	139.1	7.19	15.01	5.68	2.71	1.75	0.45	701	46	701	3853	PC_RPAsset	1	1.00
+PC	down	381	126.8	7.89	15.82	6.63	2.04	1.13	0.00	171	25	171	890	PC_RPAsset	1	1.00
+Desktop	far	341	113.7	8.79	17.38	5.07	4.20	0.77	10.94	1750	69	1750	5252	Desktop_RPAsset	4	1.00
+Desktop	mid	294	97.8	10.23	20.70	8.95	3.28	2.42	0.00	1252	59	1252	6240	Desktop_RPAsset	4	1.00
+Desktop	sweep	903	113.0	8.85	18.94	7.36	2.58	1.78	0.48	702	46	702	3866	Desktop_RPAsset	4	1.00
+Desktop	down	361	120.3	8.31	17.03	7.03	2.02	1.16	0.00	171	25	171	890	Desktop_RPAsset	4	1.00

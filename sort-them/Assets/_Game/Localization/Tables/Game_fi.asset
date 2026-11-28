@@ -1625,6 +1625,22 @@ MonoBehaviour:
       Kovalenko<pos=57%><color=#B8B8B8>Key Art & Icons</color></indent>'
     m_Metadata:
       m_Items: []
+  - m_Id: 30290981428387840
+    m_Localized: Grafiikka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30290981554216960
+    m_Localized: Suorituskyky
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30290981554216961
+    m_Localized: Tasapaino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30290981554216962
+    m_Localized: Laatu
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

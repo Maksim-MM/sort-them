@@ -9,17 +9,25 @@ namespace SortThem
 {
     public static class ConsoleLook
     {
+        static GameConfig _cfg;
+        static Light _sun;
+
         public static void Apply(GameConfig cfg)
         {
             if (cfg == null) return;
+            _cfg = cfg;
+            _sun = null;
             foreach (var light in Object.FindObjectsByType<Light>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
                 if (light.type != LightType.Directional || light.bakingOutput.lightmapBakeType != LightmapBakeType.Realtime) continue;
                 if (cfg.ConsoleSunIntensity <= 0f) { light.enabled = false; continue; }
                 light.enabled = true;
-                light.intensity = cfg.ConsoleSunIntensity;
+                light.intensity = 0.001f;
+                _sun = light;
+                var toSun = -light.transform.forward;
+                Shader.SetGlobalVector("_CarKeyDir", new Vector4(toSun.x, toSun.y, toSun.z, cfg.CarKeyStrength + cfg.ConsoleSunIntensity));
                 light.shadows = LightShadows.Soft;
-                light.cullingMask = (1 << Layers.LooseItems) | (1 << Layers.StaticPlaced);
+                light.cullingMask = 1 << Layers.LooseItems;
             }
 
             var cam = Camera.main;
@@ -46,6 +54,49 @@ namespace SortThem
                 RenderSettings.fogDensity = cfg.ConsoleFogDensity;
                 RenderSettings.fog = true;
             }
+
+            ApplyMode();
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.playModeStateChanged -= RestoreInEditor;
+            UnityEditor.EditorApplication.playModeStateChanged += RestoreInEditor;
+#endif
+        }
+
+#if UNITY_EDITOR
+        static void RestoreInEditor(UnityEditor.PlayModeStateChange state)
+        {
+            if (state != UnityEditor.PlayModeStateChange.ExitingPlayMode) return;
+            ApplyMode(1);
+            _cfg = null;
+            UnityEditor.EditorApplication.playModeStateChanged -= RestoreInEditor;
+        }
+#endif
+
+        public static void ApplyMode()
+        {
+            if (_cfg == null) return;
+            Settings.EnsureLoaded();
+            ApplyMode(Settings.Graphics);
+        }
+
+        static void ApplyMode(int mode)
+        {
+            if (_cfg == null) return;
+            if (_sun != null) _sun.shadows = mode == 0 ? LightShadows.None : LightShadows.Soft;
+            var data = _cfg.ConsoleRendererData;
+            if (data == null) return;
+            const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
+            foreach (var feature in data.rendererFeatures)
+            {
+                if (feature == null || !feature.GetType().Name.Contains("AmbientOcclusion")) continue;
+                feature.SetActive(mode != 0);
+                var settings = feature.GetType().GetField("m_Settings", flags)?.GetValue(feature);
+                var down = settings?.GetType().GetField("Downsample", flags);
+                if (down == null) continue;
+                down.SetValue(settings, mode != 2);
+                feature.Create();
+            }
+            data.SetDirty();
         }
 
         sealed class WoodHost : MonoBehaviour { }

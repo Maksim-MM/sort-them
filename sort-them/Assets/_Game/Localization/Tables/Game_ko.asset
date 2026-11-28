@@ -1641,6 +1641,22 @@ MonoBehaviour:
       Kovalenko<pos=57%><color=#B8B8B8>Key Art & Icons</color></indent>'
     m_Metadata:
       m_Items: []
+  - m_Id: 30290981428387840
+    m_Localized: "\uADF8\uB798\uD53D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30290981554216960
+    m_Localized: "\uC131\uB2A5"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30290981554216961
+    m_Localized: "\uADE0\uD615"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30290981554216962
+    m_Localized: "\uD488\uC9C8"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

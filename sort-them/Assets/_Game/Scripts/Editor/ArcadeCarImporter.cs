@@ -523,6 +523,102 @@ namespace SortThem.Editor
             Debug.Log($"SortThem: compacted {done} car meshes, vertex data {before / 1048576f:0.#} -> {after / 1048576f:0.#} MB, skipped {skipped}");
         }
 
+        [MenuItem("SortThem/3j. Tag Wheel Vertices on ARCADE Cars")]
+        public static void TagWheels()
+        {
+            if (EditorApplication.isPlaying) { Debug.LogError("SortThem: останови Play."); return; }
+            var sources = CollectSources();
+            var touched = new List<string>();
+            int meshes = 0, empty = 0; long wheelVerts = 0, allVerts = 0, under = 0;
+            try
+            {
+                for (int k = 0; k < sources.Count; k++)
+                {
+                    var (c, i, src) = sources[k];
+                    string carId = "car_" + Categories[c].Id + "_" + i.ToString("00");
+                    EditorUtility.DisplayProgressBar("Tagging wheels", carId, (float)k / sources.Count);
+                    Matrix4x4? root = null;
+                    for (int l = -1; l < LodTags.Length; l++)
+                    {
+                        string path = ArcadeMeshes + "/" + carId + (l < 0 ? "" : "_" + LodTags[l]) + ".asset";
+                        var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(path);
+                        var lodSrc = l < 0 ? src : LoadLodSource(src, LodTags[l]);
+                        if (mesh == null || lodSrc == null) continue;
+                        var points = WheelPoints(lodSrc, ref root);
+                        var v = mesh.vertices;
+                        var n = mesh.normals;
+                        var tag = new sbyte[v.Length];
+                        float low = mesh.bounds.min.y + mesh.bounds.size.y * 0.45f;
+                        int found = 0;
+                        for (int j = 0; j < v.Length; j++)
+                        {
+                            if (NearWheel(points, v[j])) { tag[j] = 0; found++; }
+                            else if (n[j].y < -0.5f && v[j].y < low) { tag[j] = 127; under++; }
+                            else tag[j] = 64;
+                        }
+                        if (found == 0) { empty++; Debug.LogWarning("SortThem: no wheel vertices matched in " + path); }
+                        WriteCompact(mesh, v, n, mesh.uv, mesh.triangles, mesh.indexFormat, mesh.name, tag);
+                        EditorUtility.SetDirty(mesh);
+                        touched.Add(path);
+                        meshes++; wheelVerts += found; allVerts += v.Length;
+                    }
+                }
+            }
+            finally { EditorUtility.ClearProgressBar(); }
+            AssetDatabase.SaveAssets();
+            foreach (var f in touched) AssetDatabase.ImportAsset(f, ImportAssetOptions.ForceUpdate);
+            Debug.Log($"SortThem: tagged wheels in {meshes} meshes, wheel vertices {wheelVerts}, underside {under} of {allVerts}, meshes without wheels {empty}");
+        }
+
+        const float WheelCell = 0.002f;
+
+        static long WheelKey(int x, int y, int z) => ((long)(x & 0x1FFFFF) << 42) | ((long)(y & 0x1FFFFF) << 21) | (long)(z & 0x1FFFFF);
+
+        static Dictionary<long, List<Vector3>> WheelPoints(GameObject src, ref Matrix4x4? root)
+        {
+            var points = new Dictionary<long, List<Vector3>>();
+            var go = (GameObject)PrefabUtility.InstantiatePrefab(src);
+            try
+            {
+                go.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+                go.transform.localScale = Vector3.one;
+                var filters = go.GetComponentsInChildren<MeshFilter>(true).Where(f => f.sharedMesh != null && f.GetComponent<MeshRenderer>() != null).ToList();
+                if (!root.HasValue)
+                {
+                    bool has = false; var wb = new Bounds();
+                    foreach (var f in filters) { var b = f.GetComponent<Renderer>().bounds; if (!has) { wb = b; has = true; } else wb.Encapsulate(b); }
+                    root = FitRoot(wb);
+                }
+                foreach (var f in filters)
+                {
+                    string n = f.gameObject.name.ToLowerInvariant();
+                    if (!n.Contains("wheel") || n.Contains("steering")) continue;
+                    var m = root.Value * f.transform.localToWorldMatrix;
+                    foreach (var local in f.sharedMesh.vertices)
+                    {
+                        var p = m.MultiplyPoint3x4(local);
+                        long key = WheelKey(Mathf.FloorToInt(p.x / WheelCell), Mathf.FloorToInt(p.y / WheelCell), Mathf.FloorToInt(p.z / WheelCell));
+                        if (!points.TryGetValue(key, out var list)) points[key] = list = new List<Vector3>();
+                        list.Add(p);
+                    }
+                }
+            }
+            finally { Object.DestroyImmediate(go); }
+            return points;
+        }
+
+        static bool NearWheel(Dictionary<long, List<Vector3>> points, Vector3 p)
+        {
+            int cx = Mathf.FloorToInt(p.x / WheelCell), cy = Mathf.FloorToInt(p.y / WheelCell), cz = Mathf.FloorToInt(p.z / WheelCell);
+            for (int x = -1; x <= 1; x++)
+                for (int y = -1; y <= 1; y++)
+                    for (int z = -1; z <= 1; z++)
+                        if (points.TryGetValue(WheelKey(cx + x, cy + y, cz + z), out var list))
+                            foreach (var q in list)
+                                if ((q - p).sqrMagnitude < 0.0012f * 0.0012f) return true;
+            return false;
+        }
+
         static long VertexBytes(Mesh m)
         {
             long stride = 0;
@@ -537,7 +633,7 @@ namespace SortThem.Editor
             public ushort U, V;
         }
 
-        static void WriteCompact(Mesh dst, Vector3[] v, Vector3[] n, Vector2[] uv, int[] tris, IndexFormat indexFormat, string name)
+        static void WriteCompact(Mesh dst, Vector3[] v, Vector3[] n, Vector2[] uv, int[] tris, IndexFormat indexFormat, string name, sbyte[] tag = null)
         {
             bool hasN = n != null && n.Length == v.Length, hasUv = uv != null && uv.Length == v.Length;
             var data = new CompactVertex[v.Length];
@@ -552,7 +648,7 @@ namespace SortThem.Editor
                     NX = (sbyte)Mathf.RoundToInt(Mathf.Clamp(nn.x, -1f, 1f) * 127f),
                     NY = (sbyte)Mathf.RoundToInt(Mathf.Clamp(nn.y, -1f, 1f) * 127f),
                     NZ = (sbyte)Mathf.RoundToInt(Mathf.Clamp(nn.z, -1f, 1f) * 127f),
-                    NW = 0,
+                    NW = tag != null ? tag[i] : (sbyte)0,
                     U = Mathf.FloatToHalf(t.x),
                     V = Mathf.FloatToHalf(t.y)
                 };

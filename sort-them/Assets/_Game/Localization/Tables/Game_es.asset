@@ -1624,6 +1624,22 @@ MonoBehaviour:
       Kovalenko<pos=57%><color=#B8B8B8>Key Art & Icons</color></indent>'
     m_Metadata:
       m_Items: []
+  - m_Id: 30290981428387840
+    m_Localized: "Gr\xE1ficos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30290981554216960
+    m_Localized: Rendimiento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30290981554216961
+    m_Localized: Equilibrado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30290981554216962
+    m_Localized: Calidad
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

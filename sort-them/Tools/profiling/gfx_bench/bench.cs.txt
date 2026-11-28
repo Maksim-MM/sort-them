@@ -1,0 +1,83 @@
+if (!UnityEditor.EditorApplication.isPlaying) return "not playing";
+var gm = SortThem.GameManager.I;
+if (gm == null || !gm.Ready) return "not ready";
+string dir = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Tools/profiling/gfx_bench"));
+var cfg = System.IO.File.ReadAllText(dir + "/run.txt").Trim().Split(';');
+string label = cfg[0]; string[] levels = cfg[1].Split(',');
+var pc = UnityEngine.Object.FindFirstObjectByType<SortThem.PlayerController>();
+var pivot = pc.CameraPivot;
+Vector3 sum = Vector3.zero; int n = 0; var pts = new System.Collections.Generic.List<Vector3>();
+foreach (var c in UnityEngine.Object.FindObjectsByType<SortThem.CarInstance>(FindObjectsSortMode.None)) if (c.gameObject.layer == SortThem.Layers.LooseItems) { pts.Add(c.transform.position); sum += c.transform.position; n++; }
+Vector3 cen, inside;
+string ptsFile = dir + "/points.txt";
+if (System.IO.File.Exists(ptsFile)) {
+  var f = System.IO.File.ReadAllText(ptsFile).Trim().Split(';');
+  System.Func<string, float> P = s => float.Parse(s, System.Globalization.CultureInfo.InvariantCulture);
+  cen = new Vector3(P(f[0]), P(f[1]), P(f[2])); inside = new Vector3(P(f[3]), P(f[4]), P(f[5]));
+} else {
+  cen = sum / Mathf.Max(1, n); Vector3 near = cen; float best = 1e9f;
+  foreach (var p in pts) { float d = (p.x - cen.x) * (p.x - cen.x) + (p.z - cen.z) * (p.z - cen.z); if (d < best) { best = d; near = p; } }
+  inside = new Vector3(near.x, 1.7f, near.z);
+  var ci = System.Globalization.CultureInfo.InvariantCulture;
+  System.IO.File.WriteAllText(ptsFile, string.Join(";", System.Linq.Enumerable.Select(new[] { cen.x, cen.y, cen.z, inside.x, inside.y, inside.z }, v => v.ToString("F3", ci))));
+}
+Vector3 start = new Vector3(10.5f, 1.7f, -9f);
+Vector3 mid = Vector3.Lerp(start, inside, 0.6f);
+string[] segName = { "far", "mid", "sweep", "down" };
+float[] segDur = { 3f, 3f, 8f, 3f };
+string[] recNames = { "Draw Calls Count", "SetPass Calls Count", "Batches Count", "Triangles Count", "CPU Main Thread Frame Time", "CPU Render Thread Frame Time", "GPU Frame Time" };
+var recs = new Unity.Profiling.ProfilerRecorder[recNames.Length];
+for (int i = 0; i < recs.Length; i++) recs[i] = Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Render, recNames[i]);
+var loopRec = Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Internal, "PlayerLoop");
+int origLevel = QualitySettings.GetQualityLevel();
+var sb = new System.Text.StringBuilder();
+sb.AppendLine("label=" + label + " date=" + System.DateTime.Now.ToString("yyyy-MM-dd HH:mm") + " loose=" + n + " res=" + Screen.width + "x" + Screen.height + " highEnd=" + SortThem.Platform.HighEnd);
+sb.AppendLine("level\tseg\tframes\tfps\tms\tp99ms\tloopMs\tcpuMain\tcpuRender\tgpuMs\tdraws\tsetpass\tbatches\ttrisK\trp\tmsaa\tscale");
+int lvl = -1, seg = 0, lastFrame = -1, savedVsync = 0; float segStart = 0f; bool warm = true;
+var dts = new System.Collections.Generic.List<float>(); var acc = new double[8]; 
+pc.enabled = false;
+UnityEditor.EditorApplication.CallbackFunction tick = null;
+System.Action finish = () => {
+  UnityEditor.EditorApplication.update -= tick;
+  if (lvl >= 0 && lvl < levels.Length) QualitySettings.vSyncCount = savedVsync;
+  QualitySettings.SetQualityLevel(origLevel, true);
+  if (pc != null) pc.enabled = true;
+  for (int i = 0; i < recs.Length; i++) recs[i].Dispose(); loopRec.Dispose();
+  System.IO.File.WriteAllText(dir + "/" + label + ".txt", sb.ToString());
+  System.IO.File.WriteAllText(dir + "/done.txt", label);
+};
+System.Action nextLevel = () => {
+  if (lvl >= 0) QualitySettings.vSyncCount = savedVsync;
+  lvl++;
+  if (lvl >= levels.Length) { finish(); return; }
+  int idx = System.Array.IndexOf(QualitySettings.names, levels[lvl]);
+  QualitySettings.SetQualityLevel(idx, true);
+  savedVsync = QualitySettings.vSyncCount; QualitySettings.vSyncCount = 0; Application.targetFrameRate = -1;
+  seg = 0; segStart = Time.realtimeSinceStartup; warm = true; dts.Clear(); System.Array.Clear(acc, 0, acc.Length);
+};
+System.IO.File.WriteAllText(dir + "/done.txt", "running");
+nextLevel();
+tick = () => {
+  if (!UnityEditor.EditorApplication.isPlaying || pc == null) { finish(); return; }
+  if (Time.frameCount == lastFrame) return; lastFrame = Time.frameCount;
+  float t = Time.realtimeSinceStartup - segStart;
+  float u = Mathf.Clamp01((t - 1f) / segDur[seg]);
+  if (seg == 0) { pivot.position = start; pivot.rotation = Quaternion.LookRotation(cen - start); }
+  else if (seg == 1) { pivot.position = mid; pivot.rotation = Quaternion.LookRotation(cen - mid); }
+  else if (seg == 2) { pivot.position = inside; pivot.rotation = Quaternion.Euler(15f, u * 360f, 0f); }
+  else { pivot.position = inside; pivot.rotation = Quaternion.Euler(60f, 0f, 0f); }
+  if (t < 1f) return;
+  if (warm) { warm = false; return; }
+  dts.Add(Time.unscaledDeltaTime * 1000f);
+  acc[0] += loopRec.LastValue / 1e6; for (int i = 0; i < 7; i++) acc[i + 1] += recs[i].LastValue;
+  if (t < 1f + segDur[seg]) return;
+  int fr = dts.Count; double tot = 0; foreach (var d in dts) tot += d; dts.Sort();
+  float p99 = dts[Mathf.Min(fr - 1, (int)(fr * 0.99f))];
+  var rp = UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline as UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset;
+  var ci2 = System.Globalization.CultureInfo.InvariantCulture;
+  sb.AppendLine(string.Join("\t", new[] { levels[lvl], segName[seg], fr.ToString(), (1000.0 * fr / tot).ToString("F1", ci2), (tot / fr).ToString("F2", ci2), p99.ToString("F2", ci2), (acc[0] / fr).ToString("F2", ci2), (acc[5] / fr / 1e6).ToString("F2", ci2), (acc[6] / fr / 1e6).ToString("F2", ci2), (acc[7] / fr / 1e6).ToString("F2", ci2), (acc[1] / fr).ToString("F0", ci2), (acc[2] / fr).ToString("F0", ci2), (acc[3] / fr).ToString("F0", ci2), (acc[4] / fr / 1000).ToString("F0", ci2), rp != null ? rp.name : "null", rp != null ? rp.msaaSampleCount.ToString() : "-", rp != null ? rp.renderScale.ToString("F2", ci2) : "-" }));
+  seg++; segStart = Time.realtimeSinceStartup; warm = true; dts.Clear(); System.Array.Clear(acc, 0, acc.Length);
+  if (seg >= segName.Length) nextLevel();
+};
+UnityEditor.EditorApplication.update += tick;
+return "bench started: " + label + " levels=" + string.Join(",", levels) + " loose=" + n + " inside=" + inside.ToString("F2") + " cen=" + cen.ToString("F2");
