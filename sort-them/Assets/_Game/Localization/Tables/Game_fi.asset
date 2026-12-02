@@ -1403,7 +1403,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670345895936
-    m_Localized: "Hedelm\xE4peli"
+    m_Localized: Kapseliautomaatti
     m_Metadata:
       m_Items: []
   - m_Id: 1342900079157248
@@ -1427,7 +1427,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867458
-    m_Localized: "Tyhj\xE4. Kaikki palkinnot on jaettu"
+    m_Localized: "Tyhj\xE4. Kaikki kapselit on viety"
     m_Metadata:
       m_Items: []
   - m_Id: 1342900070768640
@@ -1435,7 +1435,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867459
-    m_Localized: "Jokainen py\xF6r\xE4ytys antaa palkinnon"
+    m_Localized: "Jokaisessa kapselissa on yll\xE4tys. Ostetaanko kapseli?"
     m_Metadata:
       m_Items: []
   - m_Id: 2862273583374336
@@ -1443,7 +1443,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867457
-    m_Localized: "Palkintoja j\xE4ljell\xE4: {0}"
+    m_Localized: "Kapseleita j\xE4ljell\xE4: {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 2515866812932099
@@ -1467,7 +1467,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867456
-    m_Localized: "Py\xF6r\xE4yt\xE4 \xB7 ${0}"
+    m_Localized: "Sy\xF6t\xE4 \xB7 ${0}"
     m_Metadata:
       m_Items: []
   - m_Id: 426762242
@@ -1651,6 +1651,23 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 30295933353713665
     m_Localized: Alennus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186860670976
+    m_Localized: Kapseli avattu!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836800
+    m_Localized: Ota
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836801
+    m_Localized: "Pommi on piilossa kasassa. Etsi se ja heit\xE4 autoihin: ${0} jokaisesta
+      lent\xE4v\xE4st\xE4 autosta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836802
+    m_Localized: "R\xE4j\xE4hdysbonus: +${0}"
     m_Metadata:
       m_Items: []
   references:

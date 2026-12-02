@@ -1403,7 +1403,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670345895936
-    m_Localized: Enarmad bandit
+    m_Localized: Kapselautomat
     m_Metadata:
       m_Items: []
   - m_Id: 1342900079157248
@@ -1427,7 +1427,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867458
-    m_Localized: "Tomt. Alla priser \xE4r slut"
+    m_Localized: "Tom. Alla kapslar \xE4r slut"
     m_Metadata:
       m_Items: []
   - m_Id: 1342900070768640
@@ -1435,7 +1435,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867459
-    m_Localized: Varje snurr ger ett pris
+    m_Localized: "Varje kapsel g\xF6mmer en \xF6verraskning. K\xF6pa en kapsel?"
     m_Metadata:
       m_Items: []
   - m_Id: 2862273583374336
@@ -1443,7 +1443,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867457
-    m_Localized: 'Priser kvar: {0}'
+    m_Localized: 'Kapslar kvar: {0}'
     m_Metadata:
       m_Items: []
   - m_Id: 2515866812932099
@@ -1467,7 +1467,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867456
-    m_Localized: "Snurra \xB7 ${0}"
+    m_Localized: "L\xE4gg i \xB7 ${0}"
     m_Metadata:
       m_Items: []
   - m_Id: 426762242
@@ -1650,6 +1650,23 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 30295933353713665
     m_Localized: Rabatt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186860670976
+    m_Localized: "Kapseln \xE4r \xF6ppnad!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836800
+    m_Localized: Ta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836801
+    m_Localized: "Bomben \xE4r g\xF6md i h\xF6gen. Hitta den och kasta den p\xE5
+      bilarna: ${0} f\xF6r varje bil som flyger iv\xE4g"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836802
+    m_Localized: 'Explosionsbonus: +${0}'
     m_Metadata:
       m_Items: []
   references:

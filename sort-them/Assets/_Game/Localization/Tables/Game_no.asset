@@ -1403,7 +1403,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670345895936
-    m_Localized: Spilleautomat
+    m_Localized: Kapselautomat
     m_Metadata:
       m_Items: []
   - m_Id: 1342900079157248
@@ -1427,7 +1427,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867458
-    m_Localized: "Tomt. Alle bel\xF8nninger er delt ut"
+    m_Localized: Tom. Alle kapslene er borte
     m_Metadata:
       m_Items: []
   - m_Id: 1342900070768640
@@ -1435,7 +1435,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867459
-    m_Localized: "Hvert spinn gir en bel\xF8nning"
+    m_Localized: "Hver kapsel skjuler en overraskelse. Kj\xF8pe en kapsel?"
     m_Metadata:
       m_Items: []
   - m_Id: 2862273583374336
@@ -1443,7 +1443,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867457
-    m_Localized: "Bel\xF8nninger igjen: {0}"
+    m_Localized: 'Kapsler igjen: {0}'
     m_Metadata:
       m_Items: []
   - m_Id: 2515866812932099
@@ -1467,7 +1467,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867456
-    m_Localized: "Spinn \xB7 ${0}"
+    m_Localized: "Legg p\xE5 \xB7 ${0}"
     m_Metadata:
       m_Items: []
   - m_Id: 426762242
@@ -1649,6 +1649,23 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 30295933353713665
     m_Localized: Rabatt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186860670976
+    m_Localized: "Kapselen er \xE5pnet!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836800
+    m_Localized: Ta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836801
+    m_Localized: "Bomben er gjemt i haugen. Finn den og kast den p\xE5 bilene: ${0}
+      for hver bil som flyr"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836802
+    m_Localized: 'Eksplosjonsbonus: +${0}'
     m_Metadata:
       m_Items: []
   references:

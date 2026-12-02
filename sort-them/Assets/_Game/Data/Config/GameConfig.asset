@@ -54,6 +54,10 @@ MonoBehaviour:
   SlotReelClip: {fileID: 0}
   SlotSpinClip: {fileID: 8300000, guid: fccb6de0b805f4c5cb62635b29c27c3d, type: 3}
   SlotWinClip: {fileID: 8300000, guid: 6815527fbff9f491182861f7b34d84c5, type: 3}
+  CapsuleCoinClip: {fileID: 8300000, guid: 44435267304d64886b41a7381d168454, type: 3}
+  CapsuleCrankClip: {fileID: 8300000, guid: de939b4b7082a4f718c3fe3f1f1aa964, type: 3}
+  CapsuleRattleClip: {fileID: 8300000, guid: c2b153ce5bdc34b8683c067c9fdc77b2, type: 3}
+  CapsuleDropClip: {fileID: 8300000, guid: 9c88bbc73b89f47c9b9787d53fbb5f5f, type: 3}
   RegisterClickClip: {fileID: 8300000, guid: bc775915bd01141c49bec2bb760f3592, type: 3}
   RegisterPayClip: {fileID: 8300000, guid: fd50dd82d169949b2981fff6f83df51e, type: 3}
   UiMoveClip: {fileID: 8300000, guid: dd27946c9641f4c259480164a4ab25bd, type: 3}
@@ -297,6 +301,10 @@ MonoBehaviour:
   ConsoleRendererData: {fileID: 11400000, guid: f288ae1f4751b564a96ac7587541f7a2, type: 2}
   BombPrefab: {fileID: 3635098191875021876, guid: aa6357fcfca9a4b6a9e7853ac627be89, type: 3}
   BombChance: 0.35
+  CapsuleBombs: 8
+  BombCarReward: 1
+  BombRewardMove: 0.15
+  BombRewardWindow: 2.5
   BombFuseTime: 3
   BombRadius: 1.2
   BombForce: 6

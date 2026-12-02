@@ -1403,7 +1403,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670345895936
-    m_Localized: Gokautomaat
+    m_Localized: Capsuleautomaat
     m_Metadata:
       m_Items: []
   - m_Id: 1342900079157248
@@ -1427,7 +1427,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867458
-    m_Localized: Leeg. Alle prijzen zijn op
+    m_Localized: Leeg. Alle capsules zijn op
     m_Metadata:
       m_Items: []
   - m_Id: 1342900070768640
@@ -1435,7 +1435,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867459
-    m_Localized: Elke draai geeft een prijs
+    m_Localized: In elke capsule zit een verrassing. Capsule kopen?
     m_Metadata:
       m_Items: []
   - m_Id: 2862273583374336
@@ -1443,7 +1443,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867457
-    m_Localized: 'Prijzen over: {0}'
+    m_Localized: 'Capsules over: {0}'
     m_Metadata:
       m_Items: []
   - m_Id: 2515866812932099
@@ -1467,7 +1467,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867456
-    m_Localized: "Draaien \xB7 ${0}"
+    m_Localized: "Inwerpen \xB7 ${0}"
     m_Metadata:
       m_Items: []
   - m_Id: 426762242
@@ -1649,6 +1649,23 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 30295933353713665
     m_Localized: Korting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186860670976
+    m_Localized: Capsule geopend!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836800
+    m_Localized: Pakken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836801
+    m_Localized: 'De bom zit verstopt in de stapel. Zoek hem en gooi hem op de auto''s:
+      ${0} voor elke auto die wegvliegt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836802
+    m_Localized: 'Explosiebonus: +${0}'
     m_Metadata:
       m_Items: []
   references:

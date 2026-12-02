@@ -154,7 +154,7 @@ namespace SortThem
             for (int i = 0; i < _dailyCells.Count; i++)
             {
                 var cell = _dailyCells[i];
-                var reward = DailyRewards.Rewards[i];
+                var reward = DailyRewards.Effective(GameManager.I, DailyRewards.Rewards[i]);
                 bool done = i < today, now = claimable && i == today;
                 cell.Tick.SetActive(done);
                 var text = done ? DailyDoneText : now ? ArcadeFocus : Color.white;

@@ -63,6 +63,10 @@ namespace SortThem
         public AudioClip SlotReelClip;
         public AudioClip SlotSpinClip;
         public AudioClip SlotWinClip;
+        public AudioClip CapsuleCoinClip;
+        public AudioClip CapsuleCrankClip;
+        public AudioClip CapsuleRattleClip;
+        public AudioClip CapsuleDropClip;
         public AudioClip RegisterClickClip;
         public AudioClip RegisterPayClip;
         public AudioClip UiMoveClip;
@@ -151,6 +155,10 @@ namespace SortThem
         [Header("Bomb")]
         public GameObject BombPrefab;
         public float BombChance = 0.35f;
+        public int CapsuleBombs = 8;
+        public int BombCarReward = 1;
+        public float BombRewardMove = 0.15f;
+        public float BombRewardWindow = 2.5f;
         public float BombFuseTime = 3f;
         public float BombRadius = 1.2f;
         public float BombForce = 6f;

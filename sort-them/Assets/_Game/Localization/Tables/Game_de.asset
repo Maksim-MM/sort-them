@@ -1404,7 +1404,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670345895936
-    m_Localized: Spielautomat
+    m_Localized: Kapselautomat
     m_Metadata:
       m_Items: []
   - m_Id: 1342900079157248
@@ -1428,7 +1428,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867458
-    m_Localized: Leer. Alle Belohnungen sind weg
+    m_Localized: Leer. Alle Kapseln sind weg
     m_Metadata:
       m_Items: []
   - m_Id: 1342900070768640
@@ -1436,7 +1436,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867459
-    m_Localized: Jeder Dreh bringt eine Belohnung
+    m_Localized: "In jeder Kapsel steckt eine \xDCberraschung. Kapsel kaufen?"
     m_Metadata:
       m_Items: []
   - m_Id: 2862273583374336
@@ -1444,7 +1444,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867457
-    m_Localized: "Belohnungen \xFCbrig: {0}"
+    m_Localized: "Kapseln \xFCbrig: {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 2515866812932099
@@ -1468,7 +1468,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867456
-    m_Localized: "Drehen \xB7 ${0}"
+    m_Localized: "Einwerfen \xB7 ${0}"
     m_Metadata:
       m_Items: []
   - m_Id: 426762242
@@ -1650,6 +1650,23 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 30295933353713665
     m_Localized: Rabatt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186860670976
+    m_Localized: "Kapsel ge\xF6ffnet!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836800
+    m_Localized: Nehmen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836801
+    m_Localized: "Die Bombe ist im Haufen versteckt. Finde sie und wirf sie auf die
+      Autos: ${0} f\xFCr jedes, das wegfliegt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836802
+    m_Localized: 'Explosionsbonus: +${0}'
     m_Metadata:
       m_Items: []
   references:

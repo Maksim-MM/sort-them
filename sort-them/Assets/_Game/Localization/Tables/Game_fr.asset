@@ -1404,7 +1404,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670345895936
-    m_Localized: "Machine \xE0 sous"
+    m_Localized: Distributeur de capsules
     m_Metadata:
       m_Items: []
   - m_Id: 1342900079157248
@@ -1428,7 +1428,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867458
-    m_Localized: "Vide. Toutes les r\xE9compenses ont \xE9t\xE9 distribu\xE9es"
+    m_Localized: Vide. Il ne reste aucune capsule
     m_Metadata:
       m_Items: []
   - m_Id: 1342900070768640
@@ -1436,7 +1436,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867459
-    m_Localized: "Chaque tour donne une r\xE9compense"
+    m_Localized: Chaque capsule cache une surprise. En acheter une ?
     m_Metadata:
       m_Items: []
   - m_Id: 2862273583374336
@@ -1444,7 +1444,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867457
-    m_Localized: "R\xE9compenses restantes : {0}"
+    m_Localized: 'Capsules restantes : {0}'
     m_Metadata:
       m_Items: []
   - m_Id: 2515866812932099
@@ -1468,7 +1468,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867456
-    m_Localized: "Tourner \xB7 ${0}"
+    m_Localized: "Ins\xE9rer \xB7 ${0}"
     m_Metadata:
       m_Items: []
   - m_Id: 426762242
@@ -1652,6 +1652,23 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 30295933353713665
     m_Localized: Remise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186860670976
+    m_Localized: Capsule ouverte !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836800
+    m_Localized: Prendre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836801
+    m_Localized: "La bombe est cach\xE9e dans le tas. Trouve-la et lance-la sur les
+      voitures : ${0} pour chacune qui s'envole"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836802
+    m_Localized: 'Bonus d''explosion : +${0}'
     m_Metadata:
       m_Items: []
   references:

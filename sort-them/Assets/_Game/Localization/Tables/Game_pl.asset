@@ -1406,7 +1406,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670345895936
-    m_Localized: "Jednor\u0119ki bandyta"
+    m_Localized: "Automat z kapsu\u0142kami"
     m_Metadata:
       m_Items: []
   - m_Id: 1342900079157248
@@ -1430,7 +1430,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867458
-    m_Localized: Pusto. Wszystkie nagrody rozdane
+    m_Localized: "Pusto. Wszystkie kapsu\u0142ki rozdane"
     m_Metadata:
       m_Items: []
   - m_Id: 1342900070768640
@@ -1439,7 +1439,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867459
-    m_Localized: "Ka\u017Cde zakr\u0119cenie daje nagrod\u0119"
+    m_Localized: "W ka\u017Cdej kapsu\u0142ce niespodzianka. Kupi\u0107 kapsu\u0142k\u0119?"
     m_Metadata:
       m_Items: []
   - m_Id: 2862273583374336
@@ -1447,7 +1447,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867457
-    m_Localized: "Pozosta\u0142o nagr\xF3d: {0}"
+    m_Localized: "Pozosta\u0142o kapsu\u0142ek: {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 2515866812932099
@@ -1471,7 +1471,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867456
-    m_Localized: "Zakr\u0119\u0107 \xB7 ${0}"
+    m_Localized: "Wrzu\u0107 \xB7 ${0}"
     m_Metadata:
       m_Items: []
   - m_Id: 426762242
@@ -1655,6 +1655,23 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 30295933353713665
     m_Localized: "Zni\u017Cka"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186860670976
+    m_Localized: "Kapsu\u0142ka otwarta!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836800
+    m_Localized: Odbierz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836801
+    m_Localized: "Bomba jest ukryta w stosie. Znajd\u017A j\u0105 i rzu\u0107 w autka:
+      ${0} za ka\u017Cde, kt\xF3re odleci"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836802
+    m_Localized: 'Bonus za wybuch: +${0}'
     m_Metadata:
       m_Items: []
   references:

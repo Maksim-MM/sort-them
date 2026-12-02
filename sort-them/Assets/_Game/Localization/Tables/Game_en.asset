@@ -651,23 +651,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670345895936
-    m_Localized: Slot Machine
+    m_Localized: Capsule Machine
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867456
-    m_Localized: "Spin \xB7 ${0}"
+    m_Localized: "Insert \xB7 ${0}"
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867457
-    m_Localized: 'Rewards left: {0}'
+    m_Localized: 'Capsules left: {0}'
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867458
-    m_Localized: Empty. All rewards are out
+    m_Localized: Empty. All capsules are gone
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867459
-    m_Localized: Every spin gives a reward
+    m_Localized: Every capsule hides a surprise. Buy one?
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867460
@@ -1649,6 +1649,23 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 30295933353713665
     m_Localized: Sale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186860670976
+    m_Localized: Capsule opened!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836800
+    m_Localized: Take
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836801
+    m_Localized: 'The bomb is hidden in the pile. Find it and throw it at the cars:
+      ${0} for each one sent flying'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836802
+    m_Localized: 'Blast bonus: +${0}'
     m_Metadata:
       m_Items: []
   references:

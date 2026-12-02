@@ -103,7 +103,7 @@ namespace SortThem.Editor
 
         static int MarkProps()
         {
-            string[] roots = { "UpgradeTerminal", "SlotMachine", "Counter", "Doors", "Blueprints" };
+            string[] roots = { "UpgradeTerminal", "Counter", "Doors", "Blueprints" };
             int count = 0;
             foreach (var name in roots)
             {

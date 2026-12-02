@@ -1404,7 +1404,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670345895936
-    m_Localized: "Ca\xE7a-n\xEDquel"
+    m_Localized: "M\xE1quina de c\xE1psulas"
     m_Metadata:
       m_Items: []
   - m_Id: 1342900079157248
@@ -1428,7 +1428,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867458
-    m_Localized: "Vazio. Todos os pr\xEAmios acabaram"
+    m_Localized: "Vazia. N\xE3o h\xE1 mais c\xE1psulas"
     m_Metadata:
       m_Items: []
   - m_Id: 1342900070768640
@@ -1436,7 +1436,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867459
-    m_Localized: "Cada giro d\xE1 um pr\xEAmio"
+    m_Localized: "Cada c\xE1psula esconde uma surpresa. Comprar uma?"
     m_Metadata:
       m_Items: []
   - m_Id: 2862273583374336
@@ -1444,7 +1444,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867457
-    m_Localized: "Pr\xEAmios restantes: {0}"
+    m_Localized: "C\xE1psulas restantes: {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 2515866812932099
@@ -1468,7 +1468,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867456
-    m_Localized: "Girar \xB7 ${0}"
+    m_Localized: "Inserir \xB7 ${0}"
     m_Metadata:
       m_Items: []
   - m_Id: 426762242
@@ -1650,6 +1650,23 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 30295933353713665
     m_Localized: Desconto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186860670976
+    m_Localized: "C\xE1psula aberta!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836800
+    m_Localized: Pegar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836801
+    m_Localized: "A bomba est\xE1 escondida na pilha. Encontre-a e jogue nos carrinhos:
+      ${0} para cada um que voar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836802
+    m_Localized: "B\xF4nus de explos\xE3o: +${0}"
     m_Metadata:
       m_Items: []
   references:

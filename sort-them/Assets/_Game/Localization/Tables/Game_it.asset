@@ -1403,7 +1403,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670345895936
-    m_Localized: Slot machine
+    m_Localized: Distributore di capsule
     m_Metadata:
       m_Items: []
   - m_Id: 1342900079157248
@@ -1427,7 +1427,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867458
-    m_Localized: Vuota. Tutti i premi sono finiti
+    m_Localized: Vuoto. Le capsule sono finite
     m_Metadata:
       m_Items: []
   - m_Id: 1342900070768640
@@ -1435,7 +1435,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867459
-    m_Localized: "Ogni giro d\xE0 un premio"
+    m_Localized: Ogni capsula nasconde una sorpresa. Ne compri una?
     m_Metadata:
       m_Items: []
   - m_Id: 2862273583374336
@@ -1443,7 +1443,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867457
-    m_Localized: 'Premi rimasti: {0}'
+    m_Localized: 'Capsule rimaste: {0}'
     m_Metadata:
       m_Items: []
   - m_Id: 2515866812932099
@@ -1467,7 +1467,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867456
-    m_Localized: "Gira \xB7 ${0}"
+    m_Localized: "Inserisci \xB7 ${0}"
     m_Metadata:
       m_Items: []
   - m_Id: 426762242
@@ -1649,6 +1649,23 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 30295933353713665
     m_Localized: Sconto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186860670976
+    m_Localized: Capsula aperta!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836800
+    m_Localized: Prendi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836801
+    m_Localized: "La bomba \xE8 nascosta nel mucchio. Trovala e lanciala sulle macchinine:
+      ${0} per ognuna che vola via"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836802
+    m_Localized: 'Bonus esplosione: +${0}'
     m_Metadata:
       m_Items: []
   references:

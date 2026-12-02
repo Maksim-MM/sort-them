@@ -1404,7 +1404,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670345895936
-    m_Localized: Tragaperras
+    m_Localized: "M\xE1quina de c\xE1psulas"
     m_Metadata:
       m_Items: []
   - m_Id: 1342900079157248
@@ -1428,7 +1428,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867458
-    m_Localized: "Vac\xEDa. Se han agotado los premios"
+    m_Localized: "Vac\xEDa. No quedan c\xE1psulas"
     m_Metadata:
       m_Items: []
   - m_Id: 1342900070768640
@@ -1436,7 +1436,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867459
-    m_Localized: Cada tirada da un premio
+    m_Localized: "Cada c\xE1psula esconde una sorpresa. \xBFComprar una?"
     m_Metadata:
       m_Items: []
   - m_Id: 2862273583374336
@@ -1444,7 +1444,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867457
-    m_Localized: 'Premios restantes: {0}'
+    m_Localized: "C\xE1psulas restantes: {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 2515866812932099
@@ -1468,7 +1468,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867456
-    m_Localized: "Tirar \xB7 ${0}"
+    m_Localized: "Insertar \xB7 ${0}"
     m_Metadata:
       m_Items: []
   - m_Id: 426762242
@@ -1650,6 +1650,23 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 30295933353713665
     m_Localized: Descuento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186860670976
+    m_Localized: "\xA1C\xE1psula abierta!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836800
+    m_Localized: Recoger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836801
+    m_Localized: "La bomba est\xE1 escondida en el mont\xF3n. Encu\xE9ntrala y l\xE1nzala
+      a los coches: ${0} por cada uno que salga volando"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836802
+    m_Localized: "Bonus por explosi\xF3n: +${0}"
     m_Metadata:
       m_Items: []
   references:

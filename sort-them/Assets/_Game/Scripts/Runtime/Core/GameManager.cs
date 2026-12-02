@@ -37,6 +37,8 @@ namespace SortThem
         readonly System.Random _bombRng = new System.Random();
         public Bomb HeldBomb { get; private set; }
         public int PendingBombs => Bombs.Count;
+        public int BombsDrawn;
+        public int BombsLeft => Config.BombPrefab != null ? Mathf.Max(0, Config.CapsuleBombs - BombsDrawn) : 0;
 
         public int PlacedValid { get; private set; }
         public int TotalCars { get; private set; }
@@ -495,16 +497,53 @@ namespace SortThem
             if (bomb == HeldBomb) HeldBomb = null;
             Bombs.Remove(bomb);
             float radius = Config.BombRadius, r2 = radius * radius;
+            var hit = new List<(CarInstance car, Vector3 from)>();
             foreach (var car in Cars)
             {
                 if (car.State != CarState.Loose || !car.gameObject.activeSelf) continue;
                 if ((car.transform.position - pos).sqrMagnitude > r2) continue;
                 car.Unfreeze();
                 car.Body.AddExplosionForce(Config.BombForce * mult, pos, radius, Config.BombUpwardModifier, ForceMode.VelocityChange);
+                hit.Add((car, car.transform.position));
             }
+            if (Config.BombCarReward > 0 && hit.Count > 0) StartCoroutine(BombPayout(hit));
             Sfx.Play(Config.BombExplodeClip, pos);
             StartCoroutine(BombFlash(pos, radius * mult));
             Destroy(bomb.gameObject);
+        }
+
+        IEnumerator BombPayout(List<(CarInstance car, Vector3 from)> hit)
+        {
+            float move2 = Config.BombRewardMove * Config.BombRewardMove;
+            var due = new Queue<Vector3>();
+            int total = 0;
+            float nextPop = 0f;
+            for (float t = 0f; (t < Config.BombRewardWindow && hit.Count > 0) || due.Count > 0; t += Time.deltaTime)
+            {
+                if (t < Config.BombRewardWindow)
+                    for (int i = hit.Count - 1; i >= 0; i--)
+                    {
+                        var (car, from) = hit[i];
+                        if (car == null || car.State != CarState.Loose) { hit.RemoveAt(i); continue; }
+                        var p = car.transform.position;
+                        if ((p - from).sqrMagnitude < move2) continue;
+                        hit.RemoveAt(i);
+                        due.Enqueue(p);
+                    }
+                if (due.Count > 0 && t >= nextPop)
+                {
+                    var p = due.Dequeue();
+                    nextPop = t + 0.07f;
+                    total += Config.BombCarReward;
+                    Economy.Add(Config.BombCarReward);
+                    if (UiRoot.I != null) UiRoot.I.Pop(p, "+$" + Config.BombCarReward);
+                    Sfx.Play(Config.CapsuleCoinClip, p, 0.5f, 1f + Mathf.Min(1f, total * 0.03f));
+                }
+                yield return null;
+            }
+            if (total <= 0) yield break;
+            Messages.Show(string.Format(Loc.Get("msg.bomb_bonus", "Бонус за взрыв: +${0}"), total));
+            if (Save != null) Save.SaveNow("bomb bonus");
         }
 
         IEnumerator BombFlash(Vector3 pos, float radius)

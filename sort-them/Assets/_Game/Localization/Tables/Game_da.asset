@@ -1403,7 +1403,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670345895936
-    m_Localized: Spilleautomat
+    m_Localized: Kapselautomat
     m_Metadata:
       m_Items: []
   - m_Id: 1342900079157248
@@ -1427,7 +1427,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867458
-    m_Localized: "Tom. Alle pr\xE6mier er v\xE6k"
+    m_Localized: "Tom. Alle kapsler er v\xE6k"
     m_Metadata:
       m_Items: []
   - m_Id: 1342900070768640
@@ -1435,7 +1435,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867459
-    m_Localized: "Hvert spin giver en pr\xE6mie"
+    m_Localized: "Hver kapsel gemmer en overraskelse. K\xF8b en kapsel?"
     m_Metadata:
       m_Items: []
   - m_Id: 2862273583374336
@@ -1443,7 +1443,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867457
-    m_Localized: "Pr\xE6mier tilbage: {0}"
+    m_Localized: 'Kapsler tilbage: {0}'
     m_Metadata:
       m_Items: []
   - m_Id: 2515866812932099
@@ -1467,7 +1467,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1300670366867456
-    m_Localized: "Spin \xB7 ${0}"
+    m_Localized: "Indkast \xB7 ${0}"
     m_Metadata:
       m_Items: []
   - m_Id: 426762242
@@ -1649,6 +1649,23 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 30295933353713665
     m_Localized: Rabat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186860670976
+    m_Localized: "Kapslen er \xE5bnet!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836800
+    m_Localized: Tag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836801
+    m_Localized: 'Bomben er gemt i bunken. Find den og kast den mod bilerne: ${0}
+      for hver bil, der flyver'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836802
+    m_Localized: 'Eksplosionsbonus: +${0}'
     m_Metadata:
       m_Items: []
   references:

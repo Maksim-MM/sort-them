@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
@@ -8,6 +9,7 @@ namespace SortThem
     {
         const int Magic = 0x53545331;
         const int Version = 2;
+        const byte LayoutRev = 1;
         const float PosScale = 200f;
 
         readonly GameManager _gm;
@@ -198,6 +200,8 @@ namespace SortThem
             w.Write((ushort)_gm.GiftClaimed.Count);
             foreach (int id in _gm.GiftClaimed) w.Write((ushort)id);
 #endif
+            w.Write((byte)Mathf.Min(255, _gm.BombsDrawn));
+            w.Write(LayoutRev);
             w.Flush();
             return ms.ToArray();
         }
@@ -241,6 +245,7 @@ namespace SortThem
             }
 
             var shelves = _gm.Shelves;
+            var loose = new List<(CarInstance car, Vector3 p, Quaternion q)>();
             for (int i = 0; i < carCount; i++)
             {
                 var car = _gm.Cars[i];
@@ -269,7 +274,7 @@ namespace SortThem
                         var q = new Quaternion(D8(r.ReadSByte()), D8(r.ReadSByte()), D8(r.ReadSByte()), D8(r.ReadSByte()));
                         if (q.x == 0f && q.y == 0f && q.z == 0f && q.w == 0f) q = Quaternion.identity;
                         q.Normalize();
-                        car.SetLoose(p, q, true);
+                        loose.Add((car, p, q));
                         break;
                     }
                     case CarState.Held:
@@ -286,6 +291,10 @@ namespace SortThem
             int gifts = r.BaseStream.Position + 2 <= r.BaseStream.Length ? r.ReadUInt16() : 0;
             for (int i = 0; i < gifts && r.BaseStream.Position + 2 <= r.BaseStream.Length; i++) _gm.GiftClaimed.Add(r.ReadUInt16());
 #endif
+            _gm.BombsDrawn = r.BaseStream.Position < r.BaseStream.Length ? r.ReadByte() : 0;
+            int layoutRev = r.BaseStream.Position < r.BaseStream.Length ? r.ReadByte() : 0;
+            foreach (var (car, p, q) in loose)
+                car.SetLoose(p, layoutRev < 1 && (q * Vector3.up).y < 0f ? q * Quaternion.Euler(0f, 0f, 180f) : q, true);
 
             var inv = _gm.Inventory;
             if (inv != null)

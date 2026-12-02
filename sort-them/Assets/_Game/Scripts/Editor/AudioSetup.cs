@@ -18,6 +18,7 @@ namespace SortThem.Editor
             ("ShelfCompleteClip", "shelf_complete"), ("CollectibleClip", "collectible_pickup"), ("SpecialUpgradeClip", "special_upgrade"),
             ("AbilityClip", "ability"), ("AbilityReadyClip", "ability_ready"), ("AbilityNotReadyClip", "ability_not_ready"),
             ("PurchaseClip", "purchase"), ("SlotLeverClip", "slot_lever"), ("SlotReelClip", "slot_reel"), ("SlotSpinClip", "slot_spin"), ("SlotWinClip", "slot_win"),
+            ("CapsuleCoinClip", "capsule_coin"), ("CapsuleCrankClip", "capsule_crank"), ("CapsuleRattleClip", "capsule_rattle"), ("CapsuleDropClip", "capsule_drop"),
             ("RegisterClickClip", "register_click"), ("RegisterPayClip", "register_pay"), ("UiMoveClip", "ui_move"), ("UiClickClip", "ui_click"),
             ("FootstepWalkClip", "footstep_walk"), ("FootstepRunClip", "footstep_run"), ("BombFuseClip", "bomb_fuse"), ("BombExplodeClip", "bomb_explode")
         };

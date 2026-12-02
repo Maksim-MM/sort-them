@@ -1627,6 +1627,22 @@ MonoBehaviour:
     m_Key: ui.daily.sale
     m_Metadata:
       m_Items: []
+  - m_Id: 31797186860670976
+    m_Key: ui.prize_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836800
+    m_Key: ui.take
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836801
+    m_Key: ui.prize_bomb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31797186885836802
+    m_Key: msg.bomb_bonus
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items:
     - rid: 5306512629804826721

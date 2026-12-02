@@ -51,13 +51,16 @@ namespace SortThem
 
         public static int DiscountPrice(int cost) => Mathf.Max(0, Mathf.CeilToInt(cost * (1f - DiscountValue)));
 
+        public static DailyReward Effective(GameManager gm, DailyReward reward) =>
+            reward.Kind == DailyKind.Spin && gm != null && gm.Upgrades.SlotRemaining + gm.BombsLeft <= 0 ? new DailyReward(DailyKind.Money, gm.Config.SlotSpinCost * reward.Amount) : reward;
+
         public static bool Claim(GameManager gm, out DailyReward reward)
         {
             reward = default;
             if (gm == null || !CanClaim) return false;
             var prefs = SavesReady.Prefs;
             int index = Index;
-            reward = Rewards[index];
+            reward = Effective(gm, Rewards[index]);
             switch (reward.Kind)
             {
                 case DailyKind.Money:

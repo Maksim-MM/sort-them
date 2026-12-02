@@ -259,8 +259,8 @@ namespace SortThem
                     ShowOutline(termMesh);
                 else if (HoverRadio != null && TryMainMesh(HoverRadio, out var radioMesh))
                     ShowOutline(radioMesh);
-                else if (HoverSlotMachine != null && TryMainMesh(HoverSlotMachine, out var slotMesh))
-                    ShowOutline(slotMesh);
+                else if (HoverSlotMachine != null && (HoverSlotMachine.OutlineMesh != null || TryMainMesh(HoverSlotMachine, out _)))
+                    ShowOutline(HoverSlotMachine.OutlineMesh != null ? HoverSlotMachine.OutlineMesh : MainMeshOf(HoverSlotMachine));
                 else if (HoverRegister != null && !GameManager.I.RegisterPaid && TryMainMesh(HoverRegister, out var registerMesh))
                     ShowOutline(registerMesh);
                 else if (HoverBomb != null && GameManager.I.HeldBomb == null && TryMainMesh(HoverBomb, out var bombMesh))
@@ -285,6 +285,8 @@ namespace SortThem
             var t = filter.transform;
             Outline.Show(filter.sharedMesh, t.position, t.rotation, t.lossyScale);
         }
+
+        static MeshFilter MainMeshOf(Component root) => TryMainMesh(root, out var filter) ? filter : null;
 
         static bool TryMainMesh(Component root, out MeshFilter filter)
         {

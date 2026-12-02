@@ -58,7 +58,6 @@ namespace SortThem
         TMP_Text _fadeText;
         Image _fadeSpinner;
         TMP_Text _terminalBalance, _slotBalance, _slotResult, _slotRemaining, _spinLabel;
-        Image _slotIcon;
         Button _spinButton, _spinAdButton;
         RectTransform _premiumRow;
         Button _premiumBuy;
@@ -67,10 +66,6 @@ namespace SortThem
         TMP_Text _spinAdLabel;
         float _adRefreshAt;
         readonly List<Selectable> _slotButtons = new List<Selectable>();
-        UpgradeData _spinReward;
-        bool _spinning, _spinBomb;
-        float _spinUntil = -1f, _spinTickAt;
-        const float SpinDuration = 1.55f, SpinTick = 0.07f;
         static readonly Color Gold = new Color(1f, 0.8f, 0.25f, 1f);
         static readonly Color GoldCooldown = new Color(0.6f, 0.48f, 0.15f, 1f);
         const string GoldHex = "#FFCC40";
@@ -143,7 +138,7 @@ namespace SortThem
         public bool ControlsOpen => _controls != null && _controls.gameObject.activeSelf;
         public bool CreditsOpen => _credits != null && _credits.gameObject.activeSelf;
         public bool Fading => _fade != null && _fade.gameObject.activeSelf;
-        public bool AnyOpen => TerminalOpen || SlotOpen || PauseOpen || SettingsOpen || ControlsOpen || CreditsOpen || UpgradeOpen || ConfirmOpen || DailyOpen || Fading;
+        public bool AnyOpen => TerminalOpen || SlotOpen || PrizeOpen || PauseOpen || SettingsOpen || ControlsOpen || CreditsOpen || UpgradeOpen || ConfirmOpen || DailyOpen || Fading;
 
         void Awake()
         {
@@ -181,6 +176,7 @@ namespace SortThem
             if (ShowCredits) BuildCredits();
             BuildUpgrade();
             BuildConfirm();
+            BuildPrize();
             if (Platform.IsWeb) BuildDaily();
             BuildFade();
             if (!gm.Ready) StartCoroutine(FadeInWhenReady());
@@ -267,7 +263,7 @@ namespace SortThem
             {
                 if (DailyOpen) ClaimDaily();
                 else if (TerminalOpen) CloseTerminal();
-                else if (SlotOpen) CloseSlot();
+                else if (SlotOpen) CloseSlot(); else if (PrizeOpen) ClosePrize();
                 else if (UpgradeOpen) CloseUpgrade();
                 else if (ConfirmOpen) CloseConfirm();
                 else if (SettingsOpen) { CloseSettings(false); }
@@ -285,7 +281,7 @@ namespace SortThem
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             UpdateFps();
 #endif
-            UpdateSpin();
+            UpdatePops();
             UpdateFadeSpinner();
             UpdateUpgrade();
             RefreshTouch();
@@ -838,7 +834,8 @@ namespace SortThem
 
         void BuildSlot()
         {
-            var w = BuildArcadeWindow("SlotMachine", new Vector2(1060f, 780f), "ui.slot", "Слот-машина", true, true);
+            const float screenH = 300f;
+            var w = BuildArcadeWindow("SlotMachine", new Vector2(1060f, ArcadeHeight(screenH, true, true)), "ui.slot", "Автомат с капсулами", true, true);
             _slot = w.Root;
             _slotBalance = BuildBalanceBox(_slot);
             var screen = w.Screen;
@@ -847,34 +844,22 @@ namespace SortThem
             UiFactory.Anchor(prizes.parent as RectTransform, new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(14f, 14f), new Vector2(258f, -14f));
             BuildPrizeList(prizes);
 
-            var reels = UiFactory.Rect(screen, "Reels");
-            UiFactory.Anchor(reels, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(268f, 74f), new Vector2(-14f, -14f));
-            BuildReels(reels);
+            _slotResult = UiFactory.Text(screen, "Result", "", 30f, TextAlignmentOptions.Center, Color.white);
+            _slotResult.textWrappingMode = TextWrappingModes.Normal;
+            UiFactory.Anchor(_slotResult.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(288f, 70f), new Vector2(-34f, -24f));
 
-            var payline = UiFactory.Panel(reels, "Payline", new Color(1f, 0.85f, 0.25f, 0.7f));
-            UiFactory.Anchor(payline, new Vector2(0f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-6f, -3.5f), new Vector2(6f, 3.5f));
-            payline.SetAsLastSibling();
-
-            _slotIcon = UiFactory.Image(screen, "HiddenIcon", null, Gold, Image.Type.Simple);
-            _slotIcon.enabled = false;
-            UiFactory.Anchored(_slotIcon.rectTransform, new Vector2(0f, 0f), Vector2.zero, Vector2.zero);
-
-            _slotResult = UiFactory.Text(screen, "Result", "", 22f, TextAlignmentOptions.Center, Color.white);
-            UiFactory.Anchor(_slotResult.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(268f, 38f), new Vector2(-14f, 70f));
-
-            _slotRemaining = UiFactory.Text(screen, "Remaining", "", 16f, TextAlignmentOptions.Center, new Color(1f, 1f, 1f, 0.55f));
-            UiFactory.Anchor(_slotRemaining.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(268f, 10f), new Vector2(-14f, 36f));
+            _slotRemaining = UiFactory.Text(screen, "Remaining", "", 18f, TextAlignmentOptions.Center, new Color(1f, 1f, 1f, 0.55f));
+            UiFactory.Anchor(_slotRemaining.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(268f, 18f), new Vector2(-14f, 54f));
             FinishArcadeScreen(screen);
 
-            _spinButton = ArcadePanelButton(w, "Spin", Spin, ArcadeCost, 320f, false, 24f, true);
+            _spinButton = ArcadePanelButton(w, "Spin", Spin, ArcadeCost, SlotPayWidth, false, 24f, true);
             _spinLabel = _spinButton.GetComponentInChildren<TMP_Text>();
-            _slotClose = Bind(ArcadePanelButton(w, "Close", CloseSlot, ArcadeNeon, 150f, true), "ui.close", "Закрыть");
+            _slotClose = Bind(ArcadePanelButton(w, "Close", CloseSlot, ArcadeNeon, SlotCancelWidth, false, 22f, true), "ui.cancel", "Отмена");
 
             _slotButtons.Add(_spinButton);
             if (Ads.RewardedAvailable)
             {
-                _spinAdButton = ArcadePanelButton(w, "SpinAd", SpinAd, ArcadeCost, 320f, false, 18f, true);
-                UiFactory.Anchored(_spinAdButton.GetComponent<RectTransform>(), new Vector2(0f, 0.5f), new Vector2(ArcadeButtonInset + 320f + 16f, 0f), new Vector2(320f, ArcadeButtonHeight));
+                _spinAdButton = ArcadePanelButton(w, "SpinAd", SpinAd, ArcadeCost, SlotPayWidth, false, 18f, true);
                 _spinAdLabel = _spinAdButton.GetComponentInChildren<TMP_Text>();
                 _spinAdLabel.margin = new Vector4(30f, 0f, 4f, 0f);
                 _spinAdLabel.enableAutoSizing = true;
@@ -886,7 +871,25 @@ namespace SortThem
                 _slotButtons.Add(_spinAdButton);
             }
             _slotButtons.Add(_slotClose);
+            LayoutSlotButtons();
             _slot.gameObject.SetActive(false);
+        }
+
+        const float SlotPayWidth = 320f, SlotCancelWidth = 240f, SlotButtonGap = 20f;
+
+        void LayoutSlotButtons()
+        {
+            bool ad = _spinAdButton != null && _spinAdButton.gameObject.activeSelf;
+            float x = -(SlotPayWidth + SlotCancelWidth + SlotButtonGap + (ad ? SlotPayWidth + SlotButtonGap : 0f)) * 0.5f;
+            var center = new Vector2(0.5f, 0.5f);
+            UiFactory.Anchored(_spinButton.GetComponent<RectTransform>(), center, new Vector2(x + SlotPayWidth * 0.5f, 0f), new Vector2(SlotPayWidth, ArcadeButtonHeight));
+            x += SlotPayWidth + SlotButtonGap;
+            if (ad)
+            {
+                UiFactory.Anchored(_spinAdButton.GetComponent<RectTransform>(), center, new Vector2(x + SlotPayWidth * 0.5f, 0f), new Vector2(SlotPayWidth, ArcadeButtonHeight));
+                x += SlotPayWidth + SlotButtonGap;
+            }
+            UiFactory.Anchored(_slotClose.GetComponent<RectTransform>(), center, new Vector2(x + SlotCancelWidth * 0.5f, 0f), new Vector2(SlotCancelWidth, ArcadeButtonHeight));
         }
 
         void Spin()
@@ -895,9 +898,7 @@ namespace SortThem
             if (gm == null) return;
             if (DailyRewards.FreeSpins > 0)
             {
-                bool was = _spinning;
-                SpinWith(0);
-                if (!was && _spinning) DailyRewards.UseSpin();
+                if (SpinWith(0)) DailyRewards.UseSpin();
                 return;
             }
             SpinWith(Premium.Price(gm.Config.SlotSpinCost));
@@ -906,7 +907,7 @@ namespace SortThem
         void SpinAd()
         {
             var gm = GameManager.I;
-            if (gm == null || _spinning || !Ads.Ready) return;
+            if (gm == null || Machine == null || Machine.Busy || !Ads.Ready) return;
             Ads.ShowRewarded(ok => { if (ok) SpinWith(0); RefreshSlot(); });
         }
 
@@ -960,59 +961,34 @@ namespace SortThem
             _premiumBuy.interactable = !Ads.Busy;
         }
 
-        void SpinWith(int cost)
+        bool SpinWith(int cost)
         {
             var gm = GameManager.I;
-            if (gm == null || _spinning) return;
+            var machine = Machine;
+            if (gm == null || machine == null || machine.Busy) return false;
+            int prizes = gm.Upgrades.SlotRemaining, bombs = gm.BombsLeft;
+            if (prizes + bombs <= 0) return false;
             UpgradeData reward = null;
-            bool bombsEnabled = gm.Config.BombPrefab != null;
-            bool bomb = bombsEnabled && (gm.Upgrades.SlotRemaining == 0 || Random.value < gm.Config.BombChance);
+            bool bomb = Random.Range(0, prizes + bombs) < bombs;
             if (bomb)
             {
-                if (!gm.Economy.TrySpend(cost)) return;
+                if (!gm.Economy.TrySpend(cost)) return false;
+                gm.BombsDrawn++;
+                gm.SpawnBomb(false);
             }
             else
             {
                 reward = gm.Upgrades.TrySpin(cost);
-                if (reward == null) return;
+                if (reward == null) return false;
+                if (reward.Kind == UpgradeKind.PartsCrate) gm.AddCrates(1);
             }
             Analytics.Track("slot_spin", new Dictionary<string, object> { { "cost", cost }, { "won", reward != null }, { "upgrade_id", reward != null ? reward.Kind.ToString() : "bomb" } });
-            _spinReward = reward;
-            _spinBomb = bomb;
-            _spinning = true;
-            _spinUntil = Time.unscaledTime + SpinDuration;
-            _spinTickAt = 0f;
-            LightBar.SlotSpin(SpinDuration);
             Trophies.Unlock(Trophy.HighRoller);
-            StartReels(reward != null ? reward.Icon : BombIcon);
-            Sfx.PlayUi(gm.Config.SlotLeverClip);
-            Sfx.PlayUi(gm.Config.SlotSpinClip != null ? gm.Config.SlotSpinClip : gm.Config.SlotReelClip);
-            RefreshSlot();
-        }
-
-        void UpdateSpin()
-        {
-            if (!_spinning) return;
-            var gm = GameManager.I;
-            UpdateReels();
-            if (ReelsRunning())
-            {
-                _slotResult.text = "";
-                return;
-            }
-            _spinning = false;
-            var reward = _spinReward;
-            _spinReward = null;
-            string text = reward != null ? RewardText(reward) : Loc.Get("ui.slot_bomb", "Бомба!");
-            var icon = reward != null ? reward.Icon : BombIcon;
-            _slotResult.text = "<color=" + GoldHex + ">" + text + "</color>";
-            Sfx.PlayUi(gm.Config.SlotWinClip);
-            Rumble.ShelfComplete();
-            if (_spinBomb) LightBar.SlotBomb(); else LightBar.SlotWin();
-            if (reward != null) Messages.Show(string.Format(Loc.Get("msg.slot_reward", "Выпало: {0}"), RewardText(reward)));
-            if (reward != null && reward.Kind == UpgradeKind.PartsCrate) gm.AddCrates(1);
-            if (_spinBomb) gm.SpawnBomb();
-            RefreshSlot();
+            gm.Save.SaveNow("capsule");
+            _slot.gameObject.SetActive(false);
+            ClearFocus();
+            machine.Dispense(reward, bomb);
+            return true;
         }
 
         string RewardText(UpgradeData reward)
@@ -1026,25 +1002,26 @@ namespace SortThem
             var gm = GameManager.I;
             if (gm == null || _slotBalance == null) return;
             _slotBalance.text = FormatMoney(gm.Economy.Balance);
-            int left = gm.Upgrades.SlotRemaining;
-            bool bombs = gm.Config.BombPrefab != null;
-            _slotRemaining.text = left > 0
-                ? string.Format(Loc.Get("ui.slot_remaining", "Осталось наград: {0}"), left)
-                : bombs ? Loc.Get("ui.slot_empty_bombs", "Награды закончились. Каждый спин даёт бомбу") : Loc.Get("ui.slot_empty", "Пусто. Все награды выданы");
-            if (!_spinning && _spinUntil < 0f)
-                _slotResult.text = left > 0 ? Loc.Get("ui.slot_idle", "Каждое вращение даёт награду") : "";
+            int left = gm.Upgrades.SlotRemaining + gm.BombsLeft;
+            bool free = Machine != null && !Machine.Busy && left > 0;
+            _slotResult.text = left > 0 ? Loc.Get("ui.slot_idle", "В каждой капсуле сюрприз. Купить капсулу?") : Loc.Get("ui.slot_empty", "Пусто. Все капсулы разобраны");
+            _slotRemaining.text = left > 0 ? string.Format(Loc.Get("ui.slot_remaining", "Капсул осталось: {0}"), left) : "";
             int spinCost = DailyRewards.FreeSpins > 0 ? 0 : Premium.Price(gm.Config.SlotSpinCost);
-            _spinLabel.text = string.Format(Loc.Get("ui.spin", "Крутить · ${0}"), spinCost);
-            _spinButton.interactable = !_spinning && gm.Economy.CanAfford(spinCost) && (left > 0 || bombs);
+            _spinLabel.text = string.Format(Loc.Get("ui.spin", "Закинуть · ${0}"), spinCost);
+            _spinButton.interactable = free && gm.Economy.CanAfford(spinCost);
             if (_spinAdButton != null)
             {
-                if (_spinAdButton.gameObject.activeSelf != Ads.RewardedAvailable) _spinAdButton.gameObject.SetActive(Ads.RewardedAvailable);
-                int adCost = 0;
+                bool show = Ads.RewardedAvailable && left > 0;
+                if (_spinAdButton.gameObject.activeSelf != show)
+                {
+                    _spinAdButton.gameObject.SetActive(show);
+                    LayoutSlotButtons();
+                }
                 bool ready = Ads.Ready;
                 _spinAdLabel.text = ready
-                    ? string.Format(Loc.Get("ui.ad_spin", "За рекламу · ${0}"), adCost)
+                    ? string.Format(Loc.Get("ui.ad_spin", "За рекламу · ${0}"), 0)
                     : string.Format(Loc.Get("ui.ad_wait", "Реклама через {0}"), Ads.RemainingText());
-                _spinAdButton.interactable = ready && !_spinning && gm.Economy.CanAfford(adCost) && (left > 0 || bombs);
+                _spinAdButton.interactable = ready && free;
             }
             RefreshPrizes();
         }
@@ -1452,13 +1429,15 @@ namespace SortThem
         public void CloseTerminal() { _terminal.gameObject.SetActive(false); ClearFocus(); Ads.TryInterstitial(); }
         public void OpenSlot()
         {
+            var machine = Machine;
+            if (machine != null && machine.BallReady) { OpenPrize(); return; }
+            if (machine != null && machine.Dispensing) return;
             Analytics.Track("slot_opened", Analytics.Window(Analytics.FirstTime("slot")));
-            _spinUntil = -1f;
             RefreshSlot();
             _slot.gameObject.SetActive(true);
             _focused = FirstCandidate(_slotButtons);
         }
-        public void CloseSlot() { _slot.gameObject.SetActive(false); ClearFocus(); Ads.TryInterstitial(); }
+        public void CloseSlot() { _slot.gameObject.SetActive(false); ClearFocus(); }
         public void OpenPause() { _pause.gameObject.SetActive(true); _focused = FirstCandidate(_pauseButtons); }
         public void ClosePause() { _pause.gameObject.SetActive(false); ClearFocus(); }
 
@@ -1489,13 +1468,13 @@ namespace SortThem
         {
             if (!AnyOpen) return;
             var gm = GameManager.I;
-            var list = new List<Selectable>(DailyOpen ? _dailyButtons : TerminalOpen ? TerminalCandidates() : SlotOpen ? _slotButtons : UpgradeOpen ? _upgradeButtons : ConfirmOpen ? _confirmButtons : SettingsOpen ? _settingsItems : ControlsOpen ? _controlsItems : CreditsOpen ? _creditsItems : _pauseButtons);
+            var list = new List<Selectable>(DailyOpen ? _dailyButtons : TerminalOpen ? TerminalCandidates() : SlotOpen ? _slotButtons : PrizeOpen ? _prizeButtons : UpgradeOpen ? _upgradeButtons : ConfirmOpen ? _confirmButtons : SettingsOpen ? _settingsItems : ControlsOpen ? _controlsItems : CreditsOpen ? _creditsItems : _pauseButtons);
             if (_focused != null && !Selectable_(_focused)) _focused = Step(list, _focused, 1) ?? FirstCandidate(list);
             if (_focused == null) _focused = FirstCandidate(list);
 
             if (GameInput.Ui.Cancel.Pressed())
             {
-                if (DailyOpen) ClaimDaily(); else if (TerminalOpen) CloseTerminal(); else if (SlotOpen) CloseSlot(); else if (UpgradeOpen) CloseUpgrade(); else if (ConfirmOpen) CloseConfirm(); else if (SettingsOpen) CloseSettings(true); else if (ControlsOpen) CloseControls(true); else if (CreditsOpen) CloseCredits(true); else ClosePause();
+                if (DailyOpen) ClaimDaily(); else if (TerminalOpen) CloseTerminal(); else if (SlotOpen) CloseSlot(); else if (PrizeOpen) ClosePrize(); else if (UpgradeOpen) CloseUpgrade(); else if (ConfirmOpen) CloseConfirm(); else if (SettingsOpen) CloseSettings(true); else if (ControlsOpen) CloseControls(true); else if (CreditsOpen) CloseCredits(true); else ClosePause();
                 return;
             }
             {
