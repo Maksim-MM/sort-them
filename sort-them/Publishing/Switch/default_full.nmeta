@@ -127,8 +127,8 @@
       <Language>Spanish</Language>
       <IconPath>Icon-1024x1024.bmp</IconPath>
     </Icon>
-    <ReleaseVersion>0</ReleaseVersion>
-    <DisplayVersion>1.0.0</DisplayVersion>
+    <ReleaseVersion>1</ReleaseVersion>
+    <DisplayVersion>1.1.0</DisplayVersion>
     <StartupUserAccount>Required</StartupUserAccount>
     <UserAccountSwitchLock>Disable</UserAccountSwitchLock>
     <SupportedLanguage>AmericanEnglish</SupportedLanguage>
@@ -206,5 +206,6 @@
     <ContentsAvailabilityTransitionPolicy>Stable</ContentsAvailabilityTransitionPolicy>
     <HasInGameVoiceChat>False</HasInGameVoiceChat>
     <AlbumFileExport>Allow</AlbumFileExport>
+    <SuppressForceConsoleMode>False</SuppressForceConsoleMode>
   </Application>
 </NintendoSdkMeta>
