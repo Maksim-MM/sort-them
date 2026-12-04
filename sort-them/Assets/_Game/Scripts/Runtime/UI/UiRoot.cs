@@ -1004,7 +1004,7 @@ namespace SortThem
             _slotBalance.text = FormatMoney(gm.Economy.Balance);
             int left = gm.Upgrades.SlotRemaining + gm.BombsLeft;
             bool free = Machine != null && !Machine.Busy && left > 0;
-            _slotResult.text = left > 0 ? Loc.Get("ui.slot_idle", "В каждой капсуле сюрприз. Купить капсулу?") : Loc.Get("ui.slot_empty", "Пусто. Все капсулы разобраны");
+            _slotResult.text = SecondSentenceOnNewLine(left > 0 ? Loc.Get("ui.slot_idle", "В каждой капсуле сюрприз. Купить капсулу?") : Loc.Get("ui.slot_empty", "Пусто. Все капсулы разобраны"));
             _slotRemaining.text = left > 0 ? string.Format(Loc.Get("ui.slot_remaining", "Капсул осталось: {0}"), left) : "";
             int spinCost = DailyRewards.FreeSpins > 0 ? 0 : Premium.Price(gm.Config.SlotSpinCost);
             _spinLabel.text = string.Format(Loc.Get("ui.spin", "Закинуть · ${0}"), spinCost);
@@ -1024,6 +1024,14 @@ namespace SortThem
                 _spinAdButton.interactable = ready && free;
             }
             RefreshPrizes();
+        }
+
+        static string SecondSentenceOnNewLine(string text)
+        {
+            int dot = text.IndexOf(". ", System.StringComparison.Ordinal);
+            if (dot >= 0) return text.Substring(0, dot + 1) + "\n" + text.Substring(dot + 2);
+            int full = text.IndexOf('\u3002');
+            return full >= 0 && full < text.Length - 1 ? text.Substring(0, full + 1) + "\n" + text.Substring(full + 1) : text;
         }
 
         string SlotBonusText(UpgradeKind kind)
