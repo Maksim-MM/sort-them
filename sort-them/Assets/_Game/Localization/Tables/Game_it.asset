@@ -1668,6 +1668,26 @@ MonoBehaviour:
     m_Localized: 'Bonus esplosione: +${0}'
     m_Metadata:
       m_Items: []
+  - m_Id: 33467662699847680
+    m_Localized: Slot machine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425536
+    m_Localized: "Gira \xB7 ${0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425537
+    m_Localized: 'Premi rimasti: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425538
+    m_Localized: Vuota. Tutti i premi sono finiti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425539
+    m_Localized: "Ogni giro d\xE0 un premio"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

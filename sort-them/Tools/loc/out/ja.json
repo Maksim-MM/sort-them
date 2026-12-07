@@ -397,5 +397,10 @@
   "ui.prize_title": "カプセルオープン!",
   "ui.take": "受け取る",
   "ui.prize_bomb": "爆弾は山の中に隠れています。見つけて車に投げよう。吹き飛んだ車1台につき${0}",
-  "msg.bomb_bonus": "爆発ボーナス: +${0}"
+  "msg.bomb_bonus": "爆発ボーナス: +${0}",
+  "ui.reels": "スロットマシン",
+  "ui.reels_spin": "回す · ${0}",
+  "ui.reels_remaining": "残り報酬: {0}",
+  "ui.reels_empty": "空っぽ。報酬はすべて出た",
+  "ui.reels_idle": "回すたびに報酬がもらえる"
 }

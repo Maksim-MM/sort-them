@@ -1669,6 +1669,26 @@ MonoBehaviour:
     m_Localized: 'Explosionsbonus: +${0}'
     m_Metadata:
       m_Items: []
+  - m_Id: 33467662699847680
+    m_Localized: Spielautomat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425536
+    m_Localized: "Drehen \xB7 ${0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425537
+    m_Localized: "Belohnungen \xFCbrig: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425538
+    m_Localized: Leer. Alle Belohnungen sind weg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425539
+    m_Localized: Jeder Dreh bringt eine Belohnung
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

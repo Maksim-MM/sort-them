@@ -1670,6 +1670,26 @@ MonoBehaviour:
     m_Localized: "R\xE4j\xE4hdysbonus: +${0}"
     m_Metadata:
       m_Items: []
+  - m_Id: 33467662699847680
+    m_Localized: "Hedelm\xE4peli"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425536
+    m_Localized: "Py\xF6r\xE4yt\xE4 \xB7 ${0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425537
+    m_Localized: "Palkintoja j\xE4ljell\xE4: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425538
+    m_Localized: "Tyhj\xE4. Kaikki palkinnot on jaettu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425539
+    m_Localized: "Jokainen py\xF6r\xE4ytys antaa palkinnon"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

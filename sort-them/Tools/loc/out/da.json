@@ -397,5 +397,10 @@
   "ui.prize_title": "Kapslen er åbnet!",
   "ui.take": "Tag",
   "ui.prize_bomb": "Bomben er gemt i bunken. Find den og kast den mod bilerne: ${0} for hver bil, der flyver",
-  "msg.bomb_bonus": "Eksplosionsbonus: +${0}"
+  "msg.bomb_bonus": "Eksplosionsbonus: +${0}",
+  "ui.reels": "Spilleautomat",
+  "ui.reels_spin": "Spin · ${0}",
+  "ui.reels_remaining": "Præmier tilbage: {0}",
+  "ui.reels_empty": "Tom. Alle præmier er væk",
+  "ui.reels_idle": "Hvert spin giver en præmie"
 }

@@ -1668,6 +1668,26 @@ MonoBehaviour:
     m_Localized: 'Eksplosjonsbonus: +${0}'
     m_Metadata:
       m_Items: []
+  - m_Id: 33467662699847680
+    m_Localized: Spilleautomat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425536
+    m_Localized: "Spinn \xB7 ${0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425537
+    m_Localized: "Bel\xF8nninger igjen: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425538
+    m_Localized: "Tomt. Alle bel\xF8nninger er delt ut"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425539
+    m_Localized: "Hvert spinn gir en bel\xF8nning"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

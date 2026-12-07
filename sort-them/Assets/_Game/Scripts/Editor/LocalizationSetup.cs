@@ -161,6 +161,11 @@ namespace SortThem.Editor
             LocUtil.Set("ui.spin", "Закинуть · ${0}", "Insert · ${0}");
             LocUtil.Set("ui.slot_remaining", "Капсул осталось: {0}", "Capsules left: {0}");
             LocUtil.Set("ui.slot_empty", "Пусто. Все капсулы разобраны", "Empty. All capsules are gone");
+            LocUtil.Set("ui.reels", "Слот-машина", "Slot Machine");
+            LocUtil.Set("ui.reels_spin", "Крутить · ${0}", "Spin · ${0}");
+            LocUtil.Set("ui.reels_remaining", "Осталось наград: {0}", "Rewards left: {0}");
+            LocUtil.Set("ui.reels_empty", "Пусто. Все награды выданы", "Empty. All rewards are out");
+            LocUtil.Set("ui.reels_idle", "Каждое вращение даёт награду", "Every spin gives a reward");
             LocUtil.Set("ui.slot_empty_bombs", "Награды закончились. Каждый спин даёт бомбу", "Rewards are out. Every spin drops a bomb");
             LocUtil.Set("ui.slot_bomb", "Бомба!", "Bomb!");
             LocUtil.Set("msg.bomb_spawned", "Из автомата выпала бомба, ищи в куче", "A bomb dropped from the machine, find it in the pile");

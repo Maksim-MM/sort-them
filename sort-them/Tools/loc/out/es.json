@@ -402,5 +402,10 @@
   "ui.prize_title": "¡Cápsula abierta!",
   "ui.take": "Recoger",
   "ui.prize_bomb": "La bomba está escondida en el montón. Encuéntrala y lánzala a los coches: ${0} por cada uno que salga volando",
-  "msg.bomb_bonus": "Bonus por explosión: +${0}"
+  "msg.bomb_bonus": "Bonus por explosión: +${0}",
+  "ui.reels": "Tragaperras",
+  "ui.reels_spin": "Tirar · ${0}",
+  "ui.reels_remaining": "Premios restantes: {0}",
+  "ui.reels_empty": "Vacía. Se han agotado los premios",
+  "ui.reels_idle": "Cada tirada da un premio"
 }

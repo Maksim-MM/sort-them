@@ -281,6 +281,7 @@ namespace SortThem
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             UpdateFps();
 #endif
+            UpdateSpin();
             UpdatePops();
             UpdateFadeSpinner();
             UpdateUpgrade();
@@ -834,6 +835,7 @@ namespace SortThem
 
         void BuildSlot()
         {
+            if (SlotVariant.Reels) { BuildSlotReels(); return; }
             const float screenH = 300f;
             var w = BuildArcadeWindow("SlotMachine", new Vector2(1060f, ArcadeHeight(screenH, true, true)), "ui.slot", "Автомат с капсулами", true, true);
             _slot = w.Root;
@@ -907,7 +909,7 @@ namespace SortThem
         void SpinAd()
         {
             var gm = GameManager.I;
-            if (gm == null || Machine == null || Machine.Busy || !Ads.Ready) return;
+            if (gm == null || Machine == null || Machine.Busy || _spinning || !Ads.Ready) return;
             Ads.ShowRewarded(ok => { if (ok) SpinWith(0); RefreshSlot(); });
         }
 
@@ -965,7 +967,7 @@ namespace SortThem
         {
             var gm = GameManager.I;
             var machine = Machine;
-            if (gm == null || machine == null || machine.Busy) return false;
+            if (gm == null || machine == null || machine.Busy || _spinning) return false;
             int prizes = gm.Upgrades.SlotRemaining, bombs = gm.BombsLeft;
             if (prizes + bombs <= 0) return false;
             UpgradeData reward = null;
@@ -985,6 +987,7 @@ namespace SortThem
             Analytics.Track("slot_spin", new Dictionary<string, object> { { "cost", cost }, { "won", reward != null }, { "upgrade_id", reward != null ? reward.Kind.ToString() : "bomb" } });
             Trophies.Unlock(Trophy.HighRoller);
             gm.Save.SaveNow("capsule");
+            if (SlotVariant.Reels) { StartSpin(reward, bomb); return true; }
             _slot.gameObject.SetActive(false);
             ClearFocus();
             machine.Dispense(reward, bomb);
@@ -1003,11 +1006,15 @@ namespace SortThem
             if (gm == null || _slotBalance == null) return;
             _slotBalance.text = FormatMoney(gm.Economy.Balance);
             int left = gm.Upgrades.SlotRemaining + gm.BombsLeft;
-            bool free = Machine != null && !Machine.Busy && left > 0;
-            _slotResult.text = SecondSentenceOnNewLine(left > 0 ? Loc.Get("ui.slot_idle", "В каждой капсуле сюрприз. Купить капсулу?") : Loc.Get("ui.slot_empty", "Пусто. Все капсулы разобраны"));
-            _slotRemaining.text = left > 0 ? string.Format(Loc.Get("ui.slot_remaining", "Капсул осталось: {0}"), left) : "";
+            bool free = Machine != null && !Machine.Busy && !_spinning && left > 0;
+            if (SlotVariant.Reels) RefreshReelsText(left);
+            else
+            {
+                _slotResult.text = SecondSentenceOnNewLine(left > 0 ? Loc.Get("ui.slot_idle", "В каждой капсуле сюрприз. Купить капсулу?") : Loc.Get("ui.slot_empty", "Пусто. Все капсулы разобраны"));
+                _slotRemaining.text = left > 0 ? string.Format(Loc.Get("ui.slot_remaining", "Капсул осталось: {0}"), left) : "";
+            }
             int spinCost = DailyRewards.FreeSpins > 0 ? 0 : Premium.Price(gm.Config.SlotSpinCost);
-            _spinLabel.text = string.Format(Loc.Get("ui.spin", "Закинуть · ${0}"), spinCost);
+            _spinLabel.text = string.Format(SlotVariant.Reels ? Loc.Get("ui.reels_spin", "Крутить · ${0}") : Loc.Get("ui.spin", "Закинуть · ${0}"), spinCost);
             _spinButton.interactable = free && gm.Economy.CanAfford(spinCost);
             if (_spinAdButton != null)
             {
@@ -1440,6 +1447,7 @@ namespace SortThem
             var machine = Machine;
             if (machine != null && machine.BallReady) { OpenPrize(); return; }
             if (machine != null && machine.Dispensing) return;
+            _spinUntil = -1f;
             Analytics.Track("slot_opened", Analytics.Window(Analytics.FirstTime("slot")));
             RefreshSlot();
             _slot.gameObject.SetActive(true);

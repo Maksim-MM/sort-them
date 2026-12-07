@@ -1643,6 +1643,26 @@ MonoBehaviour:
     m_Key: msg.bomb_bonus
     m_Metadata:
       m_Items: []
+  - m_Id: 33467662699847680
+    m_Key: ui.reels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425536
+    m_Key: ui.reels_spin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425537
+    m_Key: ui.reels_remaining
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425538
+    m_Key: ui.reels_empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425539
+    m_Key: ui.reels_idle
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items:
     - rid: 5306512629804826721

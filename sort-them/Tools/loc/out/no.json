@@ -397,5 +397,10 @@
   "ui.prize_title": "Kapselen er åpnet!",
   "ui.take": "Ta",
   "ui.prize_bomb": "Bomben er gjemt i haugen. Finn den og kast den på bilene: ${0} for hver bil som flyr",
-  "msg.bomb_bonus": "Eksplosjonsbonus: +${0}"
+  "msg.bomb_bonus": "Eksplosjonsbonus: +${0}",
+  "ui.reels": "Spilleautomat",
+  "ui.reels_spin": "Spinn · ${0}",
+  "ui.reels_remaining": "Belønninger igjen: {0}",
+  "ui.reels_empty": "Tomt. Alle belønninger er delt ut",
+  "ui.reels_idle": "Hvert spinn gir en belønning"
 }

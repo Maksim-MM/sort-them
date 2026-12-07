@@ -82,3 +82,6 @@ crashlytics-build.properties
 # Addressables: link.xml создаётся на время сборки игрока и удаляется после
 /[Aa]ssets/AddressableAssetsData/link.xml*
 /[Tt]ools/diag_log.txt
+
+# Концепт следующей игры (черновики, не для репозитория)
+/Docs/next-game/

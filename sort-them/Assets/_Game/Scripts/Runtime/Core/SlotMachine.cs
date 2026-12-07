@@ -6,6 +6,8 @@ namespace SortThem
 {
     public class SlotMachine : MonoBehaviour
     {
+        public bool Reels;
+        public GameObject Other;
         public MeshFilter Body;
         public Transform BallRoot;
         public Transform Knob;
@@ -43,6 +45,12 @@ namespace SortThem
 
         void Awake()
         {
+            if (Reels != SlotVariant.Reels)
+            {
+                if (Other != null) Other.SetActive(true);
+                gameObject.SetActive(false);
+                return;
+            }
             if (ExitBall == null) return;
             _exitFilter = ExitBall.GetComponent<MeshFilter>();
             _exitRenderer = ExitBall.GetComponent<MeshRenderer>();

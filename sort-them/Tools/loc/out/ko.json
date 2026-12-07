@@ -397,5 +397,10 @@
   "ui.prize_title": "캡슐 오픈!",
   "ui.take": "받기",
   "ui.prize_bomb": "폭탄이 더미 속에 숨어 있어요. 찾아서 자동차에 던지세요. 날아간 자동차 한 대당 ${0}",
-  "msg.bomb_bonus": "폭발 보너스: +${0}"
+  "msg.bomb_bonus": "폭발 보너스: +${0}",
+  "ui.reels": "슬롯머신",
+  "ui.reels_spin": "돌리기 · ${0}",
+  "ui.reels_remaining": "남은 보상: {0}",
+  "ui.reels_empty": "비었어요. 보상이 모두 나갔어요",
+  "ui.reels_idle": "돌릴 때마다 보상이 나와요"
 }

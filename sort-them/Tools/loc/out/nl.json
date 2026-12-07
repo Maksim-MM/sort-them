@@ -397,5 +397,10 @@
   "ui.prize_title": "Capsule geopend!",
   "ui.take": "Pakken",
   "ui.prize_bomb": "De bom zit verstopt in de stapel. Zoek hem en gooi hem op de auto's: ${0} voor elke auto die wegvliegt",
-  "msg.bomb_bonus": "Explosiebonus: +${0}"
+  "msg.bomb_bonus": "Explosiebonus: +${0}",
+  "ui.reels": "Gokautomaat",
+  "ui.reels_spin": "Draaien · ${0}",
+  "ui.reels_remaining": "Prijzen over: {0}",
+  "ui.reels_empty": "Leeg. Alle prijzen zijn op",
+  "ui.reels_idle": "Elke draai geeft een prijs"
 }

@@ -1669,6 +1669,26 @@ MonoBehaviour:
     m_Localized: "Bonus por explosi\xF3n: +${0}"
     m_Metadata:
       m_Items: []
+  - m_Id: 33467662699847680
+    m_Localized: Tragaperras
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425536
+    m_Localized: "Tirar \xB7 ${0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425537
+    m_Localized: 'Premios restantes: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425538
+    m_Localized: "Vac\xEDa. Se han agotado los premios"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425539
+    m_Localized: Cada tirada da un premio
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

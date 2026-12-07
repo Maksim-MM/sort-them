@@ -402,5 +402,10 @@
   "ui.prize_title": "Capsula aperta!",
   "ui.take": "Prendi",
   "ui.prize_bomb": "La bomba è nascosta nel mucchio. Trovala e lanciala sulle macchinine: ${0} per ognuna che vola via",
-  "msg.bomb_bonus": "Bonus esplosione: +${0}"
+  "msg.bomb_bonus": "Bonus esplosione: +${0}",
+  "ui.reels": "Slot machine",
+  "ui.reels_spin": "Gira · ${0}",
+  "ui.reels_remaining": "Premi rimasti: {0}",
+  "ui.reels_empty": "Vuota. Tutti i premi sono finiti",
+  "ui.reels_idle": "Ogni giro dà un premio"
 }

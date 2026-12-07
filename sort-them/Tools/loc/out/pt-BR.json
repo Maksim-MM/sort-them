@@ -402,5 +402,10 @@
   "ui.prize_title": "Cápsula aberta!",
   "ui.take": "Pegar",
   "ui.prize_bomb": "A bomba está escondida na pilha. Encontre-a e jogue nos carrinhos: ${0} para cada um que voar",
-  "msg.bomb_bonus": "Bônus de explosão: +${0}"
+  "msg.bomb_bonus": "Bônus de explosão: +${0}",
+  "ui.reels": "Caça-níquel",
+  "ui.reels_spin": "Girar · ${0}",
+  "ui.reels_remaining": "Prêmios restantes: {0}",
+  "ui.reels_empty": "Vazio. Todos os prêmios acabaram",
+  "ui.reels_idle": "Cada giro dá um prêmio"
 }

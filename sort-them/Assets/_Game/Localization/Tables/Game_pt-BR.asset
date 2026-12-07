@@ -1669,6 +1669,26 @@ MonoBehaviour:
     m_Localized: "B\xF4nus de explos\xE3o: +${0}"
     m_Metadata:
       m_Items: []
+  - m_Id: 33467662699847680
+    m_Localized: "Ca\xE7a-n\xEDquel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425536
+    m_Localized: "Girar \xB7 ${0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425537
+    m_Localized: "Pr\xEAmios restantes: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425538
+    m_Localized: "Vazio. Todos os pr\xEAmios acabaram"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425539
+    m_Localized: "Cada giro d\xE1 um pr\xEAmio"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

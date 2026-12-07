@@ -402,5 +402,10 @@
   "ui.prize_title": "Kapsül açıldı!",
   "ui.take": "Al",
   "ui.prize_bomb": "Bomba yığının içinde saklı. Onu bul ve arabalara at: uçan her araba için ${0}",
-  "msg.bomb_bonus": "Patlama bonusu: +${0}"
+  "msg.bomb_bonus": "Patlama bonusu: +${0}",
+  "ui.reels": "Slot Makinesi",
+  "ui.reels_spin": "Çevir · ${0}",
+  "ui.reels_remaining": "Kalan ödül: {0}",
+  "ui.reels_empty": "Boş. Tüm ödüller dağıtıldı",
+  "ui.reels_idle": "Her çevirme bir ödül verir"
 }

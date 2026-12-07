@@ -857,6 +857,52 @@ namespace SortThem.Editor
             var root = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
             root.name = "SlotMachine";
             root.transform.SetPositionAndRotation(new Vector3(ArcadeX, 0f, SouthZ - 0.44f), Quaternion.Euler(0f, SlotYaw, 0f));
+            root.GetComponent<SlotMachine>().Other = BuildSlotMachineReels();
+        }
+
+        static GameObject BuildSlotMachineReels()
+        {
+            foreach (var go in SceneManager.GetActiveScene().GetRootGameObjects())
+                if (go.name == SlotReelsName) Object.DestroyImmediate(go);
+
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(SlotMachinePrefab);
+            if (prefab == null)
+            {
+                Debug.LogError("SortThem: slot machine model not found at " + SlotMachinePrefab);
+                return null;
+            }
+            if (_rack == null) CreateMaterials();
+
+            var root = new GameObject(SlotReelsName);
+            root.transform.SetPositionAndRotation(new Vector3(ArcadeX, 0f, SouthZ - 0.44f), Quaternion.Euler(0f, SlotYaw, 0f));
+
+            var machine = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+            machine.name = "Machine";
+            machine.transform.SetParent(root.transform, false);
+            machine.transform.localRotation = Quaternion.identity;
+            machine.transform.localPosition = Vector3.zero;
+
+            var body = machine.transform.Find("SlotMachine_Body");
+            var bodyRenderer = body != null ? body.GetComponent<MeshRenderer>() : null;
+            var local = LocalBoundsIn(root.transform, bodyRenderer != null ? bodyRenderer.gameObject : machine);
+            machine.transform.localScale *= SlotStandW / local.size.x;
+
+            local = LocalBoundsIn(root.transform, bodyRenderer != null ? bodyRenderer.gameObject : machine);
+            float standW = local.size.x;
+            float standD = local.size.z + 0.04f;
+
+            Panel("Stand", root.transform, new Vector3(local.center.x, SlotStandH * 0.5f, local.center.z), new Vector3(standW, SlotStandH, standD), _rack, SlabTile);
+            Panel("StandTop", root.transform, new Vector3(local.center.x, SlotStandH + BoardT * 0.5f, local.center.z),
+                new Vector3(standW + CapOverhang * 2f, BoardT, standD + CapOverhang * 2f), _board, SlabTile);
+
+            var all = LocalBoundsIn(root.transform, machine);
+            machine.transform.localPosition += new Vector3(0f, SlotStandH + BoardT - all.min.y, 0f);
+
+            foreach (var t in root.GetComponentsInChildren<Transform>(true)) t.gameObject.isStatic = false;
+
+            root.AddComponent<SlotMachine>().Reels = true;
+            root.SetActive(false);
+            return root;
         }
 
         static Bounds LocalBoundsIn(Transform space, GameObject go)
@@ -1210,6 +1256,7 @@ namespace SortThem.Editor
         const string ArcadePrefab = "Assets/_Game/Art/Models/ArcadeMachine/arcade_machine.fbx";
         const float ArcadeHeight = 1.75f;
         const string SlotMachinePrefab = "Assets/_Game/Prefabs/SlotMachine.prefab";
+        const string SlotReelsName = "SlotMachineReels";
         const float SlotStandH = 0.9f, SlotStandW = 0.62f, SlotStandD = 0.52f;
         const float SlotMachineH = 0.62f;
         const float SlotYaw = 270f;

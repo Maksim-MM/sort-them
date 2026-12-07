@@ -1674,6 +1674,26 @@ MonoBehaviour:
     m_Localized: 'Bonus za wybuch: +${0}'
     m_Metadata:
       m_Items: []
+  - m_Id: 33467662699847680
+    m_Localized: "Jednor\u0119ki bandyta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425536
+    m_Localized: "Zakr\u0119\u0107 \xB7 ${0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425537
+    m_Localized: "Pozosta\u0142o nagr\xF3d: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425538
+    m_Localized: Pusto. Wszystkie nagrody rozdane
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425539
+    m_Localized: "Ka\u017Cde zakr\u0119cenie daje nagrod\u0119"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

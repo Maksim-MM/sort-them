@@ -397,5 +397,10 @@
   "ui.prize_title": "Kapseln är öppnad!",
   "ui.take": "Ta",
   "ui.prize_bomb": "Bomben är gömd i högen. Hitta den och kasta den på bilarna: ${0} för varje bil som flyger iväg",
-  "msg.bomb_bonus": "Explosionsbonus: +${0}"
+  "msg.bomb_bonus": "Explosionsbonus: +${0}",
+  "ui.reels": "Enarmad bandit",
+  "ui.reels_spin": "Snurra · ${0}",
+  "ui.reels_remaining": "Priser kvar: {0}",
+  "ui.reels_empty": "Tomt. Alla priser är slut",
+  "ui.reels_idle": "Varje snurr ger ett pris"
 }

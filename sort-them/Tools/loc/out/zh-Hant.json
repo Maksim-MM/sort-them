@@ -397,5 +397,10 @@
   "ui.prize_title": "扭蛋打開了!",
   "ui.take": "領取",
   "ui.prize_bomb": "炸彈藏在車堆裡。找到它並丟向小車:每炸飛一輛得 ${0}",
-  "msg.bomb_bonus": "爆炸獎勵:+${0}"
+  "msg.bomb_bonus": "爆炸獎勵:+${0}",
+  "ui.reels": "拉霸機",
+  "ui.reels_spin": "拉霸 · ${0}",
+  "ui.reels_remaining": "剩餘獎勵：{0}",
+  "ui.reels_empty": "空了。獎勵已全部發完",
+  "ui.reels_idle": "每拉一次都有獎勵"
 }

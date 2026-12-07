@@ -1668,6 +1668,26 @@ MonoBehaviour:
     m_Localized: 'Explosiebonus: +${0}'
     m_Metadata:
       m_Items: []
+  - m_Id: 33467662699847680
+    m_Localized: Gokautomaat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425536
+    m_Localized: "Draaien \xB7 ${0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425537
+    m_Localized: 'Prijzen over: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425538
+    m_Localized: Leeg. Alle prijzen zijn op
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425539
+    m_Localized: Elke draai geeft een prijs
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

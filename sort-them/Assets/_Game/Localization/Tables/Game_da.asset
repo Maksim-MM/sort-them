@@ -1668,6 +1668,26 @@ MonoBehaviour:
     m_Localized: 'Eksplosionsbonus: +${0}'
     m_Metadata:
       m_Items: []
+  - m_Id: 33467662699847680
+    m_Localized: Spilleautomat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425536
+    m_Localized: "Spin \xB7 ${0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425537
+    m_Localized: "Pr\xE6mier tilbage: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425538
+    m_Localized: "Tom. Alle pr\xE6mier er v\xE6k"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33467662863425539
+    m_Localized: "Hvert spin giver en pr\xE6mie"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

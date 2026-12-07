@@ -402,5 +402,10 @@
   "ui.prize_title": "Kapsułka otwarta!",
   "ui.take": "Odbierz",
   "ui.prize_bomb": "Bomba jest ukryta w stosie. Znajdź ją i rzuć w autka: ${0} za każde, które odleci",
-  "msg.bomb_bonus": "Bonus za wybuch: +${0}"
+  "msg.bomb_bonus": "Bonus za wybuch: +${0}",
+  "ui.reels": "Jednoręki bandyta",
+  "ui.reels_spin": "Zakręć · ${0}",
+  "ui.reels_remaining": "Pozostało nagród: {0}",
+  "ui.reels_empty": "Pusto. Wszystkie nagrody rozdane",
+  "ui.reels_idle": "Każde zakręcenie daje nagrodę"
 }

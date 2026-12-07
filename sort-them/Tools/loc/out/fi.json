@@ -397,5 +397,10 @@
   "ui.prize_title": "Kapseli avattu!",
   "ui.take": "Ota",
   "ui.prize_bomb": "Pommi on piilossa kasassa. Etsi se ja heitä autoihin: ${0} jokaisesta lentävästä autosta",
-  "msg.bomb_bonus": "Räjähdysbonus: +${0}"
+  "msg.bomb_bonus": "Räjähdysbonus: +${0}",
+  "ui.reels": "Hedelmäpeli",
+  "ui.reels_spin": "Pyöräytä · ${0}",
+  "ui.reels_remaining": "Palkintoja jäljellä: {0}",
+  "ui.reels_empty": "Tyhjä. Kaikki palkinnot on jaettu",
+  "ui.reels_idle": "Jokainen pyöräytys antaa palkinnon"
 }

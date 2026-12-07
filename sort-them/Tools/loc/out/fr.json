@@ -402,5 +402,10 @@
   "ui.prize_title": "Capsule ouverte !",
   "ui.take": "Prendre",
   "ui.prize_bomb": "La bombe est cachée dans le tas. Trouve-la et lance-la sur les voitures : ${0} pour chacune qui s'envole",
-  "msg.bomb_bonus": "Bonus d'explosion : +${0}"
+  "msg.bomb_bonus": "Bonus d'explosion : +${0}",
+  "ui.reels": "Machine à sous",
+  "ui.reels_spin": "Tourner · ${0}",
+  "ui.reels_remaining": "Récompenses restantes : {0}",
+  "ui.reels_empty": "Vide. Toutes les récompenses ont été distribuées",
+  "ui.reels_idle": "Chaque tour donne une récompense"
 }

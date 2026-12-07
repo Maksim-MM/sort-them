@@ -397,5 +397,10 @@
   "ui.prize_title": "扭蛋打开了!",
   "ui.take": "领取",
   "ui.prize_bomb": "炸弹藏在车堆里。找到它并扔向小车:每炸飞一辆得 ${0}",
-  "msg.bomb_bonus": "爆炸奖励:+${0}"
+  "msg.bomb_bonus": "爆炸奖励:+${0}",
+  "ui.reels": "老虎机",
+  "ui.reels_spin": "转动 · ${0}",
+  "ui.reels_remaining": "剩余奖励：{0}",
+  "ui.reels_empty": "空了。奖励已全部发完",
+  "ui.reels_idle": "每转一次都有奖励"
 }

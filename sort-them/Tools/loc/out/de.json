@@ -402,5 +402,10 @@
   "ui.prize_title": "Kapsel geöffnet!",
   "ui.take": "Nehmen",
   "ui.prize_bomb": "Die Bombe ist im Haufen versteckt. Finde sie und wirf sie auf die Autos: ${0} für jedes, das wegfliegt",
-  "msg.bomb_bonus": "Explosionsbonus: +${0}"
+  "msg.bomb_bonus": "Explosionsbonus: +${0}",
+  "ui.reels": "Spielautomat",
+  "ui.reels_spin": "Drehen · ${0}",
+  "ui.reels_remaining": "Belohnungen übrig: {0}",
+  "ui.reels_empty": "Leer. Alle Belohnungen sind weg",
+  "ui.reels_idle": "Jeder Dreh bringt eine Belohnung"
 }
