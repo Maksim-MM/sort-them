@@ -757,7 +757,7 @@ PlayerSettings:
   ps4MasterVersion: 01.00
   ps4AppVersion: 01.00
   ps4AppType: 0
-  ps4ParamSfxPath: Publishing/PS4/param_full.sfx
+  ps4ParamSfxPath: Publishing/PS4/param_patch.sfx
   ps4VideoOutPixelFormat: 0
   ps4VideoOutInitialWidth: 1920
   ps4VideoOutBaseModeInitialWidth: 1920
@@ -805,9 +805,9 @@ PlayerSettings:
   ps4ScriptOptimizationLevel: 2
   ps4Audio3dVirtualSpeakerCount: 14
   ps4attribCpuUsage: 0
-  ps4PatchPkgPath: 
+  ps4PatchPkgPath: Builds/PS4/HB2226-CUSA60381_00-0764869680693427-A0100-V0100.pkg
   ps4PatchLatestPkgPath: 
-  ps4PatchChangeinfoPath: 
+  ps4PatchChangeinfoPath: Publishing/PS4/ChangeInfo
   ps4PatchDayOne: 0
   ps4attribUserManagement: 0
   ps4attribMoveSupport: 0
