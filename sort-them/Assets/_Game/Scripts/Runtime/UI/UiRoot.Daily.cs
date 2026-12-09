@@ -21,6 +21,7 @@ namespace SortThem
         RectTransform _daily;
         TMP_Text _dailyTitle, _dailyButtonLabel;
         bool _dailyShown;
+        float _dailyDelay;
         readonly List<DailyCell> _dailyCells = new List<DailyCell>();
         readonly List<Selectable> _dailyButtons = new List<Selectable>();
 
@@ -136,6 +137,7 @@ namespace SortThem
             if (gm == null || !gm.Ready || !gm.TutorialDone || Tutorial.Running || Ads.Busy) return;
             if (!DailyRewards.Enabled) return;
             if (!DailyRewards.CanClaim && _dailyShown) return;
+            if (Platform.QuickStart && !_dailyShown && (_dailyDelay += Time.unscaledDeltaTime) < 2f) return;
             _dailyShown = true;
             RefreshDaily();
             _daily.gameObject.SetActive(true);

@@ -50,7 +50,7 @@ namespace SortThem
             ShowLogo();
             _ready = true;
             _shownAt = Time.unscaledTime;
-            Platform.RaiseGameReady();
+            if (!Platform.QuickStart) Platform.RaiseGameReady();
             CarAssets.Preload(Catalog);
             while (CarAssets.Total > 0 && !CarAssets.IsReady) yield return null;
             _load = SceneManager.LoadSceneAsync(NextScene, LoadSceneMode.Single);
@@ -72,14 +72,18 @@ namespace SortThem
                     _label.rectTransform.localScale = new Vector3(scale, scale, 1f);
                 }
             }
-            if (_ready && !_started && AnyPress(out bool fromPad)) StartCoroutine(Go(fromPad));
+            if (_ready && !_started)
+            {
+                bool fromPad = false;
+                if (Platform.QuickStart || AnyPress(out fromPad)) StartCoroutine(Go(fromPad));
+            }
             Rumble.Tick();
         }
 
         IEnumerator Go(bool fromPad)
         {
             _started = true;
-            Sfx.PlayUi(Click);
+            if (!Platform.QuickStart) Sfx.PlayUi(Click);
             if (fromPad) Rumble.UiClick();
             _label.text = _textLoading;
             _label.rectTransform.localScale = Vector3.one;

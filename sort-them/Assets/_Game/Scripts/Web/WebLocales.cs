@@ -13,10 +13,15 @@ namespace SortThem.Web
         {
             public Locale GetStartupLocale(ILocalesProvider availableLocales)
             {
+                var lang = Application.systemLanguage;
+                if (IsCrazyGames())
+                {
+                    Locale system = availableLocales.GetLocale(SystemCode(lang));
+                    if (system != null) return system;
+                }
                 string code = PlatformCode();
                 Locale locale = code != null ? availableLocales.GetLocale(code) : null;
                 if (locale != null) return locale;
-                var lang = Application.systemLanguage;
                 bool ru = lang == SystemLanguage.Russian || lang == SystemLanguage.Ukrainian || lang == SystemLanguage.Belarusian;
                 return availableLocales.GetLocale(ru ? "ru" : "en");
             }
@@ -35,6 +40,30 @@ namespace SortThem.Web
             var available = LocalizationSettings.AvailableLocales;
             if (available == null) return;
             available.Locales.RemoveAll(l => l == null || !Codes.Contains(l.Identifier.Code));
+        }
+
+        static bool IsCrazyGames()
+        {
+            try { return Playgama.Bridge.platform.id == "crazy_games"; }
+            catch { return false; }
+        }
+
+        static string SystemCode(SystemLanguage lang)
+        {
+            switch (lang)
+            {
+                case SystemLanguage.Russian:
+                case SystemLanguage.Ukrainian:
+                case SystemLanguage.Belarusian: return "ru";
+                case SystemLanguage.Spanish: return "es";
+                case SystemLanguage.German: return "de";
+                case SystemLanguage.French: return "fr";
+                case SystemLanguage.Italian: return "it";
+                case SystemLanguage.Portuguese: return "pt-BR";
+                case SystemLanguage.Turkish: return "tr";
+                case SystemLanguage.Polish: return "pl";
+                default: return "en";
+            }
         }
 
         static string PlatformCode()

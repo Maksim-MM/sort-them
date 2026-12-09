@@ -26,6 +26,7 @@ namespace SortThem.Web
         {
             Instance = this;
             var platform = Bridge.platform;
+            Platform.QuickStart = true;
             Ads.Services = new WebAds();
             Premium.Refresh();
             _audioOff = !platform.isAudioEnabled;

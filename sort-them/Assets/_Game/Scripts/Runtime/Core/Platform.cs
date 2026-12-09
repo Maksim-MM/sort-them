@@ -11,6 +11,8 @@ namespace SortThem
         static bool? _mobile;
         static bool? _shadows;
 
+        public static bool QuickStart;
+
         public static bool IsMobile
         {
             get
