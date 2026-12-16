@@ -18,7 +18,7 @@ MonoBehaviour:
   settingsList:
   - runtimePlatform: 2
     targetMicrosoftGdk: 1
-    gameConfigAsset: {fileID: 0}
+    gameConfigAsset: {fileID: -944628639613478452, guid: 82647f740b02f474d9805f2f657f9aa0, type: 3}
     shellVisualsMode: 0
     createScriptingDefine: 1
     createPackage: 0
