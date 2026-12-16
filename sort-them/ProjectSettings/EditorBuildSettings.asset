@@ -15,6 +15,7 @@ EditorBuildSettings:
     path: Assets/_Game/Scenes/Main.unity
     guid: 5c9c78da3b08b4a3b97a8a3cad6cf339
   m_configObjects:
+    Unity.Microsoft.GDK.Editor.Settings: {fileID: 11400000, guid: 0ef75c638ff799c448af54498a431652, type: 2}
     com.unity.addressableassets: {fileID: 11400000, guid: 858de9ca6ebd9410e9ad24ad52568074, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.localization.settings: {fileID: 11400000, guid: df87f956bc43e411e9f48204e4f111a4, type: 2}
