@@ -25,6 +25,7 @@
 - Грейды и очки PSN — как в DevSheet; код на них не завязан.
 - Hidden везде FALSE, скрытых условий нет.
 - Убраны из старого списка: Five of a Kind, Kaboom, Treasure Hunter (код удалён).
+- **Xbox, ID 5 (решение от 16.12):** на Xbox вместо слота стоит автомат с капсулами, поэтому у ачивки ID 5 в Partner Center будут другие название и описание; ID остаётся 5, код общий (выдаётся за первую покупку в автомате). На PS4/PS5 остаётся High Roller со слотом. Название и описание для Xbox: **ожидаются от продюсера, вписать сюда**.
 
 Условия в коде (где срабатывает):
 
@@ -34,7 +35,7 @@
 | 2 | ShelfLife | `ClosedShelves` ≥ 1 | `GameManager.OnShelfClosed` → `Trophies.Shelves` |
 | 3 | CategoryClosed | открыт ≥ 1 чертёж на стене | `BlueprintWall.Refresh` → `Trophies.Blueprints` |
 | 4 | RetailTherapy | первая покупка в терминале | `UpgradeService.TryBuy` |
-| 5 | HighRoller | первый спин | `UiRoot.SpinWith` |
+| 5 | HighRoller | первая оплата в автомате: спин слота (PS4/PS5) или покупка капсулы (остальные) | `UiRoot.SpinWith` |
 | 6 | FiftyShelves | `ClosedShelves` ≥ 50 | `Trophies.Shelves` |
 | 7 | HundredCars | `PlacedValid` ≥ 100 | `Trophies.Cars` |
 | 8 | HalfwayThere | `ClosedShelves` ≥ 150 | `Trophies.Shelves` |

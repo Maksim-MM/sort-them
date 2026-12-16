@@ -10,11 +10,18 @@ namespace SortThem.Web
         const int DefaultFrameRate = 30;
         const int DefaultMaxHorizontalFov = 100;
         const float MinScale = 0.3f;
+        const int TabletMaxShortSide = 1100;
+        const float PhonePointHeight = 420f, TabletPointHeight = 600f;
+        const float FpsWindow = 4f, FpsLow = 0.83f, FpsStep = 0.8f;
+        const int FpsBadWindows = 2;
 
         int _maxShortSide;
+        bool _auto;
         float _baseScale = -1f;
-        int _w, _h;
+        int _w, _h, _limit;
         float _nextCheck;
+        float _fpsScale = 1f, _fpsTime;
+        int _fpsFrames, _fpsBad;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Init()
@@ -27,7 +34,9 @@ namespace SortThem.Web
             var go = new GameObject("[WebResolution]");
             go.hideFlags = HideFlags.HideInHierarchy;
             DontDestroyOnLoad(go);
-            go.AddComponent<WebResolution>()._maxShortSide = ReadParam("maxh", DefaultMaxShortSide);
+            var res = go.AddComponent<WebResolution>();
+            res._maxShortSide = ReadParam("maxh", -1);
+            res._auto = res._maxShortSide < 0;
             if (ReadParam("dynb", 1) == 0 && (QualitySettings.renderPipeline ?? GraphicsSettings.defaultRenderPipeline) is UniversalRenderPipelineAsset urp)
                 urp.supportsDynamicBatching = false;
         }
@@ -45,21 +54,65 @@ namespace SortThem.Web
             return fallback;
         }
 
+        int AutoLimit()
+        {
+            int h = TouchInput.PointHeight != null ? TouchInput.PointHeight() : 0;
+            if (h <= 0 || Screen.height <= 0) return DefaultMaxShortSide;
+            float points = Mathf.Min(Screen.width, Screen.height) * (h / (float)Screen.height);
+            if (points < TabletPointHeight) return DefaultMaxShortSide;
+            int target = Mathf.Min(TabletMaxShortSide, Mathf.RoundToInt(DefaultMaxShortSide * points / PhonePointHeight));
+            return Mathf.Max(DefaultMaxShortSide, Mathf.RoundToInt(target * _fpsScale));
+        }
+
+        void TrackFps()
+        {
+            var gm = GameManager.I;
+            if (_limit <= DefaultMaxShortSide || gm == null || !gm.Ready || Ads.Busy)
+            {
+                _fpsTime = 0f;
+                _fpsFrames = 0;
+                _fpsBad = 0;
+                return;
+            }
+            float dt = Time.unscaledDeltaTime;
+            if (dt > 1f) return;
+            _fpsTime += dt;
+            _fpsFrames++;
+            if (_fpsTime < FpsWindow) return;
+            float fps = _fpsFrames / _fpsTime;
+            _fpsTime = 0f;
+            _fpsFrames = 0;
+            int target = Application.targetFrameRate;
+            if (target <= 0 || fps >= target * FpsLow)
+            {
+                _fpsBad = 0;
+                return;
+            }
+            if (++_fpsBad < FpsBadWindows) return;
+            _fpsBad = 0;
+            _fpsScale *= FpsStep;
+            _nextCheck = 0f;
+            Debug.Log("SortThem: web render limit down, fps " + fps.ToString("0.0") + ", factor " + _fpsScale.ToString("0.00"));
+        }
+
         void Update()
         {
+            if (_auto) TrackFps();
             if (Time.unscaledTime < _nextCheck) return;
             _nextCheck = Time.unscaledTime + 0.5f;
-            if (Screen.width == _w && Screen.height == _h) return;
+            int limit = _auto ? AutoLimit() : _maxShortSide;
+            if (Screen.width == _w && Screen.height == _h && limit == _limit) return;
             _w = Screen.width;
             _h = Screen.height;
+            _limit = limit;
             var urp = (QualitySettings.renderPipeline ?? GraphicsSettings.defaultRenderPipeline) as UniversalRenderPipelineAsset;
             if (urp == null) return;
             if (_baseScale < 0f) _baseScale = urp.renderScale;
             int shortSide = Mathf.Min(_w, _h);
             float scale = _baseScale;
-            if (_maxShortSide > 0 && shortSide > 0) scale = Mathf.Clamp(_maxShortSide / (float)shortSide, MinScale, _baseScale);
+            if (_limit > 0 && shortSide > 0) scale = Mathf.Clamp(_limit / (float)shortSide, MinScale, _baseScale);
             urp.renderScale = scale;
-            Debug.Log("SortThem: web render scale " + scale.ToString("0.00") + " (screen " + _w + "x" + _h + ", max short side " + _maxShortSide + ", base " + _baseScale.ToString("0.00") + ", asset " + urp.name + ")");
+            Debug.Log("SortThem: web render scale " + scale.ToString("0.00") + " (screen " + _w + "x" + _h + ", max short side " + _limit + ", base " + _baseScale.ToString("0.00") + ", asset " + urp.name + ")");
         }
     }
 }

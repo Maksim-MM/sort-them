@@ -62,7 +62,7 @@ namespace SortThem
         public void OnDrag(PointerEventData e)
         {
             if (Inventory == null || Inventory.Items.Count < 2) return;
-            float scale = _canvas != null ? _canvas.scaleFactor : 1f;
+            float scale = _canvas != null ? _canvas.scaleFactor * _rect.lossyScale.y / Mathf.Max(0.0001f, _canvas.transform.lossyScale.y) : 1f;
             float dy = e.delta.y / Mathf.Max(0.01f, scale);
             _dragDistance += Mathf.Abs(dy);
             _offset += dy;

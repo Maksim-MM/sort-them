@@ -9,6 +9,7 @@ namespace SortThem
         public static bool Active;
         public static Vector2 Move;
         public static bool SprintToggled;
+        public static System.Func<int> PointHeight;
 
         static Vector2 _look;
         static readonly int[] _pressedFrame = new int[10];

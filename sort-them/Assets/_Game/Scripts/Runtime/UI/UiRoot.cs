@@ -287,6 +287,7 @@ namespace SortThem
             UpdateUpgrade();
             RefreshTouch();
             if (_rotateOverlay != null) { bool portrait = Screen.height > Screen.width; if (_rotateOverlay.activeSelf != portrait) _rotateOverlay.SetActive(portrait); }
+            UpdateArcadeFit();
             UpdateMenuFocus();
         }
 
@@ -595,6 +596,16 @@ namespace SortThem
         }
 
         const float TouchBig = 180f, TouchMid = 150f, TouchSmall = 144f;
+        const float TouchPhoneHeight = 420f, TouchCornerMinScale = 0.5f;
+
+        RectTransform _touchCorner;
+
+        void FitTouchCorner()
+        {
+            if (_touchCorner == null) return;
+            float h = TouchInput.PointHeight != null ? TouchInput.PointHeight() : 0f;
+            _touchCorner.localScale = Vector3.one * (h > 0f ? Mathf.Clamp(TouchPhoneHeight / h, TouchCornerMinScale, 1f) : 1f);
+        }
 
         void BuildTouchControls()
         {
@@ -619,27 +630,30 @@ namespace SortThem
             _pulseStick = stickBase.gameObject.AddComponent<UiPulse>();
             _pulseStick.enabled = false;
 
+            _touchCorner = UiFactory.Anchored(UiFactory.Rect(layer, "Corner"), new Vector2(1f, 0f), Vector2.zero, Vector2.zero);
             const float margin = 60f, gap = 24f;
             float rowBottom = margin + TouchBig * 0.5f;
             float rowTop = rowBottom + TouchBig + gap;
             float colRight = -(margin + TouchBig * 0.5f);
             float colMiddle = colRight - TouchBig * 0.5f - gap - TouchMid * 0.5f;
             float colLeft = colMiddle - TouchMid * 0.5f - gap - TouchSmall * 0.5f;
-            _pulseTake = TouchButtonUi(layer, "Take", TouchButton.Interact, TouchIcon(0), new Vector2(1f, 0f), Centered(colRight, rowBottom, TouchBig), TouchBig).AddComponent<UiPulse>();
+            _pulseTake = TouchButtonUi(_touchCorner, "Take", TouchButton.Interact, TouchIcon(0), new Vector2(1f, 0f), Centered(colRight, rowBottom, TouchBig), TouchBig).AddComponent<UiPulse>();
             _pulseTake.enabled = false;
-            _pulseThrow = TouchButtonUi(layer, "Throw", TouchButton.Place, TouchIcon(1), new Vector2(1f, 0f), Centered(colRight, rowTop, TouchBig), TouchBig).AddComponent<UiPulse>();
+            _pulseThrow = TouchButtonUi(_touchCorner, "Throw", TouchButton.Place, TouchIcon(1), new Vector2(1f, 0f), Centered(colRight, rowTop, TouchBig), TouchBig).AddComponent<UiPulse>();
             _pulseThrow.enabled = false;
-            TouchButtonUi(layer, "Jump", TouchButton.Jump, TouchIcon(2), new Vector2(1f, 0f), Centered(colMiddle, rowTop, TouchMid), TouchMid);
-            _touchSprint = TouchButtonUi(layer, "Sprint", TouchButton.Jump, TouchIcon(6), new Vector2(1f, 0f), Centered(colMiddle, rowBottom, TouchSmall), TouchSmall, true);
-            _touchCrouch = TouchButtonUi(layer, "Crouch", TouchButton.Crouch, TouchIcon(7), new Vector2(1f, 0f), Centered(colLeft, rowBottom, TouchSmall), TouchSmall);
+            TouchButtonUi(_touchCorner, "Jump", TouchButton.Jump, TouchIcon(2), new Vector2(1f, 0f), Centered(colMiddle, rowTop, TouchMid), TouchMid);
+            _touchSprint = TouchButtonUi(_touchCorner, "Sprint", TouchButton.Jump, TouchIcon(6), new Vector2(1f, 0f), Centered(colMiddle, rowBottom, TouchSmall), TouchSmall, true);
+            _touchCrouch = TouchButtonUi(_touchCorner, "Crouch", TouchButton.Crouch, TouchIcon(7), new Vector2(1f, 0f), Centered(colLeft, rowBottom, TouchSmall), TouchSmall);
             TouchButtonUi(layer, "Pause", TouchButton.Pause, TouchIcon(3), new Vector2(1f, 1f), new Vector2(-16f, -16f), 90f);
             UiFactory.Anchored((RectTransform)_balanceText.rectTransform.parent, new Vector2(1f, 1f), new Vector2(-118f, -16f), new Vector2(240f, 56f));
             UiFactory.Anchored(_saveText.rectTransform, new Vector2(1f, 1f), new Vector2(-130f, -80f), new Vector2(240f, 30f));
 
             _inventoryText.gameObject.SetActive(false);
+            _inventoryCountText.rectTransform.SetParent(_touchCorner, false);
             UiFactory.Anchored(_inventoryCountText.rectTransform, new Vector2(1f, 0f), new Vector2(-36f, 444f), new Vector2(384f, 32f));
             _inventoryCountText.fontSize = 24f;
-            BuildInventoryWheel(layer);
+            BuildInventoryWheel(_touchCorner);
+            FitTouchCorner();
             UiFactory.Anchored(_abilitiesPanel, new Vector2(0.5f, 0f), new Vector2(0f, 24f), new Vector2(3f * SlotSize + 2f * SlotGap, SlotSize));
         }
 

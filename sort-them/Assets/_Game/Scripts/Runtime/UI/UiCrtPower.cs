@@ -22,6 +22,13 @@ namespace SortThem
             _flash.raycastTarget = false;
         }
 
+        public void SetBase(Vector3 scale)
+        {
+            bool idle = transform.localScale == _base;
+            _base = scale;
+            if (idle) transform.localScale = scale;
+        }
+
         void OnEnable()
         {
             _flash.transform.SetAsLastSibling();

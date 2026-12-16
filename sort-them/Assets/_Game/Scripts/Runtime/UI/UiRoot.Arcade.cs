@@ -60,13 +60,36 @@ namespace SortThem
                 UiFactory.Anchor(w.Panel, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(ArcadeSide, ArcadePanelBottom), new Vector2(-ArcadeSide, ArcadePanelBottom + ArcadePanelHeight));
             }
 
-            if (TouchInput.Active && Screen.height > 0 && size.y > 0f)
+            if (TouchInput.Active && Screen.height > 0 && size.x > 0f && size.y > 0f)
             {
-                float safeH = 900f * Screen.safeArea.height / Screen.height - 24f;
-                w.Root.localScale = Vector3.one * (safeH / size.y);
+                w.Root.localScale = Vector3.one * ArcadeFit(size);
+                _arcadeFits.Add((w.Root.gameObject.AddComponent<UiCrtPower>(), size));
             }
-            w.Root.gameObject.AddComponent<UiCrtPower>();
+            else w.Root.gameObject.AddComponent<UiCrtPower>();
             return w;
+        }
+
+        readonly List<(UiCrtPower Power, Vector2 Size)> _arcadeFits = new List<(UiCrtPower Power, Vector2 Size)>();
+        int _arcadeFitWidth, _arcadeFitHeight;
+        Rect _arcadeFitSafe;
+
+        static float ArcadeFit(Vector2 size)
+        {
+            float k = 900f / Screen.height;
+            var safe = Screen.safeArea;
+            return Mathf.Max(0.01f, Mathf.Min((safe.height * k - 24f) / size.y, (safe.width * k - 24f) / size.x));
+        }
+
+        void UpdateArcadeFit()
+        {
+            if ((_arcadeFits.Count == 0 && _touchCorner == null) || Screen.height <= 0) return;
+            var safe = Screen.safeArea;
+            if (Screen.width == _arcadeFitWidth && Screen.height == _arcadeFitHeight && safe == _arcadeFitSafe) return;
+            _arcadeFitWidth = Screen.width;
+            _arcadeFitHeight = Screen.height;
+            _arcadeFitSafe = safe;
+            foreach (var fit in _arcadeFits) fit.Power.SetBase(Vector3.one * ArcadeFit(fit.Size));
+            FitTouchCorner();
         }
 
         TMP_Text BuildBalanceBox(RectTransform root)

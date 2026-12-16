@@ -14,6 +14,9 @@ namespace SortThem.Web
         [DllImport("__Internal")]
         static extern void SortThemRestoreFocus();
 
+        [DllImport("__Internal")]
+        static extern int SortThemCanvasHeight();
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Boot()
         {
@@ -27,6 +30,9 @@ namespace SortThem.Web
             Instance = this;
             var platform = Bridge.platform;
             Platform.QuickStart = true;
+#if !UNITY_EDITOR
+            TouchInput.PointHeight = SortThemCanvasHeight;
+#endif
             Ads.Services = new WebAds();
             Premium.Refresh();
             _audioOff = !platform.isAudioEnabled;
