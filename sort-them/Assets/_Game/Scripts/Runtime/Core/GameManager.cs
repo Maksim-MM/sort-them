@@ -230,6 +230,7 @@ namespace SortThem
                 if (Player != null && !Shuffling) PhysicsActivation.Tick(Collectibles, Player.transform.position, Platform.LowPower ? Config.MobileActivationRadius : Config.ActivationRadius, Config.FreezeSpeed, Config.FreezeDelay);
             }
             Save.Tick(Time.deltaTime);
+            Trophies.Tick();
             PileOcclusion.Tick();
             CarProbeLight.Tick(Cars, 3, Time.frameCount);
             FrozenCarBatch.Tick(Cars, Shuffling, EyePosition, Time.frameCount);

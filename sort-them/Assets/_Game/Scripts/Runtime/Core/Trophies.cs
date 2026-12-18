@@ -139,6 +139,21 @@ namespace SortThem
             Specials(gm);
         }
 
+#if UNITY_GAMECORE_XBOXSERIES || UNITY_GAMECORE_XBOXONE
+        const float ResendInterval = 60f;
+        static float _resendAt;
+#endif
+
+        public static void Tick()
+        {
+#if UNITY_GAMECORE_XBOXSERIES || UNITY_GAMECORE_XBOXONE
+            if (Time.unscaledTime < _resendAt) return;
+            _resendAt = Time.unscaledTime + ResendInterval;
+            foreach (var trophy in AllTrophies)
+                if (Has(trophy)) UpscaleSDK.Platform.Xbox.XboxAchievements.Unlock((int)trophy);
+#endif
+        }
+
         static string Key(Trophy trophy) => "trophy." + (int)trophy;
     }
 }

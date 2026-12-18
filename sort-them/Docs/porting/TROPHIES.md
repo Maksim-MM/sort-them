@@ -5,23 +5,25 @@
 | Object ID | Title (en-US) | Description (en-US) | Unlock Value | Hidden | PSN Trophy ID | PSN Grade | PSN Points | Xbox ID | Xbox Points |
 |---|---|---|---|---|---|---|---|---|---|
 | platinum_trophy | Platinum Trophy | You have unlocked all trophies! | 1 | FALSE | 0 | Platinum | 0 | --- | --- |
-| first_sort | First Sort | Sort your very first car. | 1 | FALSE | 1 | Bronze | 15 | 1 | 10 |
-| shelf_life | Shelf Life | Complete your first shelf. | 1 | FALSE | 2 | Bronze | 15 | 2 | 15 |
-| category_closed | Category Closed | Complete all shelves in a single category. | 1 | FALSE | 3 | Silver | 30 | 3 | 15 |
-| retail_therapy | Retail Therapy | Buy your first upgrade at the terminal. | 1 | FALSE | 4 | Silver | 30 | 4 | 20 |
-| high_roller | High Roller | Spin the slot machine for the first time. | 1 | FALSE | 5 | Gold | 90 | 5 | 30 |
-| fifty_shelves | Fifty Shelves | Complete 50 shelves. | 1 | FALSE | 6 | Gold | 90 | 6 | 40 |
-| hundred_cars | Hundred Cars | Sort 100 cars in total. | 1 | FALSE | 7 | Gold | 90 | 7 | 50 |
-| halfway_there | Halfway There | Complete 150 shelves. | 1 | FALSE | 8 | Gold | 90 | 8 | 60 |
-| thousand_cars | Thousand Cars | Sort 1,000 cars in total. | 1 | FALSE | 9 | Gold | 90 | 9 | 70 |
-| blueprint_collector | Blueprint Collector | Unlock all 15 blueprints on the wall. | 1 | FALSE | 10 | Gold | 90 | 10 | 80 |
-| maxed_out | Maxed Out | Max out all 9 upgrades at the terminal. | 1 | FALSE | 11 | Gold | 90 | 11 | 90 |
-| master_mechanic | Master Mechanic | Fully assemble a special car with all 10 parts. | 1 | FALSE | 12 | Gold | 90 | 12 | 100 |
-| collector | Collector | Fully assemble all 5 special cars. | 1 | FALSE | 13 | Gold | 90 | 13 | 150 |
-| warehouse_in_order | Warehouse in Order | Complete all 305 shelves in the store. | 1 | FALSE | 14 | Gold | 90 | 14 | 270 |
+| first_sort | First Sort | Sort your very first car. | 1 | FALSE | 1 | Bronze | 15 | 1 | 5 |
+| shelf_life | Shelf Life | Complete your first shelf. | 1 | FALSE | 2 | Bronze | 15 | 2 | 5 |
+| category_closed | Category Closed | Complete all shelves in a single category. | 1 | FALSE | 3 | Silver | 30 | 3 | 5 |
+| retail_therapy | Retail Therapy | Buy your first upgrade at the terminal. | 1 | FALSE | 4 | Silver | 30 | 4 | 5 |
+| high_roller | High Roller | Spin the slot machine for the first time. | 1 | FALSE | 5 | Gold | 90 | 5 | 10 |
+| fifty_shelves | Fifty Shelves | Complete 50 shelves. | 1 | FALSE | 6 | Gold | 90 | 6 | 10 |
+| hundred_cars | Hundred Cars | Sort 100 cars in total. | 1 | FALSE | 7 | Gold | 90 | 7 | 15 |
+| halfway_there | Halfway There | Complete 150 shelves. | 1 | FALSE | 8 | Gold | 90 | 8 | 15 |
+| thousand_cars | Thousand Cars | Sort 1,000 cars in total. | 1 | FALSE | 9 | Gold | 90 | 9 | 20 |
+| blueprint_collector | Blueprint Collector | Unlock all 15 blueprints on the wall. | 1 | FALSE | 10 | Gold | 90 | 10 | 20 |
+| maxed_out | Maxed Out | Max out all 9 upgrades at the terminal. | 1 | FALSE | 11 | Gold | 90 | 11 | 20 |
+| master_mechanic | Master Mechanic | Fully assemble a special car with all 10 parts. | 1 | FALSE | 12 | Gold | 90 | 12 | 25 |
+| collector | Collector | Fully assemble all 5 special cars. | 1 | FALSE | 13 | Gold | 90 | 13 | 35 |
+| warehouse_in_order | Warehouse in Order | Complete all 305 shelves in the store. | 1 | FALSE | 14 | Gold | 90 | 14 | 60 |
 
 Примечания:
-- Xbox: очки в сумме ровно 1000 (Gamerscore).
+- Xbox: игра принята как Short Form (письмо Xbox, декабрь 2026), очки в сумме ровно 250 (Gamerscore). Раскладка от 18.12: прежние очки (сумма 1000) поделены на 4 и округлены до кратных 5.
+- Xbox, правила XR-055/XR-057 для Short Form: 5–100 базовых достижений, ровно 250 очков, не больше 200 на одно, только title-managed. После первой публикации в RETAIL нельзя добавлять и удалять достижения, менять условия и очки; название, описание и иконки менять можно.
+- Xbox, работа без сети: SDK при ошибке отправки ничего не повторяет, поэтому `Trophies.Tick` (из `GameManager.Update`) раз в 60 с заново отправляет все достижения, отмеченные в сейве полученными; подтверждённые сервером SDK пропускает. На консоли не проверено.
 - Грейды и очки PSN — как в DevSheet; код на них не завязан.
 - Hidden везде FALSE, скрытых условий нет.
 - Убраны из старого списка: Five of a Kind, Kaboom, Treasure Hunter (код удалён).
