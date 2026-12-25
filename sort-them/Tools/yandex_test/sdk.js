@@ -1,1 +1,1 @@
-(function(){var s=document.createElement('script');s.src='/sdk/_/v2.js';document.head.appendChild(s)})();
+(function(){if(window.YaGames)return;var s=document.createElement('script');s.src='/sdk/_/v2.js';document.head.appendChild(s)})();

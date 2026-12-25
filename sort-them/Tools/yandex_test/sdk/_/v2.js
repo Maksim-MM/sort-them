@@ -4,6 +4,7 @@ window.__media=0;(function(){var p=HTMLMediaElement.prototype.play;HTMLMediaElem
 window.__csp=[];document.addEventListener('securitypolicyviolation',function(e){window.__csp.push(e.violatedDirective+' '+e.blockedURI)});
 (function(){
 var owned=location.search.includes('owned');var banner=false;setTimeout(function(){banner=true;window.__calls.push('platform shows banner')},3000);
+window.__showBanner=function(){banner=true;log('platform shows banner again')};window.__banner=function(){return banner};
 function log(n){window.__calls.push(n+' @'+Math.round(performance.now()))}
 var product={id:'no_ads_discount',title:'t',description:'d',imageURI:'',price:'150 YAN',priceCurrencyCode:'YAN',priceValue:'150',getPriceCurrencyImage:function(){return ''}};
 function fail(){var s=new Promise(function(a,b){setTimeout(function(){b(new Error('404 ()'))},50)});s.finally(function(){});return s}
