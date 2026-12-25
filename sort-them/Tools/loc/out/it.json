@@ -407,5 +407,8 @@
   "ui.reels_spin": "Gira · ${0}",
   "ui.reels_remaining": "Premi rimasti: {0}",
   "ui.reels_empty": "Vuota. Tutti i premi sono finiti",
-  "ui.reels_idle": "Ogni giro dà un premio"
+  "ui.reels_idle": "Ogni giro dà un premio",
+  "ui.refund_title": "Ecco il resto!",
+  "ui.refund_reels": "Ora un giro costa ${0} invece di ${1} e la slot machine dà anche abilità. Ti restituiamo la differenza:",
+  "ui.refund_capsule": "Ora una capsula costa ${0} invece di ${1} e alcune nascondono abilità. Ti restituiamo la differenza:"
 }

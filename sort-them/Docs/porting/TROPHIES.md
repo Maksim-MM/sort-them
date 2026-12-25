@@ -43,7 +43,7 @@
 | 8 | HalfwayThere | `ClosedShelves` ≥ 150 | `Trophies.Shelves` |
 | 9 | ThousandCars | `PlacedValid` ≥ 1000 | `Trophies.Cars` |
 | 10 | BlueprintCollector | все чертежи стены (`BlueprintWall.Categories.Length` = 15) | `BlueprintWall.Refresh` |
-| 11 | MaxedOut | `UpgradeService.TerminalMaxed` (9 апгрейдов `Source == Terminal`) | `TryBuy` |
+| 11 | MaxedOut | `UpgradeService.TerminalMaxed` (9 апгрейдов `Source == Terminal`) | `TryBuy`; `TrySpin`, если последней не хватало способности и она выпала из автомата |
 | 12 | MasterMechanic | у любой спецмашины `SpecialLevel` == `MaxLevel` (10) | `GameManager.UpgradeSpecial` → `Trophies.Specials` |
 | 13 | Collector | у всех 5 спецмашин `SpecialLevel` == `MaxLevel` | там же |
 | 14 | WarehouseInOrder | `ClosedShelves` ≥ `TotalShelves` (305) | `Trophies.Shelves` |

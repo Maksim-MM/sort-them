@@ -1691,6 +1691,20 @@ MonoBehaviour:
     m_Localized: "Chaque tour donne une r\xE9compense"
     m_Metadata:
       m_Items: []
+  - m_Id: 40110985799786496
+    m_Localized: Ta monnaie !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40110985816563712
+    m_Localized: "Un tour co\xFBte maintenant ${0} au lieu de ${1}, et la machine
+      \xE0 sous donne aussi des capacit\xE9s. On te rend la diff\xE9rence :"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40110985816563713
+    m_Localized: "Une capsule co\xFBte maintenant ${0} au lieu de ${1}, et certaines
+      cachent des capacit\xE9s. On te rend la diff\xE9rence :"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

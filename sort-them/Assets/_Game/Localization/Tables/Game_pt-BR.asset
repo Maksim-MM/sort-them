@@ -1689,6 +1689,20 @@ MonoBehaviour:
     m_Localized: "Cada giro d\xE1 um pr\xEAmio"
     m_Metadata:
       m_Items: []
+  - m_Id: 40110985799786496
+    m_Localized: Seu troco!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40110985816563712
+    m_Localized: "Agora um giro custa ${0} em vez de ${1}, e o ca\xE7a-n\xEDquel
+      tamb\xE9m d\xE1 habilidades. Devolvemos a diferen\xE7a:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40110985816563713
+    m_Localized: "Agora uma c\xE1psula custa ${0} em vez de ${1}, e algumas escondem
+      habilidades. Devolvemos a diferen\xE7a:"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

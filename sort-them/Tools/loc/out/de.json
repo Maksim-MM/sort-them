@@ -407,5 +407,8 @@
   "ui.reels_spin": "Drehen · ${0}",
   "ui.reels_remaining": "Belohnungen übrig: {0}",
   "ui.reels_empty": "Leer. Alle Belohnungen sind weg",
-  "ui.reels_idle": "Jeder Dreh bringt eine Belohnung"
+  "ui.reels_idle": "Jeder Dreh bringt eine Belohnung",
+  "ui.refund_title": "Wechselgeld!",
+  "ui.refund_reels": "Ein Dreh kostet jetzt ${0} statt ${1}, und der Spielautomat gibt auch Fähigkeiten aus. Du bekommst die Differenz zurück:",
+  "ui.refund_capsule": "Eine Kapsel kostet jetzt ${0} statt ${1}, und in manchen stecken Fähigkeiten. Du bekommst die Differenz zurück:"
 }

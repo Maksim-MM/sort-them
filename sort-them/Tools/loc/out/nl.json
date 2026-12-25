@@ -402,5 +402,8 @@
   "ui.reels_spin": "Draaien · ${0}",
   "ui.reels_remaining": "Prijzen over: {0}",
   "ui.reels_empty": "Leeg. Alle prijzen zijn op",
-  "ui.reels_idle": "Elke draai geeft een prijs"
+  "ui.reels_idle": "Elke draai geeft een prijs",
+  "ui.refund_title": "Je wisselgeld!",
+  "ui.refund_reels": "Een draai kost nu ${0} in plaats van ${1}, en de gokautomaat geeft ook vaardigheden. Je krijgt het verschil terug:",
+  "ui.refund_capsule": "Een capsule kost nu ${0} in plaats van ${1}, en in sommige zit een vaardigheid. Je krijgt het verschil terug:"
 }

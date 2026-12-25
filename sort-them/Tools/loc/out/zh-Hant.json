@@ -402,5 +402,8 @@
   "ui.reels_spin": "拉霸 · ${0}",
   "ui.reels_remaining": "剩餘獎勵：{0}",
   "ui.reels_empty": "空了。獎勵已全部發完",
-  "ui.reels_idle": "每拉一次都有獎勵"
+  "ui.reels_idle": "每拉一次都有獎勵",
+  "ui.refund_title": "找零囉!",
+  "ui.refund_reels": "現在拉一次只要 ${0}，原價 ${1}，拉霸機還會掉出技能。差價退還給你：",
+  "ui.refund_capsule": "現在每顆扭蛋只要 ${0}，原價 ${1}，扭蛋裡還可能有技能。差價退還給你："
 }

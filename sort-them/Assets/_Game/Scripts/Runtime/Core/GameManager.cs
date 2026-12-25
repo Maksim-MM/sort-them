@@ -51,6 +51,7 @@ namespace SortThem
         bool _completeAnnounced;
         public bool RegisterPaid { get; set; }
         public bool TutorialDone { get; set; }
+        public int RefundSpins { get; set; }
         int _registerClicks;
         public int CollectiblesFound
         {

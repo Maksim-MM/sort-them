@@ -34,6 +34,7 @@ namespace SortThem
         Vector3 _exitRest;
         float _freezeAt;
         bool _frozen = true;
+        bool _syncBalls;
 
         public bool Dispensing { get; private set; }
         public bool BallReady { get; private set; }
@@ -63,10 +64,27 @@ namespace SortThem
             while (GameManager.I == null || !GameManager.I.Ready) yield return null;
             var gm = GameManager.I;
             Fill(gm.Upgrades.SlotRemaining, gm.BombsLeft);
+            gm.Upgrades.Changed += OnUpgradeChanged;
+        }
+
+        void OnDestroy()
+        {
+            if (GameManager.I != null && GameManager.I.Upgrades != null) GameManager.I.Upgrades.Changed -= OnUpgradeChanged;
+        }
+
+        void OnUpgradeChanged(UpgradeData data) => _syncBalls = true;
+
+        void SyncBalls()
+        {
+            _syncBalls = false;
+            int extra = -GameManager.I.Upgrades.SlotRemaining;
+            foreach (var b in _balls) if (!b.Bomb) extra++;
+            for (; extra > 0; extra--) Drop(false);
         }
 
         void Update()
         {
+            if (_syncBalls && !Busy) SyncBalls();
             if (_frozen || Time.time < _freezeAt) return;
             _frozen = true;
             foreach (var b in _balls) if (b.Body != null) b.Body.isKinematic = true;

@@ -1694,6 +1694,20 @@ MonoBehaviour:
     m_Localized: "Ka\u017Cde zakr\u0119cenie daje nagrod\u0119"
     m_Metadata:
       m_Items: []
+  - m_Id: 40110985799786496
+    m_Localized: Reszta dla ciebie!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40110985816563712
+    m_Localized: "Zakr\u0119cenie kosztuje teraz ${0} zamiast ${1}, a jednor\u0119ki
+      bandyta daje te\u017C umiej\u0119tno\u015Bci. Zwracamy r\xF3\u017Cnic\u0119:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40110985816563713
+    m_Localized: "Kapsu\u0142ka kosztuje teraz ${0} zamiast ${1}, a w niekt\xF3rych
+      s\u0105 umiej\u0119tno\u015Bci. Zwracamy r\xF3\u017Cnic\u0119:"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

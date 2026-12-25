@@ -10,6 +10,7 @@ namespace SortThem
         const int Magic = 0x53545331;
         const int Version = 2;
         const byte LayoutRev = 1;
+        const int RefundDoneFlag = 4;
         const float PosScale = 200f;
 
         readonly GameManager _gm;
@@ -193,7 +194,7 @@ namespace SortThem
                         break;
                 }
             }
-            w.Write((byte)((_gm.RegisterPaid ? 1 : 0) | (_gm.TutorialDone ? 2 : 0)));
+            w.Write((byte)((_gm.RegisterPaid ? 1 : 0) | (_gm.TutorialDone ? 2 : 0) | (_gm.RefundSpins > 0 ? 0 : RefundDoneFlag)));
             w.Write((byte)Mathf.Min(255, _gm.PendingBombs));
             w.Write(_gm.BlueprintsMask);
 #if UNITY_WEBGL
@@ -322,6 +323,7 @@ namespace SortThem
             _gm.SetCrates(crates);
             _gm.RegisterPaid = (flags & 1) != 0;
             _gm.TutorialDone = (flags & 2) != 0;
+            _gm.RefundSpins = (flags & RefundDoneFlag) != 0 ? 0 : PriceRefund.Spins(_gm.Upgrades.SlotPrizesWon, _gm.BombsDrawn);
             _gm.SpawnBombs(bombs);
             _gm.UnstuckCars();
             return true;

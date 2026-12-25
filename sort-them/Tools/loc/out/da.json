@@ -402,5 +402,8 @@
   "ui.reels_spin": "Spin · ${0}",
   "ui.reels_remaining": "Præmier tilbage: {0}",
   "ui.reels_empty": "Tom. Alle præmier er væk",
-  "ui.reels_idle": "Hvert spin giver en præmie"
+  "ui.reels_idle": "Hvert spin giver en præmie",
+  "ui.refund_title": "Byttepenge!",
+  "ui.refund_reels": "Et spin koster nu ${0} i stedet for ${1}, og spilleautomaten giver også evner. Du får forskellen tilbage:",
+  "ui.refund_capsule": "En kapsel koster nu ${0} i stedet for ${1}, og nogle af dem gemmer på evner. Du får forskellen tilbage:"
 }

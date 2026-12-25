@@ -402,5 +402,8 @@
   "ui.reels_spin": "转动 · ${0}",
   "ui.reels_remaining": "剩余奖励：{0}",
   "ui.reels_empty": "空了。奖励已全部发完",
-  "ui.reels_idle": "每转一次都有奖励"
+  "ui.reels_idle": "每转一次都有奖励",
+  "ui.refund_title": "找零啦!",
+  "ui.refund_reels": "现在每转一次只要 ${0}，原价 ${1}，老虎机还会掉落技能。差价退还给你：",
+  "ui.refund_capsule": "现在每颗扭蛋只要 ${0}，原价 ${1}，扭蛋里还可能有技能。差价退还给你："
 }

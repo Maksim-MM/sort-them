@@ -407,5 +407,8 @@
   "ui.reels_spin": "Girar · ${0}",
   "ui.reels_remaining": "Prêmios restantes: {0}",
   "ui.reels_empty": "Vazio. Todos os prêmios acabaram",
-  "ui.reels_idle": "Cada giro dá um prêmio"
+  "ui.reels_idle": "Cada giro dá um prêmio",
+  "ui.refund_title": "Seu troco!",
+  "ui.refund_reels": "Agora um giro custa ${0} em vez de ${1}, e o caça-níquel também dá habilidades. Devolvemos a diferença:",
+  "ui.refund_capsule": "Agora uma cápsula custa ${0} em vez de ${1}, e algumas escondem habilidades. Devolvemos a diferença:"
 }

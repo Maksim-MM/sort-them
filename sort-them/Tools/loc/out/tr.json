@@ -407,5 +407,8 @@
   "ui.reels_spin": "Çevir · ${0}",
   "ui.reels_remaining": "Kalan ödül: {0}",
   "ui.reels_empty": "Boş. Tüm ödüller dağıtıldı",
-  "ui.reels_idle": "Her çevirme bir ödül verir"
+  "ui.reels_idle": "Her çevirme bir ödül verir",
+  "ui.refund_title": "Para üstü!",
+  "ui.refund_reels": "Bir çevirme artık ${1} yerine ${0}, üstelik slot makinesinden yetenekler de çıkıyor. Farkı geri veriyoruz:",
+  "ui.refund_capsule": "Bir kapsül artık ${1} yerine ${0}, üstelik kapsüllerden yetenekler de çıkıyor. Farkı geri veriyoruz:"
 }

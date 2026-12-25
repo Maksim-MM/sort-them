@@ -58,7 +58,7 @@ namespace SortThem
             var gm = GameManager.I;
             if (gm == null) return;
             foreach (var u in gm.Upgrades.All)
-                if (u.Source == UpgradeSource.Slot && u.Icon != null) _reelSprites.Add(u.Icon);
+                if (UpgradeService.IsPrize(u) && u.Icon != null && !_reelSprites.Contains(u.Icon)) _reelSprites.Add(u.Icon);
             if (gm.Config.BombPrefab != null && BombIcon != null) _reelSprites.Add(BombIcon);
         }
 
@@ -162,7 +162,7 @@ namespace SortThem
 
             var prizes = UiFactory.NeonBox(screen, "PrizeBox", ArcadeNeon, new Color(0.05f, 0.09f, 0.13f, 1f), 2f);
             UiFactory.Anchor(prizes.parent as RectTransform, new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(14f, 14f), new Vector2(258f, -14f));
-            BuildPrizeList(prizes);
+            BuildPrizeList(prizes, 2, new Vector2(107f, 58f), 44f, 28f);
 
             var reels = UiFactory.Rect(screen, "Reels");
             UiFactory.Anchor(reels, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(268f, 74f), new Vector2(-14f, -14f));
@@ -236,16 +236,16 @@ namespace SortThem
         RectTransform _prizeList;
         readonly List<(Image Icon, TMP_Text Count, UpgradeData Data)> _prizeRows = new List<(Image, TMP_Text, UpgradeData)>();
 
-        void BuildPrizeList(RectTransform parent)
+        void BuildPrizeList(RectTransform parent, int columns, Vector2 cell, float iconSize, float fontSize)
         {
             _prizeList = UiFactory.Rect(parent, "Prizes");
             UiFactory.Anchor(_prizeList, Vector2.zero, Vector2.one, new Vector2(6f, 8f), new Vector2(-6f, -40f));
             var grid = _prizeList.gameObject.AddComponent<GridLayoutGroup>();
-            grid.cellSize = new Vector2(107f, 58f);
+            grid.cellSize = cell;
             grid.spacing = new Vector2(6f, 6f);
             grid.padding = new RectOffset(6, 6, 4, 4);
             grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-            grid.constraintCount = 2;
+            grid.constraintCount = columns;
 
             var caption = Bind(UiFactory.Text(parent, "PrizesCaption", "", 20f, TextAlignmentOptions.Center, ArcadeNeon), "ui.slot_prizes", "Призы");
             caption.fontStyle = FontStyles.Bold | FontStyles.UpperCase;
@@ -254,26 +254,26 @@ namespace SortThem
             var gm = GameManager.I;
             if (gm == null) return;
             foreach (var u in gm.Upgrades.All)
-            {
-                if (u.Source != UpgradeSource.Slot) continue;
-                var row = UiFactory.Rect(_prizeList, "Prize_" + u.UpgradeID);
-                                var icon = UiFactory.Image(row, "Icon", u.Icon, Color.white, Image.Type.Simple);
-                icon.preserveAspect = true;
-                UiFactory.Anchored(icon.rectTransform, new Vector2(0f, 0.5f), new Vector2(4f, 0f), new Vector2(44f, 44f));
-                var count = UiFactory.Text(row, "Count", "", 28f, TextAlignmentOptions.Right, ArcadeCost);
-                UiFactory.Anchor(count.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(50f, 0f), new Vector2(-4f, 0f));
-                _prizeRows.Add((icon, count, u));
-            }
+                if (UpgradeService.IsPrize(u)) AddPrizeRow("Prize_" + u.UpgradeID, u.Icon, u, iconSize, fontSize);
             if (gm.Config.BombPrefab != null && BombIcon != null)
+                AddPrizeRow("Prize_Bomb", BombIcon, null, iconSize, fontSize);
+        }
+
+        void AddPrizeRow(string name, Sprite sprite, UpgradeData data, float iconSize, float fontSize)
+        {
+            var row = UiFactory.Rect(_prizeList, name);
+            var icon = UiFactory.Image(row, "Icon", sprite, Color.white, Image.Type.Simple);
+            icon.preserveAspect = true;
+            UiFactory.Anchored(icon.rectTransform, new Vector2(0f, 0.5f), new Vector2(4f, 0f), new Vector2(iconSize, iconSize));
+            if (data != null && data.Kind == UpgradeKind.AutoCollectRadius)
             {
-                var row = UiFactory.Rect(_prizeList, "Prize_Bomb");
-                var icon = UiFactory.Image(row, "Icon", BombIcon, Color.white, Image.Type.Simple);
-                icon.preserveAspect = true;
-                UiFactory.Anchored(icon.rectTransform, new Vector2(0f, 0.5f), new Vector2(4f, 0f), new Vector2(44f, 44f));
-                var count = UiFactory.Text(row, "Count", "", 28f, TextAlignmentOptions.Right, ArcadeCost);
-                UiFactory.Anchor(count.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(50f, 0f), new Vector2(-4f, 0f));
-                _prizeRows.Add((icon, count, null));
+                var plus = UiFactory.Text(icon.transform, "Plus", "+", 26f, TextAlignmentOptions.Center, Gold);
+                plus.fontStyle = FontStyles.Bold;
+                UiFactory.Anchored(plus.rectTransform, new Vector2(1f, 1f), new Vector2(6f, 8f), new Vector2(22f, 22f));
             }
+            var count = UiFactory.Text(row, "Count", "", fontSize, TextAlignmentOptions.Right, ArcadeCost);
+            UiFactory.Anchor(count.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(iconSize + 6f, 0f), new Vector2(-4f, 0f));
+            _prizeRows.Add((icon, count, data));
         }
 
         void RefreshPrizes()

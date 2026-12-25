@@ -402,5 +402,8 @@
   "ui.reels_spin": "Pyöräytä · ${0}",
   "ui.reels_remaining": "Palkintoja jäljellä: {0}",
   "ui.reels_empty": "Tyhjä. Kaikki palkinnot on jaettu",
-  "ui.reels_idle": "Jokainen pyöräytys antaa palkinnon"
+  "ui.reels_idle": "Jokainen pyöräytys antaa palkinnon",
+  "ui.refund_title": "Vaihtorahat!",
+  "ui.refund_reels": "Pyöräytys maksaa nyt ${0} eikä ${1}, ja hedelmäpelistä voi saada myös kykyjä. Saat erotuksen takaisin:",
+  "ui.refund_capsule": "Kapseli maksaa nyt ${0} eikä ${1}, ja kapseleista voi löytyä myös kykyjä. Saat erotuksen takaisin:"
 }

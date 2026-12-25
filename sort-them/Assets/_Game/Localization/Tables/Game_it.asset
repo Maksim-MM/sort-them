@@ -1688,6 +1688,20 @@ MonoBehaviour:
     m_Localized: "Ogni giro d\xE0 un premio"
     m_Metadata:
       m_Items: []
+  - m_Id: 40110985799786496
+    m_Localized: Ecco il resto!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40110985816563712
+    m_Localized: "Ora un giro costa ${0} invece di ${1} e la slot machine d\xE0 anche
+      abilit\xE0. Ti restituiamo la differenza:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40110985816563713
+    m_Localized: "Ora una capsula costa ${0} invece di ${1} e alcune nascondono abilit\xE0.
+      Ti restituiamo la differenza:"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

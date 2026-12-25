@@ -40,7 +40,7 @@ namespace SortThem
         public float BaseThrowDistance = 1.5f;
         public float ThrowArc = 0.4f;
         public int BaseInventoryCapacity = 5;
-        public int SlotSpinCost = 100;
+        public int SlotSpinCost = 50;
         public int RegisterClicksRequired = 10;
         public float RegisterPayout = 10f;
         public float BounceSpeed = 3f;

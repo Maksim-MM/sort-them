@@ -20,13 +20,13 @@ namespace SortThem.Editor
         static readonly Vector3 SpecialRackPos = new Vector3(WestX, 0f, SouthZ);
         static readonly Vector3 FountainPos = SpecialRackPos + new Vector3(0f, 3.5f, 0f);
         const float ShopX = Max - 0.3f;
-        const float BoardT = 0.04f, DividerT = 0.05f, ShelfPitch = 0.34f;
+        const float BoardT = 0.04f, DividerT = 0.05f, TopShelfGap = 0.30f, RackDepthMargin = 0.14f;
         static float RackW = 2.45f, RackD = 1.1f;
         const int ShelvesPerSection = 5, Sections = 4;
         const float BottomShelfHeight = 0.4f;
         const float SpecialDisplayScale = 2f;
-        static readonly float[] ShelfHeights = { BottomShelfHeight, BottomShelfHeight + ShelfPitch, BottomShelfHeight + ShelfPitch * 2f, BottomShelfHeight + ShelfPitch * 3f, BottomShelfHeight + ShelfPitch * 4f };
-        static float RackH => ShelfHeights[ShelfHeights.Length - 1] + ShelfPitch - BoardT;
+        static readonly float[] ShelfHeights = { BottomShelfHeight, 0.80f, 1.14f, 1.46f, 1.78f };
+        static float RackH => ShelfHeights[ShelfHeights.Length - 1] + TopShelfGap;
         static float RackTotalW => Sections * RackW + (Sections - 1) * DividerT;
 
         static Material _floor, _wall, _ceiling, _rack, _board, _podium, _terminal, _plateWhite, _plateRed, _plateGold, _marker, _ghost, _outline, _highlight, _levOutline, _heldCars;
@@ -65,7 +65,7 @@ namespace SortThem.Editor
             CreateMaterials();
             var shelfData = EditorAssets.LoadOrCreate<ShelfData>(Paths.Data + "/Shelf_Standard.asset");
             RackW = shelfData.Columns * shelfData.SlotPitch + 0.2f;
-            RackD = shelfData.Rows * shelfData.RowPitch + 0.1f;
+            RackD = shelfData.Rows * shelfData.RowPitch + RackDepthMargin;
             EditorUtility.SetDirty(shelfData);
 
             var gameConfig = EditorAssets.LoadOrCreate<GameConfig>(Paths.Config + "/GameConfig.asset");
@@ -1478,8 +1478,8 @@ namespace SortThem.Editor
 
                         Panel("Board", shelfGo.transform, new Vector3(0f, -BoardT * 0.5f, 0f), new Vector3(RackW, BoardT, RackD - 0.04f), _board, SlabTile);
 
-                        float pitchY = ShelfPitch;
-                        float zoneH = pitchY - BoardT - 0.02f;
+                        float gap = s + 1 < ShelvesPerSection ? ShelfHeights[s + 1] - BoardT - y : TopShelfGap;
+                        float zoneH = gap - 0.02f;
                         var zoneGo = new GameObject("Zone");
                         zoneGo.transform.SetParent(shelfGo.transform, false);
                         zoneGo.transform.localPosition = new Vector3(0f, zoneH * 0.5f + 0.005f, 0f);

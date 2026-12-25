@@ -1690,6 +1690,20 @@ MonoBehaviour:
     m_Localized: "Jokainen py\xF6r\xE4ytys antaa palkinnon"
     m_Metadata:
       m_Items: []
+  - m_Id: 40110985799786496
+    m_Localized: Vaihtorahat!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40110985816563712
+    m_Localized: "Py\xF6r\xE4ytys maksaa nyt ${0} eik\xE4 ${1}, ja hedelm\xE4pelist\xE4
+      voi saada my\xF6s kykyj\xE4. Saat erotuksen takaisin:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40110985816563713
+    m_Localized: "Kapseli maksaa nyt ${0} eik\xE4 ${1}, ja kapseleista voi l\xF6yty\xE4
+      my\xF6s kykyj\xE4. Saat erotuksen takaisin:"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

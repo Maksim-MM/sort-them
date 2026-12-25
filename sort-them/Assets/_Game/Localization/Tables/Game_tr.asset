@@ -1695,6 +1695,20 @@ MonoBehaviour:
     m_Localized: "Her \xE7evirme bir \xF6d\xFCl verir"
     m_Metadata:
       m_Items: []
+  - m_Id: 40110985799786496
+    m_Localized: "Para \xFCst\xFC!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40110985816563712
+    m_Localized: "Bir \xE7evirme art\u0131k ${1} yerine ${0}, \xFCstelik slot makinesinden
+      yetenekler de \xE7\u0131k\u0131yor. Fark\u0131 geri veriyoruz:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40110985816563713
+    m_Localized: "Bir kaps\xFCl art\u0131k ${1} yerine ${0}, \xFCstelik kaps\xFCllerden
+      yetenekler de \xE7\u0131k\u0131yor. Fark\u0131 geri veriyoruz:"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

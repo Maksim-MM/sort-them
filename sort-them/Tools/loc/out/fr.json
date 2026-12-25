@@ -407,5 +407,8 @@
   "ui.reels_spin": "Tourner · ${0}",
   "ui.reels_remaining": "Récompenses restantes : {0}",
   "ui.reels_empty": "Vide. Toutes les récompenses ont été distribuées",
-  "ui.reels_idle": "Chaque tour donne une récompense"
+  "ui.reels_idle": "Chaque tour donne une récompense",
+  "ui.refund_title": "Ta monnaie !",
+  "ui.refund_reels": "Un tour coûte maintenant ${0} au lieu de ${1}, et la machine à sous donne aussi des capacités. On te rend la différence :",
+  "ui.refund_capsule": "Une capsule coûte maintenant ${0} au lieu de ${1}, et certaines cachent des capacités. On te rend la différence :"
 }

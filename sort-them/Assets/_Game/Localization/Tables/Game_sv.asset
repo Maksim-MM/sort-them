@@ -1689,6 +1689,20 @@ MonoBehaviour:
     m_Localized: Varje snurr ger ett pris
     m_Metadata:
       m_Items: []
+  - m_Id: 40110985799786496
+    m_Localized: "V\xE4xel tillbaka!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40110985816563712
+    m_Localized: "Ett snurr kostar nu ${0} i st\xE4llet f\xF6r ${1}, och den enarmade
+      banditen ger \xE4ven f\xF6rm\xE5gor. Du f\xE5r tillbaka mellanskillnaden:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40110985816563713
+    m_Localized: "En kapsel kostar nu ${0} i st\xE4llet f\xF6r ${1}, och vissa g\xF6mmer
+      f\xF6rm\xE5gor. Du f\xE5r tillbaka mellanskillnaden:"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

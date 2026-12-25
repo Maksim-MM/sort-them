@@ -1688,6 +1688,20 @@ MonoBehaviour:
     m_Localized: "Hvert spin giver en pr\xE6mie"
     m_Metadata:
       m_Items: []
+  - m_Id: 40110985799786496
+    m_Localized: Byttepenge!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40110985816563712
+    m_Localized: "Et spin koster nu ${0} i stedet for ${1}, og spilleautomaten giver
+      ogs\xE5 evner. Du f\xE5r forskellen tilbage:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40110985816563713
+    m_Localized: "En kapsel koster nu ${0} i stedet for ${1}, og nogle af dem gemmer
+      p\xE5 evner. Du f\xE5r forskellen tilbage:"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

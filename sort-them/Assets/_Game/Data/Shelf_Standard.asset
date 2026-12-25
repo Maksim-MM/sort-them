@@ -15,7 +15,7 @@ MonoBehaviour:
   Rows: 2
   Columns: 5
   SlotPitch: 0.34
-  RowPitch: 0.46
+  RowPitch: 0.34
   SlotYaw: 35
   Locked: 0
   DisplayScale: 1

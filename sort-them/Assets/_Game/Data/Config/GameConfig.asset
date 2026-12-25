@@ -31,7 +31,7 @@ MonoBehaviour:
   BaseThrowDistance: 0.75
   ThrowArc: 0.4
   BaseInventoryCapacity: 5
-  SlotSpinCost: 100
+  SlotSpinCost: 50
   RegisterClicksRequired: 10
   RegisterPayout: 10
   BounceSpeed: 3

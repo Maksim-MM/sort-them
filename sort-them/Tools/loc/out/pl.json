@@ -407,5 +407,8 @@
   "ui.reels_spin": "Zakręć · ${0}",
   "ui.reels_remaining": "Pozostało nagród: {0}",
   "ui.reels_empty": "Pusto. Wszystkie nagrody rozdane",
-  "ui.reels_idle": "Każde zakręcenie daje nagrodę"
+  "ui.reels_idle": "Każde zakręcenie daje nagrodę",
+  "ui.refund_title": "Reszta dla ciebie!",
+  "ui.refund_reels": "Zakręcenie kosztuje teraz ${0} zamiast ${1}, a jednoręki bandyta daje też umiejętności. Zwracamy różnicę:",
+  "ui.refund_capsule": "Kapsułka kosztuje teraz ${0} zamiast ${1}, a w niektórych są umiejętności. Zwracamy różnicę:"
 }

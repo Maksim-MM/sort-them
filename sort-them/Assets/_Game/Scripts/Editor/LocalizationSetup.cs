@@ -174,6 +174,9 @@ namespace SortThem.Editor
             LocUtil.Set("ui.prize_bomb", "Бомба спрятана в куче. Найди её и брось в машинки: ${0} за каждую, что разлетится", "The bomb is hidden in the pile. Find it and throw it at the cars: ${0} for each one sent flying");
             LocUtil.Set("ui.take", "Забрать", "Take");
             LocUtil.Set("ui.prize_title", "Капсула открыта!", "Capsule opened!");
+            LocUtil.Set("ui.refund_title", "Сдача!", "Keep the Change!");
+            LocUtil.Set("ui.refund_reels", "Прокрутка теперь ${0} вместо ${1}, а ещё из слот-машины выпадают способности. Возвращаем переплату:", "A spin is now ${0} instead of ${1}, and the slot machine can drop abilities. Here's the difference back:");
+            LocUtil.Set("ui.refund_capsule", "Капсула теперь ${0} вместо ${1}, а ещё в капсулах попадаются способности. Возвращаем переплату:", "A capsule is now ${0} instead of ${1}, and some hold abilities. Here's the difference back:");
             LocUtil.Set("ui.slot_bonus_cd", "откат ×{0}", "cooldown ×{0}");
             LocUtil.Set("ui.slot_bonus_radius", "радиус ×{0}", "radius ×{0}");
             LocUtil.Set("ui.slot_bonus_duration", "действие ×{0}", "duration ×{0}");

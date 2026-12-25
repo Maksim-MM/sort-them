@@ -41,7 +41,7 @@ namespace SortThem
 
         public bool AnyPurchased
         {
-            get { foreach (var u in _all) if (u.Source == UpgradeSource.Terminal && Level(u) > 0) return true; return false; }
+            get { foreach (var u in _all) if (u.Source == UpgradeSource.Terminal && !IsAbility(u.Kind) && Level(u) > 0) return true; return false; }
         }
 
         public float Value(UpgradeKind kind, float fallback)
@@ -85,14 +85,47 @@ namespace SortThem
 
         public IEnumerable<KeyValuePair<UpgradeKind, int>> Levels => _levels;
 
+        public static bool IsAbility(UpgradeKind kind) => kind == UpgradeKind.DuplicateHighlight || kind == UpgradeKind.AutoCollect || kind == UpgradeKind.ShelfHighlight;
+
+        public static bool IsPrize(UpgradeData data) => data != null && (data.Source == UpgradeSource.Slot || IsAbility(data.Kind));
+
+        public int PrizesLeft(UpgradeData data) => IsPrize(data) ? Math.Max(0, data.MaxLevel - Level(data)) : 0;
+
         public int SlotRemaining
         {
             get
             {
                 int n = 0;
-                foreach (var u in _all) if (u.Source == UpgradeSource.Slot) n += Math.Max(0, u.MaxLevel - Level(u));
+                foreach (var u in _all) n += PrizesLeft(u);
                 return n;
             }
+        }
+
+        public int SlotPrizesWon
+        {
+            get
+            {
+                int n = 0;
+                foreach (var u in _all) if (u.Source == UpgradeSource.Slot) n += Level(u);
+                return n;
+            }
+        }
+
+        UpgradeData AbilityInsteadOf(UpgradeData prize)
+        {
+            switch (prize.Kind)
+            {
+                case UpgradeKind.AutoCollectRadius: return MissingAbility(UpgradeKind.AutoCollect);
+                case UpgradeKind.AbilityDuration: return MissingAbility(UpgradeKind.DuplicateHighlight, UpgradeKind.ShelfHighlight);
+                case UpgradeKind.AbilityCooldown: return MissingAbility(UpgradeKind.DuplicateHighlight, UpgradeKind.AutoCollect, UpgradeKind.ShelfHighlight);
+                default: return null;
+            }
+        }
+
+        UpgradeData MissingAbility(params UpgradeKind[] kinds)
+        {
+            foreach (var kind in kinds) if (Has(kind)) return null;
+            return Find(kinds[UnityEngine.Random.Range(0, kinds.Length)]);
         }
 
         public bool CanSpin(int cost) => SlotRemaining > 0 && _economy != null && _economy.CanAfford(cost);
@@ -103,14 +136,15 @@ namespace SortThem
             int pick = UnityEngine.Random.Range(0, SlotRemaining);
             foreach (var u in _all)
             {
-                if (u.Source != UpgradeSource.Slot) continue;
-                int left = u.MaxLevel - Level(u);
+                int left = PrizesLeft(u);
                 if (left <= 0) continue;
                 if (pick < left)
                 {
-                    _levels[u.Kind] = Level(u) + 1;
-                    Changed?.Invoke(u);
-                    return u;
+                    var prize = AbilityInsteadOf(u) ?? u;
+                    _levels[prize.Kind] = Level(prize) + 1;
+                    Changed?.Invoke(prize);
+                    Trophies.Upgrades(this, false);
+                    return prize;
                 }
                 pick -= left;
             }

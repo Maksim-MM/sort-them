@@ -1,0 +1,1 @@
+(function(){var s=document.createElement('script');s.src='/sdk/_/v2.js';document.head.appendChild(s)})();

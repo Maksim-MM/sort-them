@@ -138,7 +138,7 @@ namespace SortThem
         public bool ControlsOpen => _controls != null && _controls.gameObject.activeSelf;
         public bool CreditsOpen => _credits != null && _credits.gameObject.activeSelf;
         public bool Fading => _fade != null && _fade.gameObject.activeSelf;
-        public bool AnyOpen => TerminalOpen || SlotOpen || PrizeOpen || PauseOpen || SettingsOpen || ControlsOpen || CreditsOpen || UpgradeOpen || ConfirmOpen || DailyOpen || Fading;
+        public bool AnyOpen => TerminalOpen || SlotOpen || PrizeOpen || PauseOpen || SettingsOpen || ControlsOpen || CreditsOpen || UpgradeOpen || ConfirmOpen || DailyOpen || RefundOpen || Fading;
 
         void Awake()
         {
@@ -177,13 +177,14 @@ namespace SortThem
             BuildUpgrade();
             BuildConfirm();
             BuildPrize();
+            BuildRefund();
             if (Platform.IsWeb) BuildDaily();
             BuildFade();
             if (!gm.Ready) StartCoroutine(FadeInWhenReady());
             gm.StatsChanged += RefreshStats;
             gm.Economy.Changed += _ => { RefreshStats(); RefreshTerminal(); RefreshSlot(); };
             gm.Upgrades.Changed += _ => { RefreshTerminal(); RefreshInventory(); RefreshSlot(); };
-            Premium.Changed += () => { RefreshTerminal(); RefreshSlot(); };
+            Premium.Changed += () => { RefreshTerminal(); RefreshSlot(); RefreshRefund(); };
             gm.Inventory.Changed += RefreshInventory;
             Messages.Shown += ShowToast;
             Loc.Changed += OnLocChanged;
@@ -215,6 +216,7 @@ namespace SortThem
             RefreshLanguage();
             RefreshUpgrade();
             RefreshControls();
+            RefreshRefund();
             if (_tutorialText != null && _tutorialShown != TutorialStep.Done) _tutorialText.text = TutorialText(_tutorialShown);
         }
 
@@ -261,7 +263,8 @@ namespace SortThem
             }
             if (GameInput.Ui.Pause.Pressed() || TouchInput.Consume(TouchButton.Pause))
             {
-                if (DailyOpen) ClaimDaily();
+                if (RefundOpen) CloseRefund();
+                else if (DailyOpen) ClaimDaily();
                 else if (TerminalOpen) CloseTerminal();
                 else if (SlotOpen) CloseSlot(); else if (PrizeOpen) ClosePrize();
                 else if (UpgradeOpen) CloseUpgrade();
@@ -277,6 +280,7 @@ namespace SortThem
             RefreshAbilities();
             UpdateTutorial();
             UpdateKeyHints();
+            UpdateRefund();
             UpdateDaily();
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             UpdateFps();
@@ -857,15 +861,15 @@ namespace SortThem
             var screen = w.Screen;
 
             var prizes = UiFactory.NeonBox(screen, "PrizeBox", ArcadeNeon, new Color(0.05f, 0.09f, 0.13f, 1f), 2f);
-            UiFactory.Anchor(prizes.parent as RectTransform, new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(14f, 14f), new Vector2(258f, -14f));
-            BuildPrizeList(prizes);
+            UiFactory.Anchor(prizes.parent as RectTransform, new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(14f, 14f), new Vector2(320f, -14f));
+            BuildPrizeList(prizes, 3, new Vector2(88f, 58f), 38f, 24f);
 
             _slotResult = UiFactory.Text(screen, "Result", "", 30f, TextAlignmentOptions.Center, Color.white);
             _slotResult.textWrappingMode = TextWrappingModes.Normal;
-            UiFactory.Anchor(_slotResult.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(288f, 70f), new Vector2(-34f, -24f));
+            UiFactory.Anchor(_slotResult.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(350f, 70f), new Vector2(-34f, -24f));
 
             _slotRemaining = UiFactory.Text(screen, "Remaining", "", 18f, TextAlignmentOptions.Center, new Color(1f, 1f, 1f, 0.55f));
-            UiFactory.Anchor(_slotRemaining.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(268f, 18f), new Vector2(-14f, 54f));
+            UiFactory.Anchor(_slotRemaining.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(330f, 18f), new Vector2(-14f, 54f));
             FinishArcadeScreen(screen);
 
             _spinButton = ArcadePanelButton(w, "Spin", Spin, ArcadeCost, SlotPayWidth, false, 24f, true);
@@ -1011,7 +1015,8 @@ namespace SortThem
         string RewardText(UpgradeData reward)
         {
             var gm = GameManager.I;
-            return Loc.Get(reward.DisplayName, reward.DevName) + " " + gm.Upgrades.Level(reward) + "/" + reward.MaxLevel;
+            string name = Loc.Get(reward.DisplayName, reward.DevName);
+            return reward.MaxLevel > 1 ? name + " " + gm.Upgrades.Level(reward) + "/" + reward.MaxLevel : name;
         }
 
         void RefreshSlot()
@@ -1498,13 +1503,13 @@ namespace SortThem
         {
             if (!AnyOpen) return;
             var gm = GameManager.I;
-            var list = new List<Selectable>(DailyOpen ? _dailyButtons : TerminalOpen ? TerminalCandidates() : SlotOpen ? _slotButtons : PrizeOpen ? _prizeButtons : UpgradeOpen ? _upgradeButtons : ConfirmOpen ? _confirmButtons : SettingsOpen ? _settingsItems : ControlsOpen ? _controlsItems : CreditsOpen ? _creditsItems : _pauseButtons);
+            var list = new List<Selectable>(RefundOpen ? _refundButtons : DailyOpen ? _dailyButtons : TerminalOpen ? TerminalCandidates() : SlotOpen ? _slotButtons : PrizeOpen ? _prizeButtons : UpgradeOpen ? _upgradeButtons : ConfirmOpen ? _confirmButtons : SettingsOpen ? _settingsItems : ControlsOpen ? _controlsItems : CreditsOpen ? _creditsItems : _pauseButtons);
             if (_focused != null && !Selectable_(_focused)) _focused = Step(list, _focused, 1) ?? FirstCandidate(list);
             if (_focused == null) _focused = FirstCandidate(list);
 
             if (GameInput.Ui.Cancel.Pressed())
             {
-                if (DailyOpen) ClaimDaily(); else if (TerminalOpen) CloseTerminal(); else if (SlotOpen) CloseSlot(); else if (PrizeOpen) ClosePrize(); else if (UpgradeOpen) CloseUpgrade(); else if (ConfirmOpen) CloseConfirm(); else if (SettingsOpen) CloseSettings(true); else if (ControlsOpen) CloseControls(true); else if (CreditsOpen) CloseCredits(true); else ClosePause();
+                if (RefundOpen) CloseRefund(); else if (DailyOpen) ClaimDaily(); else if (TerminalOpen) CloseTerminal(); else if (SlotOpen) CloseSlot(); else if (PrizeOpen) ClosePrize(); else if (UpgradeOpen) CloseUpgrade(); else if (ConfirmOpen) CloseConfirm(); else if (SettingsOpen) CloseSettings(true); else if (ControlsOpen) CloseControls(true); else if (CreditsOpen) CloseCredits(true); else ClosePause();
                 return;
             }
             {

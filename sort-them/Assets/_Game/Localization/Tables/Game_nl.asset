@@ -1688,6 +1688,20 @@ MonoBehaviour:
     m_Localized: Elke draai geeft een prijs
     m_Metadata:
       m_Items: []
+  - m_Id: 40110985799786496
+    m_Localized: Je wisselgeld!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40110985816563712
+    m_Localized: 'Een draai kost nu ${0} in plaats van ${1}, en de gokautomaat geeft
+      ook vaardigheden. Je krijgt het verschil terug:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40110985816563713
+    m_Localized: 'Een capsule kost nu ${0} in plaats van ${1}, en in sommige zit
+      een vaardigheid. Je krijgt het verschil terug:'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
