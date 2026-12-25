@@ -41,6 +41,21 @@
             document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
             document.addEventListener('selectstart', function (e) { e.preventDefault(); });
             document.addEventListener('touchmove', function (e) { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+            (function () {
+                var canvas = document.getElementById('canvas');
+                var request = canvas.requestPointerLock;
+                if (!request) return;
+                canvas.requestPointerLock = function () {
+                    var result = request.apply(canvas, arguments);
+                    if (result && result.catch) result.catch(function (e) { console.warn('Pointer lock rejected: ' + e.message); });
+                    return result;
+                };
+            })();
+            window.addEventListener('unhandledrejection', function (e) {
+                if (!e.reason || String(e.reason.stack).indexOf('/sdk/_/') < 0) return;
+                e.stopImmediatePropagation();
+                console.warn('Yandex SDK request failed: ' + e.reason.message);
+            });
         </script>
         <script src="./playgama-bridge-unity.js"></script>
     </body>

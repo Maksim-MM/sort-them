@@ -7,5 +7,10 @@ mergeInto(LibraryManager.library, {
     },
     SortThemCanvasHeight: function () {
         try { return Math.round(Module.canvas.getBoundingClientRect().height) | 0; } catch (e) { return 0; }
+    },
+    SortThemHideYandexBanner: function () {
+        try {
+            window.bridge.platform.sdk.adv.hideBannerAdv().catch(function (e) { console.warn('hideBannerAdv failed: ' + e); });
+        } catch (e) { console.warn('hideBannerAdv failed: ' + e); }
     }
 });

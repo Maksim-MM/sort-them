@@ -17,6 +17,9 @@ namespace SortThem.Web
         [DllImport("__Internal")]
         static extern int SortThemCanvasHeight();
 
+        [DllImport("__Internal")]
+        static extern void SortThemHideYandexBanner();
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Boot()
         {
@@ -34,6 +37,7 @@ namespace SortThem.Web
             TouchInput.PointHeight = SortThemCanvasHeight;
 #endif
             Ads.Services = new WebAds();
+            Premium.Changed += HideBannerIfOwned;
             Premium.Refresh();
             _audioOff = !platform.isAudioEnabled;
             ApplyListener();
@@ -46,6 +50,7 @@ namespace SortThem.Web
 
         void OnDestroy()
         {
+            Premium.Changed -= HideBannerIfOwned;
             Platform.GameReady -= SendGameReady;
             Analytics.Sent -= SendAnalytics;
             var platform = Bridge.platform;
@@ -112,6 +117,11 @@ namespace SortThem.Web
         void ApplyListener()
         {
             AudioListener.pause = _audioOff || _paused || _adOpen;
+        }
+
+        void HideBannerIfOwned()
+        {
+            if (Premium.Owned && Bridge.platform.id == "yandex") SortThemHideYandexBanner();
         }
 
         void SendAnalytics(string name, Dictionary<string, object> data)

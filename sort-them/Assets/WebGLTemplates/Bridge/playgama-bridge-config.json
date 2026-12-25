@@ -23,7 +23,8 @@
     },
     "leaderboards": [
         {
-            "id": "cars_sorted"
+            "id": "cars_sorted",
+            "yandex": "carsSorted"
         }
     ],
     "sendAnalyticsEvents": true
