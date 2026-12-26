@@ -222,6 +222,11 @@ namespace SortThem
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1600, 900);
             scaler.matchWidthOrHeight = 1f;
+            if (Platform.Portrait)
+            {
+                scaler.referenceResolution = new Vector2(900, 1600);
+                scaler.matchWidthOrHeight = 0f;
+            }
             var root = (RectTransform)canvasGo.transform;
 
             var bgRect = UiFactory.Rect(root, "Background");

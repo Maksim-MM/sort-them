@@ -151,7 +151,7 @@ namespace SortThem
             int today = DailyRewards.Index;
             if (!claimable && today == 0) today = count;
             string dayFormat = Loc.Get("ui.daily.day", "День {0}");
-            _dailyTitle.text = Loc.Get("ui.daily.title", "Ежедневные награды") + ": " + string.Format(dayFormat, claimable ? today + 1 : today) + " / " + count;
+            _dailyTitle.text = Loc.Get("ui.daily.title", "Ежедневные награды") + (_portrait ? "\n" : ": ") + string.Format(dayFormat, claimable ? today + 1 : today) + " / " + count;
             _dailyButtonLabel.text = claimable ? Loc.Get("ctl.interact", "Взять") : Loc.Get("ui.close", "Закрыть");
             for (int i = 0; i < _dailyCells.Count; i++)
             {

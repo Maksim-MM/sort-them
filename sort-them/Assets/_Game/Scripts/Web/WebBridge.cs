@@ -33,6 +33,7 @@ namespace SortThem.Web
             Instance = this;
             var platform = Bridge.platform;
             Platform.QuickStart = true;
+            Platform.PortraitAllowed = WebResolution.ReadParam("portrait", platform.id is "playgama" or "qa_tool" ? 1 : 0) != 0;
 #if !UNITY_EDITOR
             TouchInput.PointHeight = SortThemCanvasHeight;
 #endif

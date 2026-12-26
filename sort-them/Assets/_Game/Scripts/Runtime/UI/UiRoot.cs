@@ -163,6 +163,7 @@ namespace SortThem
             TouchInput.Active = Platform.IsMobile;
             var existingScaler = GetComponent<CanvasScaler>();
             if (existingScaler != null) existingScaler.matchWidthOrHeight = 1f;
+            ApplyScaler();
             _safe = UiFactory.Rect(transform, "Safe");
             UiFactory.Anchor(_safe, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             _safe.gameObject.AddComponent<SafeAreaFitter>();
@@ -290,7 +291,8 @@ namespace SortThem
             UpdateFadeSpinner();
             UpdateUpgrade();
             RefreshTouch();
-            if (_rotateOverlay != null) { bool portrait = Screen.height > Screen.width; if (_rotateOverlay.activeSelf != portrait) _rotateOverlay.SetActive(portrait); }
+            if (_rotateOverlay != null) { bool portrait = Screen.height > Screen.width && !Platform.PortraitAllowed; if (_rotateOverlay.activeSelf != portrait) _rotateOverlay.SetActive(portrait); }
+            UpdatePortrait();
             UpdateArcadeFit();
             UpdateMenuFocus();
         }
@@ -323,6 +325,7 @@ namespace SortThem
 
             var crosshair = UiFactory.Panel(hud, "Crosshair", new Color(1f, 1f, 1f, 0.9f));
             UiFactory.Anchored(crosshair, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(6f, 6f));
+            crosshair.GetComponent<Image>().raycastTarget = false;
 
             _inventoryCountText = UiFactory.Text(hud, "InventoryCount", "0/5", 32f, TextAlignmentOptions.BottomRight, Color.white);
             _inventoryCountText.fontStyle = FontStyles.Bold;
@@ -607,7 +610,7 @@ namespace SortThem
         void FitTouchCorner()
         {
             if (_touchCorner == null) return;
-            float h = TouchInput.PointHeight != null ? TouchInput.PointHeight() : 0f;
+            float h = TouchInput.PointHeight != null ? TouchInput.PointHeight() * ShortSide / Mathf.Max(1f, Screen.height) : 0f;
             _touchCorner.localScale = Vector3.one * (h > 0f ? Mathf.Clamp(TouchPhoneHeight / h, TouchCornerMinScale, 1f) : 1f);
         }
 
@@ -621,6 +624,7 @@ namespace SortThem
             look.raycastTarget = true;
             UiFactory.Anchor(look.rectTransform, new Vector2(0.5f, 0f), Vector2.one, Vector2.zero, Vector2.zero);
             look.gameObject.AddComponent<TouchLookArea>();
+            _touchLook = look.rectTransform;
 
             var stickBase = UiFactory.Image(layer, "Stick", Circle, new Color(0.13f, 0.12f, 0.14f, 0.85f), Image.Type.Simple);
             stickBase.raycastTarget = true;
@@ -631,6 +635,7 @@ namespace SortThem
             var stick = stickBase.gameObject.AddComponent<TouchStick>();
             stick.Knob = knob.rectTransform;
             stick.Radius = 80f;
+            _touchStick = stickBase.rectTransform;
             _pulseStick = stickBase.gameObject.AddComponent<UiPulse>();
             _pulseStick.enabled = false;
 
@@ -643,12 +648,14 @@ namespace SortThem
             float colLeft = colMiddle - TouchMid * 0.5f - gap - TouchSmall * 0.5f;
             _pulseTake = TouchButtonUi(_touchCorner, "Take", TouchButton.Interact, TouchIcon(0), new Vector2(1f, 0f), Centered(colRight, rowBottom, TouchBig), TouchBig).AddComponent<UiPulse>();
             _pulseTake.enabled = false;
+            _touchTake = (RectTransform)_pulseTake.transform;
             _pulseThrow = TouchButtonUi(_touchCorner, "Throw", TouchButton.Place, TouchIcon(1), new Vector2(1f, 0f), Centered(colRight, rowTop, TouchBig), TouchBig).AddComponent<UiPulse>();
             _pulseThrow.enabled = false;
-            TouchButtonUi(_touchCorner, "Jump", TouchButton.Jump, TouchIcon(2), new Vector2(1f, 0f), Centered(colMiddle, rowTop, TouchMid), TouchMid);
+            _touchThrow = (RectTransform)_pulseThrow.transform;
+            _touchJump = (RectTransform)TouchButtonUi(_touchCorner, "Jump", TouchButton.Jump, TouchIcon(2), new Vector2(1f, 0f), Centered(colMiddle, rowTop, TouchMid), TouchMid).transform;
             _touchSprint = TouchButtonUi(_touchCorner, "Sprint", TouchButton.Jump, TouchIcon(6), new Vector2(1f, 0f), Centered(colMiddle, rowBottom, TouchSmall), TouchSmall, true);
             _touchCrouch = TouchButtonUi(_touchCorner, "Crouch", TouchButton.Crouch, TouchIcon(7), new Vector2(1f, 0f), Centered(colLeft, rowBottom, TouchSmall), TouchSmall);
-            TouchButtonUi(layer, "Pause", TouchButton.Pause, TouchIcon(3), new Vector2(1f, 1f), new Vector2(-16f, -16f), 90f);
+            _touchPause = (RectTransform)TouchButtonUi(layer, "Pause", TouchButton.Pause, TouchIcon(3), new Vector2(1f, 1f), new Vector2(-16f, -16f), 90f).transform;
             UiFactory.Anchored((RectTransform)_balanceText.rectTransform.parent, new Vector2(1f, 1f), new Vector2(-118f, -16f), new Vector2(240f, 56f));
             UiFactory.Anchored(_saveText.rectTransform, new Vector2(1f, 1f), new Vector2(-130f, -80f), new Vector2(240f, 30f));
 
@@ -668,12 +675,14 @@ namespace SortThem
             wheel.raycastTarget = true;
             UiFactory.Anchored(wheel.rectTransform, new Vector2(1f, 0f), new Vector2(-28f, 500f), new Vector2(wheelW, rowH * 5f));
             wheel.gameObject.AddComponent<RectMask2D>();
+            _wheel = wheel.rectTransform;
             var plate = UiFactory.Image(wheel.transform, "Plate", SlotFrame, new Color(0.13f, 0.12f, 0.14f, 0.7f), Image.Type.Sliced);
             plate.pixelsPerUnitMultiplier = 2.4f;
             UiFactory.Anchored(plate.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(wheelW, rowH));
             var comp = wheel.gameObject.AddComponent<InventoryWheel>();
             comp.Counter = _inventoryCountText;
             comp.Plate = plate;
+            _wheelPlate = plate.rectTransform;
             comp.RowHeight = rowH;
             var arrows = UiFactory.Rect(plate.transform, "ScrollArrows");
             UiFactory.Anchored(arrows, new Vector2(0f, 0.5f), new Vector2(16f, 0f), new Vector2(32f, 32f));
@@ -899,6 +908,7 @@ namespace SortThem
 
         void LayoutSlotButtons()
         {
+            if (_portrait) { LayoutSlotPortrait(); return; }
             bool ad = _spinAdButton != null && _spinAdButton.gameObject.activeSelf;
             float x = -(SlotPayWidth + SlotCancelWidth + SlotButtonGap + (ad ? SlotPayWidth + SlotButtonGap : 0f)) * 0.5f;
             var center = new Vector2(0.5f, 0.5f);
@@ -1686,7 +1696,9 @@ namespace SortThem
                 r.Name.text = Loc.Get(r.Data.DisplayName, r.Data.DevName);
                 r.Desc.text = Loc.Get(r.Data.Description, r.Data.DevDescription);
                 string bonus = SlotBonusText(r.Data.Kind);
-                r.Level.text = level + "/" + r.Data.MaxLevel + (bonus != null ? "\n<size=13><color=" + GoldHex + ">" + bonus + "</color></size>" : "");
+                string steps = level + "/" + r.Data.MaxLevel;
+                string extra = bonus != null ? "<size=13><color=" + GoldHex + ">" + bonus + "</color></size>" : "";
+                r.Level.text = bonus == null ? steps : _portrait ? extra + "  " + steps : steps + "\n" + extra;
                 if (r.Icon != null) r.Icon.color = bonus != null ? Gold : Color.white;
                 r.Cost.text = maxed ? Loc.Get("ui.max", "Макс.") : "$" + TerminalCost(r.Data);
                 r.Buy.interactable = gm.Upgrades.CanBuy(r.Data, TerminalCost(r.Data));

@@ -75,7 +75,7 @@ namespace SortThem
 
         static float ArcadeFit(Vector2 size)
         {
-            float k = 900f / Screen.height;
+            float k = 900f / ShortSide;
             var safe = Screen.safeArea;
             return Mathf.Max(0.01f, Mathf.Min((safe.height * k - 24f) / size.y, (safe.width * k - 24f) / size.x));
         }
@@ -88,7 +88,8 @@ namespace SortThem
             _arcadeFitWidth = Screen.width;
             _arcadeFitHeight = Screen.height;
             _arcadeFitSafe = safe;
-            foreach (var fit in _arcadeFits) fit.Power.SetBase(Vector3.one * ArcadeFit(fit.Size));
+            if (_portrait) FitTerminalHeight();
+            foreach (var fit in _arcadeFits) fit.Power.SetBase(Vector3.one * ArcadeFit(_portrait ? ((RectTransform)fit.Power.transform).sizeDelta : fit.Size));
             FitTouchCorner();
         }
 

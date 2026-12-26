@@ -57,7 +57,9 @@ Unity 6000.3, URP, New Input System, Unity Localization (19 языков), Addre
 
 ## Проверка
 
-- Unity открыт: `refresh_unity`, затем `read_console` через UnityMCP. Тесты — `run_tests`, режим EditMode.
+- С редактором работать через Unity CLI: он в приоритете, пока идёт тест (с декабря 2026, пакет `com.unity.pipeline`). UnityMCP — запасной вариант, если CLI не отвечает или в нём нет нужной команды.
+- Открытых редакторов бывает несколько, поэтому в `unity command` всегда указывать `--project-path` этого проекта.
+- Unity открыт: `unity command script recompile`, дождаться `completed` или `up_to_date` в `unity command script recompile_status`, затем `unity command console get --level error`. Тесты — `unity command test run --mode editor`. Запасной путь через UnityMCP: `refresh_unity`, `read_console`, `run_tests` (EditMode).
 - Unity закрыт: `dotnet build SortThem.Runtime.csproj -nologo -v q -p:OutputPath=<временная папка>/`. Код под `#if UNITY_WEBGL` и `SortThem.Web` так не проверяется.
 - Веб-сборка для Яндекса локально: `Tools/yandex_test/README.md`.
 - Компиляция не доказывает, что всё работает в игре. Прямо писать, что проверено, а что нет.

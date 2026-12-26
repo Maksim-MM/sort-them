@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
@@ -101,14 +102,17 @@ namespace SortThem
 
         sealed class WoodHost : MonoBehaviour { }
 
+        static AsyncOperationHandle<Texture2D> LoadMap(AssetReferenceTexture2D map) =>
+            map.OperationHandle.IsValid() ? map.OperationHandle.Convert<Texture2D>() : map.LoadAssetAsync<Texture2D>();
+
         static IEnumerator ApplyWood(ConsoleWoodMap[] maps)
         {
             var copies = new Dictionary<Material, Material>();
             foreach (var map in maps)
             {
                 if (map == null || map.Material == null || map.Normal == null || map.MetallicSmooth == null) continue;
-                var n = map.Normal.LoadAssetAsync<Texture2D>();
-                var ms = map.MetallicSmooth.LoadAssetAsync<Texture2D>();
+                var n = LoadMap(map.Normal);
+                var ms = LoadMap(map.MetallicSmooth);
                 yield return n;
                 yield return ms;
                 if (n.Result == null || ms.Result == null) { Debug.LogWarning("ConsoleLook: wood maps failed for " + map.Material.name); continue; }

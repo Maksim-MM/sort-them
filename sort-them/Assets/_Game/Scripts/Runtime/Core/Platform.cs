@@ -13,6 +13,22 @@ namespace SortThem
 
         public static bool QuickStart;
 
+        static bool _portraitAllowed;
+
+        public static bool PortraitAllowed
+        {
+            get
+            {
+#if UNITY_EDITOR
+                if (UnityEditor.EditorPrefs.GetBool(EmulateMobilePref, false)) return true;
+#endif
+                return _portraitAllowed;
+            }
+            set => _portraitAllowed = value;
+        }
+
+        public static bool Portrait => PortraitAllowed && Screen.height > Screen.width;
+
         public static bool IsMobile
         {
             get

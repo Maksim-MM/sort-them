@@ -221,6 +221,8 @@ namespace SortThem
         void ApplyStagePose(Vector3 shake)
         {
             if (_stageCar == null || _previewCam == null) return;
+            var view = _upgradeView.rectTransform.rect;
+            if (view.height > 0f) _previewCam.aspect = view.width / view.height;
             _stageCar.localRotation = Quaternion.Euler(0f, _stageYaw, 0f);
             _stageCar.localPosition = -(_stageCar.localRotation * _stageCenter) + shake;
             var camPos = Quaternion.Euler(PreviewElevation, 0f, 0f) * new Vector3(0f, 0f, -_stageDistance);

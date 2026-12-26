@@ -35,6 +35,8 @@ namespace SortThem
         public Vector3 RestEuler = new Vector3(0f, -115f, 0f);
         public Vector3 EnterOffset = new Vector3(0.5f, -0.6f, 0f);
         public float Scale = 2f;
+        const float PortraitGrow = 1.15f, PortraitScale = 0.5f * PortraitGrow, PortraitMaxWidth = 430f * PortraitGrow;
+        const float PortraitBottom = -155f, PortraitTop = -36f, PortraitDrop = 0.25f, PortraitListTop = 550f;
         public float FitHeight = 0.24f;
         public float ExitDuration = 0.08f;
         public float EnterDuration = 0.28f;
@@ -56,6 +58,7 @@ namespace SortThem
         float _startScale;
         float _fit = 1f;
         Vector3 _frontLocal;
+        Bounds _bounds;
         int _seenAddCount;
         int _seenRemoveCount;
         Camera _cam;
@@ -66,6 +69,7 @@ namespace SortThem
         Quaternion _prevCamRot;
         float _prevCamY;
         bool _swayInit;
+        float _portraitAspect;
 
         void Start()
         {
@@ -135,6 +139,7 @@ namespace SortThem
             if (Filter.sharedMesh != null)
             {
                 var b = Filter.sharedMesh.bounds;
+                _bounds = b;
                 _fit = Mathf.Min(1f, FitHeight / Mathf.Max(0.01f, b.size.y));
                 _frontLocal = new Vector3(b.center.x, b.min.y, b.max.z);
             }
@@ -182,6 +187,12 @@ namespace SortThem
         void LateUpdate()
         {
             if (Filter == null) return;
+            float aspect = Platform.Portrait && _cam != null ? _cam.aspect : 0f;
+            if (_portraitAspect != aspect)
+            {
+                _portraitAspect = aspect;
+                if (_phase == 0 && _shown != null) Apply(0f, 1f);
+            }
             var cam = transform;
             float dt = Mathf.Min(Time.deltaTime, 0.05f);
             if (!_swayInit || dt <= 0f)
@@ -232,13 +243,52 @@ namespace SortThem
 
         float ViewScale()
         {
+            if (Platform.Portrait && _cam != null)
+            {
+                float k = PortraitScale * Mathf.Min(_cam.aspect, 0.7f);
+                float width = PortraitRect(Vector3.forward * RestPosition.z, Scale * _fit * k).width;
+                return width > PortraitMaxWidth ? k * PortraitMaxWidth / width : k;
+            }
             if (_cam == null || _designFov <= 0f || PlayerController.MaxHorizontalFov <= 0f || _cam.aspect <= 0f) return 1f;
             float capped = Mathf.Min(_designFov, Camera.HorizontalToVerticalFieldOfView(PlayerController.MaxHorizontalFov, _cam.aspect));
             return Mathf.Tan(capped * 0.5f * Mathf.Deg2Rad) / Mathf.Tan(_designFov * 0.5f * Mathf.Deg2Rad);
         }
 
+        float PortraitUnit() => Mathf.Tan(_designFov * 0.5f * Mathf.Deg2Rad) * _cam.aspect / 450f;
+
+        Rect PortraitRect(Vector3 center, float s)
+        {
+            var rotation = Quaternion.Euler(RestEuler);
+            float unit = PortraitUnit();
+            var min = Vector2.one * float.MaxValue;
+            var max = Vector2.one * float.MinValue;
+            for (int i = 0; i < 8; i++)
+            {
+                var corner = Vector3.Scale(_bounds.extents, new Vector3((i & 1) * 2 - 1, (i & 2) - 1, (i & 4) * 0.5f - 1));
+                var p = center + rotation * (corner * s);
+                var v = new Vector2(p.x, p.y) / (Mathf.Max(0.1f, p.z) * unit);
+                min = Vector2.Min(min, v);
+                max = Vector2.Max(max, v);
+            }
+            return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+        }
+
         Vector3 RestLocal(float s)
         {
+            if (Platform.Portrait && _cam != null)
+            {
+                var center = Vector3.forward * RestPosition.z;
+                for (int i = 0; i < 3; i++)
+                {
+                    var r = PortraitRect(center, s);
+                    float half = r.height * 0.5f / PortraitGrow;
+                    float middle = Mathf.Min(PortraitBottom + half, PortraitTop - half) - r.height * PortraitDrop;
+                    float floor = PortraitListTop - 450f / _cam.aspect;
+                    float up = Mathf.Min(Mathf.Max(middle - r.center.y, floor - r.yMin), PortraitTop - r.yMax);
+                    center += new Vector3(-r.center.x, up, 0f) * (RestPosition.z * PortraitUnit());
+                }
+                return center - Quaternion.Euler(RestEuler) * (_bounds.center * s);
+            }
             float k = ViewScale();
             var rest = new Vector3(RestPosition.x * k, RestPosition.y * k, RestPosition.z);
             return rest - Quaternion.Euler(RestEuler) * (_frontLocal * s);
