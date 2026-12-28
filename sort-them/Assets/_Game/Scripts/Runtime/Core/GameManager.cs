@@ -36,6 +36,7 @@ namespace SortThem
         public readonly List<Bomb> Bombs = new List<Bomb>();
         readonly System.Random _bombRng = new System.Random();
         public Bomb HeldBomb { get; private set; }
+        public bool BombInHands => HeldBomb != null && Platform.Portrait;
         public int PendingBombs => Bombs.Count;
         public int BombsDrawn;
         public int BombsLeft => Config.BombPrefab != null ? Mathf.Max(0, Config.CapsuleBombs - BombsDrawn) : 0;

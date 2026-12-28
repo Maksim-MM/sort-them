@@ -107,7 +107,7 @@ namespace SortThem
         void TryFindMatches(GameManager gm)
         {
             if (!gm.Upgrades.Has(UpgradeKind.DuplicateHighlight)) return;
-            if (_cooldown[0] > 0f) { NotReady(); return; }
+            if (gm.BombInHands || _cooldown[0] > 0f) { NotReady(); return; }
             var held = Inventory.Active;
             if (held == null) { NeedItem(); return; }
             _findUntil = Time.time + ActiveTotal(0);
@@ -212,7 +212,7 @@ namespace SortThem
         void TryAutoCollect(GameManager gm)
         {
             if (!gm.Upgrades.Has(UpgradeKind.AutoCollect)) return;
-            if (_cooldown[1] > 0f) { NotReady(); return; }
+            if (gm.BombInHands || _cooldown[1] > 0f) { NotReady(); return; }
             var held = Inventory.Active;
             if (held == null) { NeedItem(); return; }
             if (Inventory.IsFull) return;
@@ -282,6 +282,11 @@ namespace SortThem
                 car.transform.rotation = Quaternion.Slerp(_pullRot[i], handRot, t);
             }
 
+            if (gm.BombInHands && Time.time < _collectUntil)
+            {
+                _collectUntil += Time.deltaTime;
+                return;
+            }
             if (Time.time >= _collectUntil || Time.time < _collectNextPull) return;
             if (_collectBudget <= 0 || Inventory.Capacity - Inventory.Items.Count - _pulls.Count <= 0) { _collectUntil = 0f; return; }
 
@@ -336,7 +341,7 @@ namespace SortThem
         void TryRackHighlight(GameManager gm)
         {
             if (!gm.Upgrades.Has(UpgradeKind.ShelfHighlight)) return;
-            if (_cooldown[2] > 0f) { NotReady(); return; }
+            if (gm.BombInHands || _cooldown[2] > 0f) { NotReady(); return; }
             if (Inventory.Active == null) { NeedItem(); return; }
             _rackUntil = Time.time + ActiveTotal(2);
             Sfx.PlayUi(Sfx.Pick(gm.Config.AbilityClips, gm.Config.AbilityClip));

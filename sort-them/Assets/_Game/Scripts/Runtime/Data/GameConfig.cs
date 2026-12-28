@@ -165,6 +165,7 @@ namespace SortThem
         public float BombUpwardModifier = 0.5f;
         public float BombHandMultiplier = 0.3f;
         public Vector3 BombHandPosition = new Vector3(-0.3f, -0.22f, 0.55f);
+        public Vector3 BombHandPortrait = new Vector3(0f, -0.15f, 0.55f);
         public Vector3 BombHandEuler = new Vector3(0f, 0f, 20f);
         public AudioClip BombFuseClip;
         public AudioClip BombExplodeClip;

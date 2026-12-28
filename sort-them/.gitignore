@@ -85,3 +85,6 @@ crashlytics-build.properties
 
 # Концепт следующей игры (черновики, не для репозитория)
 /Docs/next-game/
+
+# Материалы для YouTube Playables (локально)
+/YouTubePlayables/

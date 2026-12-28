@@ -70,6 +70,7 @@ namespace SortThem
         float _prevCamY;
         bool _swayInit;
         float _portraitAspect;
+        bool _bombShown;
 
         void Start()
         {
@@ -187,6 +188,7 @@ namespace SortThem
         void LateUpdate()
         {
             if (Filter == null) return;
+            UpdateBomb();
             float aspect = Platform.Portrait && _cam != null ? _cam.aspect : 0f;
             if (_portraitAspect != aspect)
             {
@@ -222,6 +224,18 @@ namespace SortThem
             }
             _sway = Vector3.ClampMagnitude(_sway, SwayMax * 1.5f);
             Compose();
+        }
+
+        void UpdateBomb()
+        {
+            var gm = GameManager.I;
+            if (gm == null) return;
+            bool shown = gm.BombInHands;
+            if (gm.HeldBomb != null) gm.HeldBomb.transform.localPosition = shown ? gm.Config.BombHandPortrait : gm.Config.BombHandPosition;
+            if (_bombShown == shown) return;
+            _bombShown = shown;
+            if (Renderer != null) Renderer.enabled = !shown;
+            if (!shown && _shown != null) BeginEnter();
         }
 
         void Compose()

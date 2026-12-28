@@ -1679,6 +1679,7 @@ namespace SortThem
                     slot.Fill.fillAmount = 0f;
                     slot.Icon.color = boosted ? Gold : Color.white;
                 }
+                if (GameManager.I.BombInHands) slot.Icon.color = boosted ? GoldCooldown : IconCooldown;
             }
         }
 

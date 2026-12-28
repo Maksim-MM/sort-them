@@ -225,8 +225,11 @@ namespace SortThem
                 HoverCar = null;
             }
 
+            bool bombInHands = GameManager.I.BombInHands;
+            if (bombInHands) HoverCar = null;
+
             var active = Inventory.Active;
-            if (zoneShelf != null && active != null && zoneShelf.Accepts(active.Data))
+            if (!bombInHands && zoneShelf != null && active != null && zoneShelf.Accepts(active.Data))
             {
                 HoverShelf = zoneShelf;
                 HoverSlot = zoneShelf.FirstFreeSlot();
