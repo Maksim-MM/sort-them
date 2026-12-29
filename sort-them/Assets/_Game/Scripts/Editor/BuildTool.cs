@@ -1,4 +1,5 @@
 using System.IO;
+using System.IO.Compression;
 using UnityEditor;
 using UnityEditor.AddressableAssets;
 using UnityEditor.Build;
@@ -56,6 +57,7 @@ namespace SortThem.Editor
         static bool Build(string folder, BuildOptions buildOptions)
         {
             EnsureWebGLTarget();
+            CarAddressables.EnsureSet();
             string output = Path.Combine(Directory.GetCurrentDirectory(), folder);
             var scenes = new System.Collections.Generic.List<string>();
             foreach (var scene in EditorBuildSettings.scenes) if (scene.enabled && scene.path != TitleSceneBuilder.BootstrapScene) scenes.Add(scene.path);
@@ -80,8 +82,27 @@ namespace SortThem.Editor
             }
             var s = report.summary;
             Debug.Log($"SortThem: WebGL build {s.result}, size {s.totalSize / (1024f * 1024f):0.0} MB, time {s.totalTime.TotalSeconds:0} s, errors {s.totalErrors}, warnings {s.totalWarnings}, output {s.outputPath}");
-            if (Application.isBatchMode && s.result != BuildResult.Succeeded) EditorApplication.Exit(1);
-            return s.result == BuildResult.Succeeded;
+            bool ok = s.result == BuildResult.Succeeded && PackCars(output);
+            if (Application.isBatchMode && !ok) EditorApplication.Exit(1);
+            return ok;
+        }
+
+        static bool PackCars(string output)
+        {
+            const string folder = "StreamingAssets/aa/WebGL";
+            string dir = Path.Combine(output, folder);
+            foreach (string old in Directory.GetFiles(dir, "*.bundle.bin")) File.Delete(old);
+            var entries = new System.Collections.Generic.List<string>();
+            foreach (string file in Directory.GetFiles(dir, "cars_assets_*.bundle"))
+            {
+                byte[] data = File.ReadAllBytes(file);
+                using (var target = File.Create(file + ".bin"))
+                using (var gzip = new GZipStream(target, System.IO.Compression.CompressionLevel.Optimal))
+                    gzip.Write(data, 0, data.Length);
+                entries.Add($"'{folder}/{Path.GetFileName(file)}': {data.Length}");
+                Debug.Log($"SortThem: packed {Path.GetFileName(file)}, {data.Length / 1e6f:0.0} -> {new FileInfo(file + ".bin").Length / 1e6f:0.0} MB");
+            }
+            return entries.Count > 0 && Patch(Path.Combine(output, "index.html"), "var packedFiles = {};", "var packedFiles = { " + string.Join(", ", entries) + " };", false);
         }
 
         [MenuItem("SortThem/Build WebGL (CrazyGames)")]
@@ -131,7 +152,7 @@ namespace SortThem.Editor
             int at = text.IndexOf(from, System.StringComparison.Ordinal);
             if (at < 0)
             {
-                Debug.LogError($"SortThem: CrazyGames patch: text not found in {Path.GetFileName(path)}: {from.Split('\n')[0]}");
+                Debug.LogError($"SortThem: WebGL patch: text not found in {Path.GetFileName(path)}: {from.Split('\n')[0]}");
                 return false;
             }
             text = all ? text.Replace(from, to) : text.Substring(0, at) + to + text.Substring(at + from.Length);

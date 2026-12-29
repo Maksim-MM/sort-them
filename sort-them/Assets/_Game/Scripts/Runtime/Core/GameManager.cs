@@ -161,8 +161,10 @@ namespace SortThem
             SettleCollectibles();
 
             Music = gameObject.AddComponent<MusicPlayer>();
-            Music.Play(Config.MusicTracks, Settings.MusicTrack);
+            Music.AutoAdvance = Platform.IsWeb;
+            Music.Play(Config.MusicTracks, Platform.IsWeb ? (Settings.MusicTrack + 1) % Mathf.Max(1, Config.MusicTracks.Length) : Settings.MusicTrack);
             bool loaded = Save.Load();
+            if (Platform.IsWeb) Settings.SetMusicTrack(Music.Current);
             Debug.Log(loaded ? "SortThem: save loaded" : "SortThem: new game");
             if (loaded) SettleCollectibles();
             RecountStats();

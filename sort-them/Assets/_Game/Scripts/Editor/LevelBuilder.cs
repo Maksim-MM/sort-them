@@ -239,6 +239,7 @@ namespace SortThem.Editor
             rack.SignPlate = sign.GetComponent<Renderer>();
             rack.SignText = Text3D(rackGo.transform, "SignText", cat.DevName, 2.2f, new Vector3(0f, tableHeight + 1.45f, -0.03f), Quaternion.identity, new Vector2(1.3f, 0.45f), Color.white);
             rack.SignTextBack = Text3D(rackGo.transform, "SignTextBack", cat.DevName, 2.2f, new Vector3(0f, tableHeight + 1.45f, 0.03f), Quaternion.Euler(0f, 180f, 0f), new Vector2(1.3f, 0.45f), Color.white);
+            SignIcons.Add(rack);
 
             var rackZoneGo = new GameObject("RackZone");
             rackZoneGo.transform.SetParent(rackGo.transform, false);
@@ -1451,6 +1452,7 @@ namespace SortThem.Editor
                 sign.isStatic = false;
                 rack.SignPlate = sign.GetComponent<Renderer>();
                 rack.SignText = Text3D(rackGo.transform, "SignText", cat.DevName, 2.2f, new Vector3(0f, RackH + 0.45f, 0.08f), Quaternion.Euler(0f, 180f, 0f), new Vector2(Mathf.Min(totalW - 0.3f, 2.9f), 0.5f), Color.white);
+                SignIcons.Add(rack);
                 var rackZoneGo = new GameObject("RackZone");
                 rackZoneGo.transform.SetParent(rackGo.transform, false);
                 rackZoneGo.transform.localPosition = new Vector3(0f, RackH * 0.5f + 0.15f, 0f);

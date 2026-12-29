@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.AddressableAssets;
 using UnityEditor.AddressableAssets.Settings;
@@ -10,6 +12,7 @@ namespace SortThem.Editor
     public static class CarAddressables
     {
         public const string GroupName = "Cars";
+        const string SetPath = Paths.Data + "/CarPrefabSet.asset";
 
         public static AssetReferenceGameObject Reference(GameObject prefab)
         {
@@ -42,8 +45,44 @@ namespace SortThem.Editor
                 count++;
             }
             settings.SetDirty(AddressableAssetSettings.ModificationEvent.EntryMoved, null, true, true);
+            EnsureSet();
             AssetDatabase.SaveAssets();
             Debug.Log($"CarAddressables: group {GroupName}, cars {count}, without prefab {missing}");
+        }
+
+        public static void EnsureSet()
+        {
+            var settings = AddressableAssetSettingsDefaultObject.Settings;
+            var guids = new List<string>();
+            var prefabs = new List<GameObject>();
+            foreach (var path in AssetDatabase.FindAssets("t:CarItemData", new[] { Paths.Cars }).Select(AssetDatabase.GUIDToAssetPath).OrderBy(p => p, System.StringComparer.Ordinal))
+            {
+                var data = AssetDatabase.LoadAssetAtPath<CarItemData>(path);
+                var prefab = data != null && data.Prefab != null ? data.Prefab.editorAsset as GameObject : null;
+                if (prefab == null) continue;
+                guids.Add(data.Prefab.AssetGUID);
+                prefabs.Add(prefab);
+            }
+            var set = AssetDatabase.LoadAssetAtPath<CarPrefabSet>(SetPath);
+            if (set == null)
+            {
+                set = ScriptableObject.CreateInstance<CarPrefabSet>();
+                AssetDatabase.CreateAsset(set, SetPath);
+            }
+            if (!set.Guids.SequenceEqual(guids) || !set.Prefabs.SequenceEqual(prefabs))
+            {
+                set.Guids = guids.ToArray();
+                set.Prefabs = prefabs.ToArray();
+                EditorUtility.SetDirty(set);
+                AssetDatabase.SaveAssetIfDirty(set);
+            }
+            string guid = AssetDatabase.AssetPathToGUID(SetPath);
+            var group = EnsureGroup(settings);
+            var entry = settings.FindAssetEntry(guid);
+            if (entry != null && entry.parentGroup == group && entry.address == CarPrefabSet.Address) return;
+            settings.CreateOrMoveEntry(guid, group, false, false).address = CarPrefabSet.Address;
+            settings.SetDirty(AddressableAssetSettings.ModificationEvent.EntryMoved, null, true, true);
+            AssetDatabase.SaveAssetIfDirty(group);
         }
 
         static AddressableAssetGroup EnsureGroup(AddressableAssetSettings settings)

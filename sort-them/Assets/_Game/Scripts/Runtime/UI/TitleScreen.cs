@@ -45,13 +45,18 @@ namespace SortThem
             BuildUi();
             yield return Platform.WaitUntil(() => SavesReady.IsReady, 10f);
             Settings.EnsureLoaded();
-            PlayMusic();
+            if (!Platform.QuickStart) PlayMusic();
             yield return InitLocalization();
             ShowLogo();
             _ready = true;
             _shownAt = Time.unscaledTime;
             if (!Platform.QuickStart) Platform.RaiseGameReady();
             CarAssets.Preload(Catalog);
+            if (Platform.QuickStart)
+            {
+                SceneManager.LoadSceneAsync(NextScene, LoadSceneMode.Single);
+                yield break;
+            }
             while (CarAssets.Total > 0 && !CarAssets.IsReady) yield return null;
             _load = SceneManager.LoadSceneAsync(NextScene, LoadSceneMode.Single);
             if (_load != null) _load.allowSceneActivation = false;
@@ -191,7 +196,9 @@ namespace SortThem
             if (_logo == null) return;
             var tex = LogoEn;
 #if UNITY_WEBGL
-            string code = LocalizationSettings.HasSettings ? LocalizationSettings.SelectedLocale?.Identifier.Code : null;
+            bool localized = LocalizationSettings.HasSettings && LocalizationSettings.InitializationOperation.IsDone
+                && LocalizationSettings.InitializationOperation.Status == AsyncOperationStatus.Succeeded;
+            string code = localized ? LocalizationSettings.SelectedLocale?.Identifier.Code : null;
             if (!string.IsNullOrEmpty(code) && code.StartsWith("ru") && LogoRu != null) tex = LogoRu;
 #endif
             if (tex == null) return;

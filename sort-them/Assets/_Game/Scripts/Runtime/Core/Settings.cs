@@ -19,6 +19,8 @@ namespace SortThem
 
         public static event Action Changed;
 
+        static int DefaultTrack => Platform.IsWeb ? -1 : 0;
+
         static bool _loaded;
         public static bool Loaded => _loaded;
 
@@ -33,7 +35,7 @@ namespace SortThem
             Vibration = sdk ? prefs.GetBool("settings.vibration", true) : PlayerPrefs.GetInt("settings.vibration", 1) != 0;
             LightBar = sdk ? prefs.GetBool("settings.lightbar", true) : PlayerPrefs.GetInt("settings.lightbar", 1) != 0;
             Graphics = Mathf.Clamp(sdk ? prefs.GetInt("settings.graphics", 1) : PlayerPrefs.GetInt("settings.graphics", 1), 0, 2);
-            MusicTrack = sdk ? prefs.GetInt("settings.track", 0) : PlayerPrefs.GetInt("settings.track", 0);
+            MusicTrack = sdk ? prefs.GetInt("settings.track", DefaultTrack) : PlayerPrefs.GetInt("settings.track", DefaultTrack);
             Locale = sdk ? prefs.GetString("settings.locale", "") : PlayerPrefs.GetString("settings.locale", "");
             _loaded = true;
             if (prefs != null && !sdk && PlayerPrefs.HasKey("settings.music")) Store();

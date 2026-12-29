@@ -31,11 +31,38 @@ namespace SortThem
         public static void Preload(CarCatalog catalog)
         {
             if (catalog == null) return;
+            var cars = new List<CarItemData>();
             foreach (var car in catalog.Cars)
             {
                 if (car == null || car.Prefab == null || !car.Prefab.RuntimeKeyIsValid() || !Requested.Add(car)) continue;
-                Request(car);
+                cars.Add(car);
             }
+            if (cars.Count == 0) return;
+            if (Platform.IsWeb) RequestSet(cars);
+            else foreach (var car in cars) Request(car);
+        }
+
+        static void RequestSet(List<CarItemData> cars)
+        {
+            Addressables.LoadAssetAsync<CarPrefabSet>(CarPrefabSet.Address).Completed += h =>
+            {
+                var set = h.Status == AsyncOperationStatus.Succeeded ? h.Result : null;
+                var byGuid = new Dictionary<string, GameObject>();
+                if (set != null)
+                    for (int i = 0; i < set.Guids.Length && i < set.Prefabs.Length; i++)
+                        if (set.Prefabs[i] != null) byGuid[set.Guids[i]] = set.Prefabs[i];
+                bool logged = false;
+                foreach (var car in cars)
+                {
+                    if (!byGuid.TryGetValue(car.Prefab.AssetGUID, out var prefab)) { Request(car); continue; }
+                    Prefabs[car] = prefab;
+                    if (!logged) LogFormats(prefab);
+                    logged = true;
+                }
+                if (set != null) return;
+                Debug.LogWarning("SortThem: car prefab set failed to load, loading cars one by one");
+                Addressables.Release(h);
+            };
         }
 
         public static GameObject Prefab(CarItemData car)

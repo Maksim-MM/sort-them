@@ -11,6 +11,134 @@
         <link rel="preload" href="Build/{{{ DATA_FILENAME }}}" as="fetch" crossorigin>
 #endif
         <link rel="preload" href="Build/{{{ FRAMEWORK_FILENAME }}}" as="script">
+        <script>
+            (function () {
+                var packedFiles = {};
+                var nativeFetch = window.fetch.bind(window);
+                var maxAttempts = 12, stallMs = 20000;
+                var buildFiles = 0, preloaded = false;
+                var canUnpack = typeof DecompressionStream === 'function';
+
+                function gamePath(url) {
+                    var target = new URL(url, document.URL), root = new URL('.', document.URL);
+                    if (target.origin !== root.origin || target.pathname.indexOf(root.pathname) !== 0) return null;
+                    var path = target.pathname.substring(root.pathname.length);
+                    return /^(Build|StreamingAssets)\//.test(path) ? path : null;
+                }
+
+                function pause(attempt) {
+                    return new Promise(function (resolve) {
+                        setTimeout(resolve, Math.min(500 * Math.pow(2, attempt), 5000));
+                    }).then(function () {
+                        if (!document.hidden) return;
+                        return new Promise(function (resolve) {
+                            document.addEventListener('visibilitychange', function onChange() {
+                                if (document.hidden) return;
+                                document.removeEventListener('visibilitychange', onChange);
+                                resolve();
+                            });
+                        });
+                    });
+                }
+
+                function readChunk(reader) {
+                    var timer;
+                    var stalled = new Promise(function (_, reject) {
+                        (function arm() {
+                            timer = setTimeout(function () {
+                                if (document.hidden) return arm();
+                                reader.cancel().catch(function () {});
+                                reject(new Error('stalled'));
+                            }, stallMs);
+                        })();
+                    });
+                    return Promise.race([reader.read(), stalled]).finally(function () { clearTimeout(timer); });
+                }
+
+                function onBuildFile() {
+                    if (--buildFiles > 0 || !canUnpack || preloaded) return;
+                    preloaded = true;
+                    Object.keys(packedFiles).forEach(function (path) {
+                        var link = document.createElement('link');
+                        link.rel = 'preload';
+                        link.as = 'fetch';
+                        link.crossOrigin = 'anonymous';
+                        link.href = path + '.bin';
+                        document.head.appendChild(link);
+                    });
+                }
+
+                function download(url, init, onDone) {
+                    var attempt = 0, sent = 0, skip = 0, reader;
+                    function retry(error, next) {
+                        if (init && init.signal && init.signal.aborted || ++attempt >= maxAttempts) throw error;
+                        console.warn('Download retry ' + attempt + ': ' + url + ' (' + error.message + ')');
+                        return pause(attempt).then(next);
+                    }
+                    function open() {
+                        return nativeFetch(url, init).then(function (response) {
+                            if (response.status >= 500) throw new Error('HTTP ' + response.status);
+                            return response;
+                        }).catch(function (error) { return retry(error, open); });
+                    }
+                    function pull(controller) {
+                        return readChunk(reader).then(function (part) {
+                            if (part.done) {
+                                controller.close();
+                                if (onDone) onDone();
+                                return;
+                            }
+                            var chunk = part.value;
+                            if (skip >= chunk.length) {
+                                skip -= chunk.length;
+                                return pull(controller);
+                            }
+                            chunk = chunk.subarray(skip);
+                            skip = 0;
+                            sent += chunk.length;
+                            controller.enqueue(chunk);
+                        }, function (error) {
+                            return retry(error, open).then(function (response) {
+                                if (!response.ok) throw error;
+                                reader = response.body.getReader();
+                                skip = sent;
+                                return pull(controller);
+                            });
+                        });
+                    }
+                    return open().then(function (response) {
+                        if (!response.ok || !response.body) return response;
+                        reader = response.body.getReader();
+                        var body = new ReadableStream({ pull: pull, cancel: function (reason) { return reader.cancel(reason); } });
+                        return new Response(body, { status: response.status, statusText: response.statusText, headers: response.headers });
+                    });
+                }
+
+                function downloadPacked(path, url, init) {
+                    return download(url + '.bin', init).then(function (response) {
+                        if (response.status === 304) return response;
+                        if (!response.ok || !response.body) {
+                            delete packedFiles[path];
+                            return download(url, init);
+                        }
+                        var headers = new Headers(response.headers);
+                        headers.delete('Content-Encoding');
+                        headers.set('Content-Length', packedFiles[path]);
+                        return new Response(response.body.pipeThrough(new DecompressionStream('gzip')), { status: 200, headers: headers });
+                    });
+                }
+
+                window.fetch = function (input, init) {
+                    var method = init && init.method || 'GET';
+                    var path = typeof input === 'string' && method.toUpperCase() === 'GET' ? gamePath(input) : null;
+                    if (path === null) return nativeFetch(input, init);
+                    if (canUnpack && packedFiles[path]) return downloadPacked(path, input, init);
+                    if (path.indexOf('Build/') !== 0) return download(input, init);
+                    buildFiles++;
+                    return download(input, init, onBuildFile);
+                };
+            })();
+        </script>
         <style>
             html, body {
                 width: 100%;

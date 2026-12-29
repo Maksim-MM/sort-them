@@ -8,22 +8,27 @@ namespace SortThem
     {
         static readonly AssetReferenceT<AudioClip>[] None = System.Array.Empty<AssetReferenceT<AudioClip>>();
 
+        const float RetryDelay = 30f, SilenceBeforeNext = 1f;
+
         AudioSource _source;
         AssetReferenceT<AudioClip>[] _tracks = None;
         AsyncOperationHandle<AudioClip> _handle;
         int _request;
+        float _endsAt, _silence;
 
         public int TrackCount => _tracks.Length;
         public int Current { get; private set; }
+        public bool AutoAdvance { get; set; }
 
         public void Play(AssetReferenceT<AudioClip>[] tracks, int index)
         {
             _tracks = tracks ?? None;
             if (_tracks.Length == 0) return;
+            _endsAt = Time.unscaledTime + RetryDelay;
             if (_source == null)
             {
                 _source = gameObject.AddComponent<AudioSource>();
-                _source.loop = true;
+                _source.loop = !AutoAdvance;
                 _source.spatialBlend = 0f;
                 _source.playOnAwake = false;
             }
@@ -47,6 +52,7 @@ namespace SortThem
                 }
                 _source.clip = h.Result;
                 _source.Play();
+                _endsAt = Time.unscaledTime + h.Result.length - 1f;
                 if (previous.IsValid()) Addressables.Release(previous);
             };
         }
@@ -56,6 +62,19 @@ namespace SortThem
             if (_tracks.Length == 0) return;
             Play(_tracks, (Current + 1) % _tracks.Length);
             Settings.SetMusicTrack(Current);
+        }
+
+        void Update()
+        {
+            if (!AutoAdvance || _source == null || _source.isPlaying || AudioListener.pause || Time.unscaledTime < _endsAt)
+            {
+                _silence = 0f;
+                return;
+            }
+            _silence += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+            if (_silence < SilenceBeforeNext) return;
+            _silence = 0f;
+            Next();
         }
 
         void OnEnable() => Settings.Changed += ApplyVolume;

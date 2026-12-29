@@ -262,7 +262,7 @@ namespace SortThem
                 _adRefreshAt = Time.unscaledTime + 1f;
                 if (TerminalOpen) RefreshTerminal(); else RefreshSlot();
             }
-            if (GameInput.Ui.Pause.Pressed() || TouchInput.Consume(TouchButton.Pause))
+            if ((gm.Ready || !Platform.QuickStart) && (GameInput.Ui.Pause.Pressed() || TouchInput.Consume(TouchButton.Pause)))
             {
                 if (RefundOpen) CloseRefund();
                 else if (DailyOpen) ClaimDaily();

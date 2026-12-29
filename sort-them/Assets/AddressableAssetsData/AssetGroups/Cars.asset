@@ -340,6 +340,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 674a296a2d9f649129819e12c7341b34
+    m_Address: CarPrefabSet
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 68af72050bae043b697a564f92e0b2cd
     m_Address: car_gtr_03
     m_ReadOnly: 0

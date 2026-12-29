@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
@@ -15,6 +16,11 @@ namespace SortThem.Web
         const float FpsWindow = 4f, FpsLow = 0.83f, FpsStep = 0.8f;
         const int FpsBadWindows = 2;
 
+        static int _frameRate;
+
+        [DllImport("__Internal")]
+        static extern void SortThemLimitFrameRate(int fps);
+
         int _maxShortSide;
         bool _auto;
         float _baseScale = -1f;
@@ -27,7 +33,7 @@ namespace SortThem.Web
         static void Init()
         {
             if (!Application.isMobilePlatform) return;
-            Application.targetFrameRate = ReadParam("fps", DefaultFrameRate);
+            Platform.GameReady += LimitFrameRate;
             FrozenCarBatch.Allowed = ReadParam("fbatch", 1) != 0;
             FrozenCarBatch.DistanceOverride = ReadParam("chd", -1);
             PlayerController.MaxHorizontalFov = ReadParam("hfov", DefaultMaxHorizontalFov);
@@ -39,6 +45,15 @@ namespace SortThem.Web
             res._auto = res._maxShortSide < 0;
             if (ReadParam("dynb", 1) == 0 && (QualitySettings.renderPipeline ?? GraphicsSettings.defaultRenderPipeline) is UniversalRenderPipelineAsset urp)
                 urp.supportsDynamicBatching = false;
+        }
+
+        static void LimitFrameRate()
+        {
+            Platform.GameReady -= LimitFrameRate;
+            _frameRate = ReadParam("fps", DefaultFrameRate);
+#if !UNITY_EDITOR
+            if (_frameRate > 0) SortThemLimitFrameRate(_frameRate);
+#endif
         }
 
         internal static int ReadParam(string name, int fallback)
@@ -82,8 +97,7 @@ namespace SortThem.Web
             float fps = _fpsFrames / _fpsTime;
             _fpsTime = 0f;
             _fpsFrames = 0;
-            int target = Application.targetFrameRate;
-            if (target <= 0 || fps >= target * FpsLow)
+            if (_frameRate <= 0 || fps >= _frameRate * FpsLow)
             {
                 _fpsBad = 0;
                 return;
