@@ -97,6 +97,30 @@ namespace SortThem.Editor
             Debug.Log(LastReport);
         }
 
+        const string BoardTtf = "Assets/_Game/Fonts/PlaypenSans-Bold.ttf";
+        public const string BoardFontPath = "Assets/_Game/Fonts/PlaypenSans SDF.asset";
+
+        [MenuItem("SortThem/Loc/Fonts/Build Board Atlas (static, Latin+Cyr)")]
+        public static void BuildBoard()
+        {
+            if (EditorApplication.isPlaying) { Debug.LogError("FontAtlasTool: останови Play."); return; }
+            var collection = UnityEditor.Localization.LocalizationEditorSettings.GetStringTableCollection(Loc.Table);
+            var set = new System.Collections.Generic.SortedSet<int>();
+            foreach (char c in " $0123456789.,!?…") set.Add(c);
+            foreach (var table in collection.StringTables)
+            {
+                bool cjk = false;
+                foreach (var c in Cjk) if (c.Code == table.LocaleIdentifier.Code) cjk = true;
+                if (cjk) continue;
+                foreach (var entry in table.Values)
+                    if (entry.Key != null && entry.Key.StartsWith("board.") && entry.Value != null)
+                        foreach (char c in entry.Value) if (c >= 32) set.Add(c);
+            }
+            LastReport = BuildStatic(AssetDatabase.LoadAssetAtPath<Font>(BoardTtf), CodepointsToString(set), BoardFontPath, "PlaypenSans SDF", 72, 7);
+            AssetDatabase.SaveAssets();
+            Debug.Log(LastReport);
+        }
+
         static string BuildStatic(Font font, string chars, string path, string name, int pointSize, int padding)
         {
             var missingInFont = MissingInFont(font, chars);

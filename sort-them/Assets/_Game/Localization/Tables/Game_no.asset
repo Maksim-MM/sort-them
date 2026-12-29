@@ -1702,6 +1702,91 @@ MonoBehaviour:
       evner. Du f\xE5r tilbake differansen:"
     m_Metadata:
       m_Items: []
+  - m_Id: 41581795932626944
+    m_Localized: SLIK SPILLER DU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456064
+    m_Localized: Ta biler fra haugen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456065
+    m_Localized: "Sett 10 like p\xE5 en hylle, i to rader"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456066
+    m_Localized: "F\xE5 ${0} for hver bil"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456067
+    m_Localized: "Kj\xF8p oppgraderinger og premier i automatene bak deg!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456068
+    m_Localized: Vi har flyttet!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456069
+    m_Localized: "Butikken har f\xE5tt en ny hall med bredere ganger og mer plass.
+      Biler p\xE5 hyllene, penger og oppgraderinger er der de var. Vi flytter resten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456070
+    m_Localized: "N\xE5 kj\xF8rer vi!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456071
+    m_Localized: Ferdig! Kom inn.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456072
+    m_Localized: "Pakker bilene i bobleplast\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456073
+    m_Localized: "Fyller opp tankbilen\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456074
+    m_Localized: "Bytter til vinterdekk\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456075
+    m_Localized: "Lufter bremsene\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456076
+    m_Localized: "Leter etter n\xF8klene til lastebilen\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456077
+    m_Localized: "Klistrer p\xE5 \xABForsiktig, skj\xF8rt\xBB\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456078
+    m_Localized: "Ber racerbilene om \xE5 ikke kj\xF8re forbi\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456079
+    m_Localized: "Slipper brannbilen forbi\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456080
+    m_Localized: "Pusser frontlyktene\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456081
+    m_Localized: "Teller hjulene. Ett for mye\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456082
+    m_Localized: "Parkerer bussen p\xE5 tredje fors\xF8k\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456083
+    m_Localized: "Plukker opp bolter under reolen\u2026"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

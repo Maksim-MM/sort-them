@@ -1704,6 +1704,92 @@ MonoBehaviour:
       my\xF6s kykyj\xE4. Saat erotuksen takaisin:"
     m_Metadata:
       m_Items: []
+  - m_Id: 41581795932626944
+    m_Localized: "N\xC4IN PELAAT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456064
+    m_Localized: Ota autoja kasasta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456065
+    m_Localized: Aseta 10 samanlaista hyllylle, kahteen riviin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456066
+    m_Localized: Saat ${0} jokaisesta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456067
+    m_Localized: "Osta p\xE4ivityksi\xE4 ja palkintoja takanasi olevista automaateista!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456068
+    m_Localized: Muutimme!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456069
+    m_Localized: "Kaupalla on uusi halli: leve\xE4mm\xE4t k\xE4yt\xE4v\xE4t ja enemm\xE4n
+      tilaa. Hyllyiss\xE4 olevat autot, rahat ja p\xE4ivitykset ovat paikoillaan.
+      Siirr\xE4mme loput."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456070
+    m_Localized: Matkaan!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456071
+    m_Localized: Valmista! Tervetuloa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456072
+    m_Localized: "K\xE4\xE4rit\xE4\xE4n autot kuplamuoviin\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456073
+    m_Localized: "Tankataan s\xE4ili\xF6autoa\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456074
+    m_Localized: "Vaihdetaan talvirenkaat\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456075
+    m_Localized: "Ilmataan jarruja\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456076
+    m_Localized: "Etsit\xE4\xE4n kuorma-auton avaimia\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456077
+    m_Localized: "Liimataan \u201DS\xE4rkyv\xE4\xE4\u201D-tarra\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456078
+    m_Localized: "Pyydet\xE4\xE4n kilpa-autoja olemaan ohittamatta\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456079
+    m_Localized: "P\xE4\xE4stet\xE4\xE4n paloauto edelle\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456080
+    m_Localized: "Kiillotetaan ajovaloja\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456081
+    m_Localized: "Lasketaan renkaita. Yksi liikaa\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456082
+    m_Localized: "Pys\xE4k\xF6id\xE4\xE4n bussia kolmatta kertaa\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456083
+    m_Localized: "Poimitaan pultteja hyllyn alta\u2026"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

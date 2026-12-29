@@ -311,56 +311,57 @@ MonoBehaviour:
   BombUpwardModifier: 0.5
   BombHandMultiplier: 0.3
   BombHandPosition: {x: -0.3, y: -0.22, z: 0.55}
+  BombHandPortrait: {x: 0, y: -0.15, z: 0.55}
   BombHandEuler: {x: 0, y: 0, z: 20}
   BombFuseClip: {fileID: 8300000, guid: 38f1ec9576db04d90aa1295637e41808, type: 3}
   BombExplodeClip: {fileID: 8300000, guid: 278a3c8aa897e47e0bb38c56827bd144, type: 3}
   Piles:
-  - Center: {x: -11.525, y: 0, z: -8.425}
-    HalfSize: {x: 1.0250001, y: 4.125}
-    Share: 0.14317462
-  - Center: {x: -5.9, y: 0, z: -8.425}
-    HalfSize: {x: 1.5999999, y: 4.125}
-    Share: 0.22349206
-  - Center: {x: -9, y: 0, z: -5.9}
-    HalfSize: {x: 1.5, y: 1.5999999}
-    Share: 0.08126984
-  - Center: {x: -9, y: 0, z: -11.525}
-    HalfSize: {x: 1.5, y: 1.0250001}
-    Share: 0.0520635
-  - Center: {x: -11.5, y: 0, z: -1}
-    HalfSize: {x: 1.0500002, y: 2.5}
+  - Center: {x: -10.9, y: 0, z: -7.05}
+    HalfSize: {x: 1.4000001, y: 5.25}
+    Share: 0.15
+  - Center: {x: -3.9, y: 0, z: -7.05}
+    HalfSize: {x: 2.1, y: 5.25}
+    Share: 0.225
+  - Center: {x: -7.75, y: 0, z: -3.9}
+    HalfSize: {x: 1.75, y: 2.1}
+    Share: 0.074999996
+  - Center: {x: -7.75, y: 0, z: -10.9}
+    HalfSize: {x: 1.75, y: 1.4000001}
+    Share: 0.05
+  - Center: {x: -10.875, y: 0, z: 1.5}
+    HalfSize: {x: 1.4250002, y: 2.5}
     Share: 0.041666668
-  - Center: {x: -11.5, y: 0, z: 4}
-    HalfSize: {x: 1.0500002, y: 2.5}
+  - Center: {x: -10.875, y: 0, z: 6.5}
+    HalfSize: {x: 1.4250002, y: 2.5}
     Share: 0.041666668
-  - Center: {x: -11.5, y: 0, z: 9.5}
-    HalfSize: {x: 1.0500002, y: 3}
+  - Center: {x: -10.875, y: 0, z: 12}
+    HalfSize: {x: 1.4250002, y: 3}
     Share: 0.041666668
-  - Center: {x: -6.5, y: 0, z: -1}
-    HalfSize: {x: 1.0500002, y: 2.5}
+  - Center: {x: -4.625, y: 0, z: 1.5}
+    HalfSize: {x: 1.4250001, y: 2.5}
     Share: 0.041666668
-  - Center: {x: -6.5, y: 0, z: 4}
-    HalfSize: {x: 1.0500002, y: 2.5}
+  - Center: {x: -4.625, y: 0, z: 6.5}
+    HalfSize: {x: 1.4250001, y: 2.5}
     Share: 0.041666668
-  - Center: {x: -6.5, y: 0, z: 9.5}
-    HalfSize: {x: 1.0500002, y: 3}
+  - Center: {x: -4.625, y: 0, z: 12}
+    HalfSize: {x: 1.4250001, y: 3}
     Share: 0.041666668
-  - Center: {x: -1.725, y: 0, z: -6.5}
-    HalfSize: {x: 1.775, y: 1.0500002}
+  - Center: {x: 0.775, y: 0, z: -4.625}
+    HalfSize: {x: 1.775, y: 1.4250001}
     Share: 0.0625
-  - Center: {x: 1.8249999, y: 0, z: -6.5}
-    HalfSize: {x: 1.775, y: 1.0500002}
+  - Center: {x: 4.325, y: 0, z: -4.625}
+    HalfSize: {x: 1.775, y: 1.4250001}
     Share: 0.0625
-  - Center: {x: -1.725, y: 0, z: -11.5}
-    HalfSize: {x: 1.775, y: 1.0500002}
+  - Center: {x: 0.775, y: 0, z: -10.875}
+    HalfSize: {x: 1.775, y: 1.4250002}
     Share: 0.0625
-  - Center: {x: 1.8249999, y: 0, z: -11.5}
-    HalfSize: {x: 1.775, y: 1.0500002}
+  - Center: {x: 4.325, y: 0, z: -10.875}
+    HalfSize: {x: 1.775, y: 1.4250002}
     Share: 0.0625
   PileDropHeight: 2.5
-  UnstuckCenter: {x: -9, y: 2.5, z: -6.5}
+  UnstuckCenter: {x: -7.75, y: 2.5, z: -5.25}
   FloorY: 0
-  LevelHalfExtents: {x: 15, y: 5, z: 15}
+  LevelHalfExtents: {x: 17.5, y: 5, z: 17.5}
   CollectiblesTotal: 40
   SpecialHoldTime: 1.2
   SpecialShake: 0.03

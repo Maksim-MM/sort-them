@@ -1703,6 +1703,92 @@ MonoBehaviour:
       habilidades. Devolvemos a diferen\xE7a:"
     m_Metadata:
       m_Items: []
+  - m_Id: 41581795932626944
+    m_Localized: COMO JOGAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456064
+    m_Localized: Pegue carrinhos da pilha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456065
+    m_Localized: Coloque 10 iguais na prateleira, em duas fileiras
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456066
+    m_Localized: Ganhe ${0} por cada um
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456067
+    m_Localized: "Compre melhorias e pr\xEAmios nas m\xE1quinas atr\xE1s de voc\xEA!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456068
+    m_Localized: Mudamos de lugar!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456069
+    m_Localized: "A loja tem um sal\xE3o novo: corredores mais largos e mais espa\xE7o.
+      Os carrinhos nas prateleiras, o dinheiro e as melhorias continuam no lugar.
+      Estamos levando o resto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456070
+    m_Localized: "Vamos l\xE1!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456071
+    m_Localized: Pronto! Pode entrar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456072
+    m_Localized: "Embalando os carrinhos em pl\xE1stico-bolha\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456073
+    m_Localized: "Abastecendo o caminh\xE3o-tanque\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456074
+    m_Localized: "Colocando pneus de inverno\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456075
+    m_Localized: "Sangrando os freios\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456076
+    m_Localized: "Procurando as chaves do caminh\xE3o\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456077
+    m_Localized: "Colando a etiqueta \"Fr\xE1gil\"\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456078
+    m_Localized: "Pedindo aos carros de corrida para n\xE3o ultrapassar\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456079
+    m_Localized: "Dando passagem ao caminh\xE3o de bombeiros\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456080
+    m_Localized: "Polindo os far\xF3is\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456081
+    m_Localized: "Contando as rodas. Tem uma sobrando\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456082
+    m_Localized: "Estacionando o \xF4nibus na terceira tentativa\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456083
+    m_Localized: "Catando parafusos debaixo da estante\u2026"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

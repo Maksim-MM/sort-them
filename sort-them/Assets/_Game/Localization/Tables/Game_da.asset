@@ -1702,6 +1702,91 @@ MonoBehaviour:
       p\xE5 evner. Du f\xE5r forskellen tilbage:"
     m_Metadata:
       m_Items: []
+  - m_Id: 41581795932626944
+    m_Localized: "S\xC5DAN SPILLER DU"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456064
+    m_Localized: Tag biler fra bunken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456065
+    m_Localized: "Stil 10 ens p\xE5 en hylde, i to r\xE6kker"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456066
+    m_Localized: "F\xE5 ${0} for hver bil"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456067
+    m_Localized: "K\xF8b opgraderinger og pr\xE6mier i automaterne bag dig!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456068
+    m_Localized: Vi er flyttet!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456069
+    m_Localized: "Butikken har f\xE5et en ny hal med bredere gange og mere plads.
+      Biler p\xE5 hylderne, penge og opgraderinger er, hvor de var. Vi flytter resten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456070
+    m_Localized: "S\xE5 k\xF8rer vi!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456071
+    m_Localized: "F\xE6rdig! Kom indenfor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456072
+    m_Localized: "Pakker bilerne ind i bobleplast\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456073
+    m_Localized: "Fylder tankbilen op\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456074
+    m_Localized: "Skifter til vinterd\xE6k\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456075
+    m_Localized: "Udlufter bremserne\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456076
+    m_Localized: "Leder efter n\xF8glerne til lastbilen\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456077
+    m_Localized: "S\xE6tter \"Forsigtig, skr\xF8beligt\" p\xE5\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456078
+    m_Localized: "Beder racerbilerne om ikke at overhale\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456079
+    m_Localized: "Lader brandbilen komme f\xF8rst\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456080
+    m_Localized: "Pudser forlygterne\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456081
+    m_Localized: "T\xE6ller hjulene. Der er et for meget\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456082
+    m_Localized: "Parkerer bussen i tredje fors\xF8g\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456083
+    m_Localized: "Samler bolte op under reolen\u2026"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

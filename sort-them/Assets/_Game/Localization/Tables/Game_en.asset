@@ -1702,6 +1702,92 @@ MonoBehaviour:
       Here''s the difference back:'
     m_Metadata:
       m_Items: []
+  - m_Id: 41581795932626944
+    m_Localized: HOW TO PLAY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456064
+    m_Localized: Grab cars from the pile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456065
+    m_Localized: Put 10 of the same car on a shelf, in two rows
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456066
+    m_Localized: Get ${0} for each one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456067
+    m_Localized: Buy upgrades and prizes at the machines behind you!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456068
+    m_Localized: We've Moved!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456069
+    m_Localized: The shop has a new hall with wider aisles and more room. Cars on
+      shelves, money and upgrades are right where you left them. We're moving the
+      rest.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456070
+    m_Localized: Let's go!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456071
+    m_Localized: All done! Come on in.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456072
+    m_Localized: "Bubble-wrapping the cars\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456073
+    m_Localized: "Fueling up the tanker\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456074
+    m_Localized: "Switching to winter tires\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456075
+    m_Localized: "Bleeding the brakes\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456076
+    m_Localized: "Looking for the truck keys\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456077
+    m_Localized: "Sticking on a \"Fragile\" label\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456078
+    m_Localized: "Asking the race cars not to overtake\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456079
+    m_Localized: "Letting the fire truck go first\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456080
+    m_Localized: "Polishing the headlights\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456081
+    m_Localized: "Counting the wheels. One extra\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456082
+    m_Localized: "Parking the bus on the third try\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456083
+    m_Localized: "Picking up bolts from under the rack\u2026"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

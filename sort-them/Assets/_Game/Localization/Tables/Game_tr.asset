@@ -1709,6 +1709,92 @@ MonoBehaviour:
       yetenekler de \xE7\u0131k\u0131yor. Fark\u0131 geri veriyoruz:"
     m_Metadata:
       m_Items: []
+  - m_Id: 41581795932626944
+    m_Localized: NASIL OYNANIR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456064
+    m_Localized: "Y\u0131\u011F\u0131ndan araba al"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456065
+    m_Localized: "Rafa ayn\u0131s\u0131ndan 10 tane diz, iki s\u0131ra h\xE2linde"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456066
+    m_Localized: "Her biri i\xE7in ${0} kazan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456067
+    m_Localized: "Arkandaki makinelerden geli\u015Ftirme ve \xF6d\xFCl al!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456068
+    m_Localized: "Ta\u015F\u0131nd\u0131k!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456069
+    m_Localized: "D\xFCkk\xE2n\u0131n yeni bir salonu var: koridorlar daha geni\u015F,
+      yer daha bol. Raflardaki arabalar, paran ve geli\u015Ftirmelerin yerinde duruyor.
+      Kalanlar\u0131 ta\u015F\u0131yoruz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456070
+    m_Localized: Haydi!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456071
+    m_Localized: "Tamamd\u0131r! Girebilirsin."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456072
+    m_Localized: "Arabalar\u0131 balonlu naylona sar\u0131yoruz\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456073
+    m_Localized: "Tankere yak\u0131t dolduruyoruz\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456074
+    m_Localized: "K\u0131\u015F lastiklerini tak\u0131yoruz\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456075
+    m_Localized: "Frenlerin havas\u0131n\u0131 al\u0131yoruz\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456076
+    m_Localized: "Kamyonun anahtar\u0131n\u0131 ar\u0131yoruz\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456077
+    m_Localized: "\"Dikkat, k\u0131r\u0131l\u0131r\" etiketini yap\u0131\u015Ft\u0131r\u0131yoruz\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456078
+    m_Localized: "Yar\u0131\u015F arabalar\u0131na sollamay\u0131n diyoruz\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456079
+    m_Localized: "\u0130tfaiyeye yol veriyoruz\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456080
+    m_Localized: "Farlar\u0131 parlat\u0131yoruz\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456081
+    m_Localized: "Tekerlekleri say\u0131yoruz. Bir tane fazla\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456082
+    m_Localized: "Otob\xFCs\xFC \xFC\xE7\xFCnc\xFC denemede park ediyoruz\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456083
+    m_Localized: "Raf\u0131n alt\u0131ndaki c\u0131vatalar\u0131 topluyoruz\u2026"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

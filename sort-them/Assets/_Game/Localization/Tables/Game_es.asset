@@ -1703,6 +1703,92 @@ MonoBehaviour:
       habilidades. Te devolvemos la diferencia:"
     m_Metadata:
       m_Items: []
+  - m_Id: 41581795932626944
+    m_Localized: "C\xD3MO JUGAR"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456064
+    m_Localized: "Coge coches del mont\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456065
+    m_Localized: Pon 10 iguales en un estante, en dos filas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456066
+    m_Localized: Gana ${0} por cada uno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456067
+    m_Localized: "\xA1Compra mejoras y premios en las m\xE1quinas que tienes detr\xE1s!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456068
+    m_Localized: "\xA1Nos hemos mudado!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456069
+    m_Localized: "La tienda tiene una sala nueva: pasillos m\xE1s anchos y m\xE1s
+      espacio. Los coches de los estantes, el dinero y las mejoras siguen en su sitio.
+      Estamos trasladando el resto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456070
+    m_Localized: "\xA1Vamos!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456071
+    m_Localized: "\xA1Listo! Ya puedes pasar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456072
+    m_Localized: "Envolviendo los coches en pl\xE1stico de burbujas\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456073
+    m_Localized: "Llenando el cami\xF3n cisterna\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456074
+    m_Localized: "Poniendo neum\xE1ticos de invierno\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456075
+    m_Localized: "Purgando los frenos\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456076
+    m_Localized: "Buscando las llaves del cami\xF3n\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456077
+    m_Localized: "Pegando la etiqueta de \xABFr\xE1gil\xBB\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456078
+    m_Localized: "Pidiendo a los b\xF3lidos que no adelanten\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456079
+    m_Localized: "Dejando pasar al cami\xF3n de bomberos\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456080
+    m_Localized: "Sacando brillo a los faros\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456081
+    m_Localized: "Contando las ruedas. Sobra una\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456082
+    m_Localized: "Aparcando el autob\xFAs al tercer intento\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456083
+    m_Localized: "Recogiendo tornillos de debajo de la estanter\xEDa\u2026"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

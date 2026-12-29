@@ -1702,6 +1702,92 @@ MonoBehaviour:
       Ti restituiamo la differenza:"
     m_Metadata:
       m_Items: []
+  - m_Id: 41581795932626944
+    m_Localized: COME SI GIOCA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456064
+    m_Localized: Prendi le auto dal mucchio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456065
+    m_Localized: Mettine 10 uguali su un ripiano, in due file
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456066
+    m_Localized: Ricevi ${0} per ognuna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456067
+    m_Localized: Compra potenziamenti e premi alle macchine dietro di te!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456068
+    m_Localized: Ci siamo trasferiti!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456069
+    m_Localized: "Il negozio ha una nuova sala: corsie pi\xF9 larghe e pi\xF9 spazio.
+      Le auto sui ripiani, i soldi e i potenziamenti sono al loro posto. Stiamo spostando
+      il resto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456070
+    m_Localized: Si parte!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456071
+    m_Localized: Fatto! Puoi entrare.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456072
+    m_Localized: "Avvolgiamo le auto nel pluriball\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456073
+    m_Localized: "Facciamo il pieno all'autocisterna\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456074
+    m_Localized: "Montiamo le gomme invernali\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456075
+    m_Localized: "Spurghiamo i freni\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456076
+    m_Localized: "Cerchiamo le chiavi del camion\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456077
+    m_Localized: "Attacchiamo l'etichetta \xABFragile\xBB\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456078
+    m_Localized: "Chiediamo ai bolidi di non sorpassare\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456079
+    m_Localized: "Facciamo passare i pompieri\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456080
+    m_Localized: "Lucidiamo i fari\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456081
+    m_Localized: "Contiamo le ruote. Ce n'\xE8 una di troppo\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456082
+    m_Localized: "Parcheggiamo l'autobus al terzo tentativo\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456083
+    m_Localized: "Raccogliamo i bulloni sotto lo scaffale\u2026"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

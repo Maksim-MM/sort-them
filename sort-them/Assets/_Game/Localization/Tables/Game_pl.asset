@@ -1708,6 +1708,92 @@ MonoBehaviour:
       s\u0105 umiej\u0119tno\u015Bci. Zwracamy r\xF3\u017Cnic\u0119:"
     m_Metadata:
       m_Items: []
+  - m_Id: 41581795932626944
+    m_Localized: "JAK GRA\u0106"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456064
+    m_Localized: Bierz samochodziki ze sterty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456065
+    m_Localized: "Ustaw na p\xF3\u0142ce 10 takich samych, w dw\xF3ch rz\u0119dach"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456066
+    m_Localized: "Dostajesz ${0} za ka\u017Cdy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456067
+    m_Localized: "Kupuj ulepszenia i nagrody w automatach za tob\u0105!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456068
+    m_Localized: Przeprowadzka!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456069
+    m_Localized: "Sklep ma now\u0105 hal\u0119: szersze przej\u015Bcia i wi\u0119cej
+      miejsca. Samochodziki na p\xF3\u0142kach, pieni\u0105dze i ulepszenia s\u0105
+      na swoim miejscu. Przewozimy ca\u0142\u0105 reszt\u0119."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456070
+    m_Localized: Jedziemy!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456071
+    m_Localized: "Gotowe! Mo\u017Cna wje\u017Cd\u017Ca\u0107."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456072
+    m_Localized: "Pakujemy samochodziki w foli\u0119 b\u0105belkow\u0105\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456073
+    m_Localized: "Tankujemy cystern\u0119\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456074
+    m_Localized: "Zmieniamy opony na zimowe\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456075
+    m_Localized: "Odpowietrzamy hamulce\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456076
+    m_Localized: "Szukamy kluczyk\xF3w do ci\u0119\u017Car\xF3wki\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456077
+    m_Localized: "Naklejamy \u201EOstro\u017Cnie, szk\u0142o\u201D\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456078
+    m_Localized: "Prosimy bolidy, \u017Ceby nie wyprzedza\u0142y\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456079
+    m_Localized: "Przepuszczamy w\xF3z stra\u017Cacki\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456080
+    m_Localized: "Polerujemy reflektory\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456081
+    m_Localized: "Liczymy ko\u0142a. Jedno za du\u017Co\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456082
+    m_Localized: "Parkujemy autobus za trzecim razem\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456083
+    m_Localized: "Zbieramy \u015Brubki spod rega\u0142u\u2026"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -1675,6 +1675,90 @@ MonoBehaviour:
     m_Key: ui.refund_capsule
     m_Metadata:
       m_Items: []
+  - m_Id: 41581795932626944
+    m_Key: board.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456064
+    m_Key: board.line1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456065
+    m_Key: board.line2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456066
+    m_Key: board.line3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456067
+    m_Key: board.line4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456068
+    m_Key: ui.move_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456069
+    m_Key: ui.move_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456070
+    m_Key: ui.move_go
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456071
+    m_Key: ui.move_done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456072
+    m_Key: ui.move_line1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456073
+    m_Key: ui.move_line2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456074
+    m_Key: ui.move_line3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456075
+    m_Key: ui.move_line4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456076
+    m_Key: ui.move_line5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456077
+    m_Key: ui.move_line6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456078
+    m_Key: ui.move_line7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456079
+    m_Key: ui.move_line8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456080
+    m_Key: ui.move_line9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456081
+    m_Key: ui.move_line10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456082
+    m_Key: ui.move_line11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456083
+    m_Key: ui.move_line12
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items:
     - rid: 5306512629804826721

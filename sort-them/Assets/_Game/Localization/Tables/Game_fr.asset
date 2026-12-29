@@ -1705,6 +1705,93 @@ MonoBehaviour:
       cachent des capacit\xE9s. On te rend la diff\xE9rence :"
     m_Metadata:
       m_Items: []
+  - m_Id: 41581795932626944
+    m_Localized: COMMENT JOUER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456064
+    m_Localized: Prends des voitures dans le tas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456065
+    m_Localized: "Mets-en 10 identiques sur une \xE9tag\xE8re, sur deux rang\xE9es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456066
+    m_Localized: Gagne ${0} pour chacune
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456067
+    m_Localized: "Ach\xE8te des am\xE9liorations et des prix aux machines derri\xE8re
+      toi !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456068
+    m_Localized: "On a d\xE9m\xE9nag\xE9 !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456069
+    m_Localized: "Le magasin a une nouvelle salle : all\xE9es plus larges, plus de
+      place. Les voitures sur les \xE9tag\xE8res, l'argent et les am\xE9liorations
+      n'ont pas boug\xE9. On transporte le reste."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456070
+    m_Localized: C'est parti !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456071
+    m_Localized: "Termin\xE9 ! Tu peux entrer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456072
+    m_Localized: "On emballe les voitures dans du papier bulle\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456073
+    m_Localized: "On fait le plein du camion-citerne\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456074
+    m_Localized: "On monte les pneus d'hiver\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456075
+    m_Localized: "On purge les freins\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456076
+    m_Localized: "On cherche les cl\xE9s du camion\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456077
+    m_Localized: "On colle l'\xE9tiquette \xAB Fragile \xBB\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456078
+    m_Localized: "On demande aux bolides de ne pas doubler\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456079
+    m_Localized: "On laisse passer le camion de pompiers\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456080
+    m_Localized: "On astique les phares\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456081
+    m_Localized: "On compte les roues. Il y en a une de trop\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456082
+    m_Localized: "On gare le bus au troisi\xE8me essai\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456083
+    m_Localized: "On ramasse les boulons sous l'\xE9tag\xE8re\u2026"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

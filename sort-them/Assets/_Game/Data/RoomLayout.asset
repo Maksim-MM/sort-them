@@ -14,57 +14,57 @@ MonoBehaviour:
   m_EditorClassIdentifier: SortThem.Runtime::SortThem.RoomLayoutData
   Racks:
   - CategoryId: cat_classicsport
-    Position: {x: -9.469999, y: 0, z: 9}
+    Position: {x: -8.219999, y: 0, z: 11.5}
     Yaw: 270
   - CategoryId: cat_extreme
-    Position: {x: 0.075000055, y: 0, z: -9.469999}
+    Position: {x: 2.575, y: 0, z: -8.219999}
     Yaw: 180
   - CategoryId: cat_gta
-    Position: {x: -4.46, y: 0, z: 9}
+    Position: {x: -1.96, y: 0, z: 11.5}
     Yaw: 270
   - CategoryId: cat_gtr
-    Position: {x: 0.075000055, y: 0, z: -4.46}
+    Position: {x: 2.575, y: 0, z: -1.96}
     Yaw: 180
   - CategoryId: cat_hatchbacks
-    Position: {x: -13.54, y: 0, z: 0.07500006}
+    Position: {x: -13.54, y: 0, z: 2.575}
     Yaw: 90
   - CategoryId: cat_muscle
-    Position: {x: -9.469999, y: 0, z: 0.07500006}
+    Position: {x: -8.219999, y: 0, z: 2.575}
     Yaw: 270
   - CategoryId: cat_pickups
-    Position: {x: -8.530001, y: 0, z: 0.07500006}
+    Position: {x: -7.2800007, y: 0, z: 2.575}
     Yaw: 90
   - CategoryId: cat_police
-    Position: {x: -8.48, y: 0, z: -13.54}
+    Position: {x: -7.2299995, y: 0, z: -13.54}
     Yaw: 0
   - CategoryId: cat_rally
-    Position: {x: 0.07500005, y: 0, z: -8.530001}
+    Position: {x: 2.575, y: 0, z: -7.2800007}
     Yaw: 0
   - CategoryId: cat_sedans
-    Position: {x: -13.54, y: 0, z: 9}
+    Position: {x: -13.54, y: 0, z: 11.5}
     Yaw: 90
   - CategoryId: cat_service
-    Position: {x: 0.08, y: 0, z: -13.54}
+    Position: {x: 2.58, y: 0, z: -13.54}
     Yaw: 0
   - CategoryId: cat_special
-    Position: {x: -9, y: 0, z: -9}
+    Position: {x: -7.75, y: 0, z: -7.75}
     Yaw: 0
   - CategoryId: cat_sportcoupe
-    Position: {x: -8.530001, y: 0, z: 9}
+    Position: {x: -7.2800007, y: 0, z: 11.5}
     Yaw: 90
   - CategoryId: cat_supercars
-    Position: {x: -4.46, y: 0, z: 0.07500006}
+    Position: {x: -1.96, y: 0, z: 2.575}
     Yaw: 270
   - CategoryId: cat_suv
-    Position: {x: -13.54, y: 0, z: -8.37}
+    Position: {x: -13.54, y: 0, z: -7.12}
     Yaw: 90
   - CategoryId: cat_vans
-    Position: {x: 8.717, y: 0, z: -13.54}
+    Position: {x: 11.217, y: 0, z: -13.54}
     Yaw: 0
   Rugs:
   - Name: Rug_Shop
-    Position: {x: 11.4, y: 0.005, z: -9}
+    Position: {x: 13.9, y: 0.005, z: -7.75}
     Size: {x: 3.6, y: 0.01, z: 6}
   - Name: Rug_WestAisle
-    Position: {x: -9, y: 0.005, z: -8.952}
+    Position: {x: -7.75, y: 0.005, z: -7.7019997}
     Size: {x: 4.4, y: 0.01, z: 5}

@@ -135,7 +135,7 @@ namespace SortThem
         const float CullDistance = 14f;
         const float Interval = 0.25f;
 
-        static readonly Vector3 Position = new Vector3(9.02f, 0f, -4.5f);
+        static readonly Vector3 Position = new Vector3(11.52f, 0f, -2f);
         static readonly Color PanelColor = new Color(0.09f, 0.12f, 0.22f);
         static readonly Color StripeColor = new Color(0.13f, 0.17f, 0.3f);
         static readonly Color GoldColor = new Color(1f, 0.8f, 0.24f);

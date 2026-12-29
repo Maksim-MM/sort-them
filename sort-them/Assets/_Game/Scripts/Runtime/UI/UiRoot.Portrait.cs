@@ -349,6 +349,12 @@ namespace SortThem
             Stretch(_refundAmount.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(pad, pad), new Vector2(-pad, pad + amountH));
             FitWindow(_refund, pad * 2f + amountH + textH, false, _refundButtons[0]);
 
+            const float moveTextH = 250f, moveLineH = 96f, barH = 34f;
+            Stretch(_moveBar, Vector2.zero, new Vector2(1f, 0f), new Vector2(pad, pad), new Vector2(-pad, pad + barH));
+            Stretch(_moveLine.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(pad, pad + barH + 10f), new Vector2(-pad, pad + barH + 10f + moveLineH));
+            Stretch(_moveText.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(pad, pad + barH + 20f + moveLineH), new Vector2(-pad, pad + barH + 20f + moveLineH + moveTextH));
+            FitWindow(_move, pad * 2f + barH + 20f + moveLineH + moveTextH, false, _moveButtons[0]);
+
             var question = _confirm.Find("Screen/Fill/Text").GetComponent<TMP_Text>();
             Stretch(question.rectTransform, Vector2.zero, Vector2.one, new Vector2(pad, pad), new Vector2(-pad, -pad));
             FitText(question, 26f, 18f, true, question.fontStyle);

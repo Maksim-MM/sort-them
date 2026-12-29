@@ -9,7 +9,7 @@ namespace SortThem
     {
         const int Magic = 0x53545331;
         const int Version = 2;
-        const byte LayoutRev = 1;
+        const byte LayoutRev = 3;
         const int RefundDoneFlag = 4;
         const float PosScale = 200f;
 
@@ -295,7 +295,9 @@ namespace SortThem
             _gm.BombsDrawn = r.BaseStream.Position < r.BaseStream.Length ? r.ReadByte() : 0;
             int layoutRev = r.BaseStream.Position < r.BaseStream.Length ? r.ReadByte() : 0;
             foreach (var (car, p, q) in loose)
-                car.SetLoose(p, layoutRev < 1 && (q * Vector3.up).y < 0f ? q * Quaternion.Euler(0f, 0f, 180f) : q, true);
+                car.SetLoose(layoutRev < 2 ? HallMove.Map(p) : p, layoutRev < 1 && (q * Vector3.up).y < 0f ? q * Quaternion.Euler(0f, 0f, 180f) : q, true);
+
+            _gm.MovePending = layoutRev < LayoutRev;
 
             var inv = _gm.Inventory;
             if (inv != null)

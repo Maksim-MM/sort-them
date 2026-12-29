@@ -1703,6 +1703,92 @@ MonoBehaviour:
       F\xE4higkeiten. Du bekommst die Differenz zur\xFCck:"
     m_Metadata:
       m_Items: []
+  - m_Id: 41581795932626944
+    m_Localized: SO WIRD GESPIELT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456064
+    m_Localized: Nimm Autos vom Haufen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456065
+    m_Localized: Stell 10 gleiche ins Regalfach, in zwei Reihen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456066
+    m_Localized: Du bekommst ${0} pro Auto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456067
+    m_Localized: Kauf Upgrades und Preise an den Automaten hinter dir!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456068
+    m_Localized: Wir sind umgezogen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456069
+    m_Localized: "Der Laden hat eine neue Halle: breitere G\xE4nge, mehr Platz. Autos
+      in den Regalen, Geld und Upgrades bleiben, wo sie sind. Den Rest bringen wir
+      gerade r\xFCber."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456070
+    m_Localized: Los geht's!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456071
+    m_Localized: Fertig! Komm rein.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456072
+    m_Localized: "Autos werden in Luftpolsterfolie gepackt\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456073
+    m_Localized: "Tanklaster wird betankt\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456074
+    m_Localized: "Winterreifen werden aufgezogen\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456075
+    m_Localized: "Bremsen werden entl\xFCftet\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456076
+    m_Localized: "Wo sind die Schl\xFCssel vom Laster\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456077
+    m_Localized: "Aufkleber \u201EVorsicht, zerbrechlich\u201C kommt drauf\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456078
+    m_Localized: "Rennwagen werden gebeten, nicht zu \xFCberholen\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456079
+    m_Localized: "Die Feuerwehr darf vorfahren\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456080
+    m_Localized: "Scheinwerfer werden poliert\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456081
+    m_Localized: "R\xE4der werden gez\xE4hlt. Eins zu viel\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456082
+    m_Localized: "Der Bus wird im dritten Anlauf eingeparkt\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456083
+    m_Localized: "Schrauben unterm Regal werden eingesammelt\u2026"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -40,7 +40,7 @@ namespace SortThem.Web
                 r.lightProbeUsage = LightProbeUsage.Off;
                 r.reflectionProbeUsage = ReflectionProbeUsage.Off;
                 var rt = t.rectTransform;
-                if (_distance2 > 0f && rt.rect.height * rt.lossyScale.y < SmallTextHeight) _small.Add(r);
+                if (_distance2 > 0f && t.GetComponentInParent<HowToBoard>(true) == null && rt.rect.height * rt.lossyScale.y < SmallTextHeight) _small.Add(r);
             }
             Debug.Log("SortThem: web text culling " + _small.Count + " small texts, distance " + Mathf.Sqrt(_distance2));
         }

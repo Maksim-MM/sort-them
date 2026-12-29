@@ -53,6 +53,7 @@ namespace SortThem
         public bool RegisterPaid { get; set; }
         public bool TutorialDone { get; set; }
         public int RefundSpins { get; set; }
+        public bool MovePending { get; set; }
         int _registerClicks;
         public int CollectiblesFound
         {
@@ -117,6 +118,7 @@ namespace SortThem
 
         void OnDestroy()
         {
+            HallMove.EndSteps();
             PileOcclusion.Shutdown();
             FrozenCarBatch.Shutdown();
             if (I == this) I = null;
@@ -164,6 +166,8 @@ namespace SortThem
             Music.AutoAdvance = Platform.IsWeb;
             Music.Play(Config.MusicTracks, Platform.IsWeb ? (Settings.MusicTrack + 1) % Mathf.Max(1, Config.MusicTracks.Length) : Settings.MusicTrack);
             bool loaded = Save.Load();
+            if (!loaded) MovePending = false;
+            Shuffling = MovePending;
             if (Platform.IsWeb) Settings.SetMusicTrack(Music.Current);
             Debug.Log(loaded ? "SortThem: save loaded" : "SortThem: new game");
             if (loaded) SettleCollectibles();
@@ -617,6 +621,42 @@ namespace SortThem
                 Shuffling = false;
             }
             StartCoroutine(SettleCollectiblesLater());
+        }
+
+        public IEnumerator MoveToNewHall(Action<float> progress)
+        {
+            foreach (var bomb in Bombs) if (bomb != null) bomb.gameObject.SetActive(false);
+            yield return HallMove.Settle(Cars, Config, progress);
+            foreach (var c in Collectibles) if (c != null && c.Body != null && c.gameObject.activeSelf) c.Body.isKinematic = false;
+            yield return HallMove.Wave(Cars, Config, Player != null ? Player.transform.position : Vector3.zero, progress);
+            foreach (var c in Collectibles) if (c != null && c.Body != null) { c.Body.isKinematic = true; c.CalmSince = -1f; }
+            UnstuckCars();
+            var rng = new System.Random(Environment.TickCount);
+            foreach (var bomb in Bombs)
+            {
+                if (bomb == null) continue;
+                bomb.gameObject.SetActive(true);
+                PileDrop.DropBody(bomb.Body, Config, PileDrop.PickZone(Config, rng), rng);
+            }
+            SettleCollectibles();
+            CarProbeLight.ApplyAll(Cars);
+            Shuffling = false;
+            MovePending = false;
+            Save.SaveNow("new hall", true);
+            Debug.Log("SortThem: moved to the new hall, cars " + HallMove.Moved + ", dropped " + HallMove.Dropped + ", relocated " + HallMove.Relocated + ", steps " + HallMove.Steps + ", left " + HallMove.Left + ", seconds " + HallMove.Seconds.ToString("0.0"));
+            StartCoroutine(SettleCollectiblesLater());
+        }
+
+        public IEnumerator AbortMove()
+        {
+            Debug.LogWarning("SortThem: moving to the new hall failed, using the baked pile");
+            HallMove.EndSteps();
+            foreach (var car in Cars) if (car.Col != null) car.Col.enabled = true;
+            foreach (var bomb in Bombs) if (bomb != null) bomb.gameObject.SetActive(true);
+            Shuffling = false;
+            yield return ShuffleLoose();
+            MovePending = false;
+            Save.SaveNow("new hall", true);
         }
 
         LevelLayoutData.Entry[] PilePoses()

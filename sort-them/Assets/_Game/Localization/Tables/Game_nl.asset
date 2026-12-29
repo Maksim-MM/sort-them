@@ -1702,6 +1702,92 @@ MonoBehaviour:
       een vaardigheid. Je krijgt het verschil terug:'
     m_Metadata:
       m_Items: []
+  - m_Id: 41581795932626944
+    m_Localized: ZO SPEEL JE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456064
+    m_Localized: Pak auto's van de stapel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456065
+    m_Localized: Zet 10 dezelfde op een plank, in twee rijen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456066
+    m_Localized: Krijg ${0} per auto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456067
+    m_Localized: Koop upgrades en prijzen bij de automaten achter je!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456068
+    m_Localized: We zijn verhuisd!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456069
+    m_Localized: De winkel heeft een nieuwe hal met bredere gangpaden en meer ruimte.
+      Auto's op de planken, geld en upgrades staan nog op hun plek. We verhuizen
+      de rest.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456070
+    m_Localized: Rijden maar!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456071
+    m_Localized: Klaar! Kom binnen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456072
+    m_Localized: "Auto's in bubbeltjesplastic wikkelen\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456073
+    m_Localized: "Tankwagen aftanken\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456074
+    m_Localized: "Winterbanden omleggen\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456075
+    m_Localized: "Remmen ontluchten\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456076
+    m_Localized: "Sleutels van de vrachtwagen zoeken\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456077
+    m_Localized: "Sticker 'Breekbaar' opplakken\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456078
+    m_Localized: "Raceauto's vragen niet in te halen\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456079
+    m_Localized: "Brandweerwagen voor laten gaan\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456080
+    m_Localized: "Koplampen oppoetsen\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456081
+    m_Localized: "Wielen tellen. Eentje te veel\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456082
+    m_Localized: "Bus inparkeren, derde poging\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456083
+    m_Localized: "Boutjes onder de stelling oprapen\u2026"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

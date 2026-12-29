@@ -14,8 +14,9 @@ namespace SortThem.Editor
 {
     public static class LevelBuilder
     {
-        const float ArmLen = 28f, WingW = 10f, RoomH = 5f, WallT = 0.3f;
-        const float Min = -ArmLen * 0.5f, Max = ArmLen * 0.5f, Inner = Min + WingW;
+        internal const float ArmLen = 30.5f, WingW = 12.5f;
+        const float RoomH = 5f, WallT = 0.3f;
+        internal const float Min = -14f, Max = Min + ArmLen, Inner = Min + WingW, Mid = (Min + Max) * 0.5f;
         const float WestX = (Min + Inner) * 0.5f, SouthZ = (Min + Inner) * 0.5f;
         static readonly Vector3 SpecialRackPos = new Vector3(WestX, 0f, SouthZ);
         static readonly Vector3 FountainPos = SpecialRackPos + new Vector3(0f, 3.5f, 0f);
@@ -301,8 +302,8 @@ namespace SortThem.Editor
 
         const string BlueprintDir = "Assets/_Game/Art/Textures/Blueprints";
         const string WallMarkTexture = "Assets/_Game/Art/Textures/Room/WallMark.png";
-        const float BpWallX = 13.98f, BpCenterY = 1.7f, BpFrameW = 0.028f, BpDepth = 0.03f, BpFrameDepth = 0.04f;
-        const float BpGap = 0.055f, BpClear = 0.16f, BpZoneMin = -13.7f, BpZoneMax = -4.11f;
+        const float BpWallX = Max - 0.02f, BpCenterY = 1.7f, BpFrameW = 0.028f, BpDepth = 0.03f, BpFrameDepth = 0.04f;
+        const float BpGap = 0.055f, BpClear = 0.16f, BpZoneMin = SouthZ - 4.7f, BpZoneMax = SouthZ + 4.89f;
         const float BpMaxH = 0.72f, BpMinH = 0.3f, BpMarkInset = 0.008f;
 
         public static void BuildBlueprintWall()
@@ -363,7 +364,7 @@ namespace SortThem.Editor
 
         static List<Vector2> BlueprintSegments()
         {
-            float nearMachines = -9.96f, farMachines = -7.85f;
+            float nearMachines = SouthZ - 0.96f, farMachines = SouthZ + 1.15f;
             var slot = GameObject.Find("SlotMachine");
             var terminal = GameObject.Find("UpgradeTerminal");
             if (slot != null && terminal != null)
@@ -550,17 +551,17 @@ namespace SortThem.Editor
                 Share = share
             });
 
-            var main = new[] { (-12.55f, -10.5f, -12.55f, -4.3f), (-7.5f, -4.3f, -12.55f, -4.3f), (-10.5f, -7.5f, -7.5f, -4.3f), (-10.5f, -7.5f, -12.55f, -10.5f) };
+            var main = new[] { (-12.3f, -9.5f, -12.3f, -1.8f), (-6f, -1.8f, -12.3f, -1.8f), (-9.5f, -6f, -6f, -1.8f), (-9.5f, -6f, -12.3f, -9.5f) };
             float mainArea = 0f;
             foreach (var r in main) mainArea += (r.Item2 - r.Item1) * (r.Item4 - r.Item3);
             foreach (var r in main) Add(0.5f * (r.Item2 - r.Item1) * (r.Item4 - r.Item3) / mainArea, r.Item1, r.Item2, r.Item3, r.Item4);
 
-            var westAisles = new[] { (-12.55f, -10.45f), (-7.55f, -5.45f) };
-            var westSegments = new[] { (-3.5f, 1.5f), (1.5f, 6.5f), (6.5f, 12.5f) };
+            var westAisles = new[] { (-12.3f, -9.45f), (-6.05f, -3.2f) };
+            var westSegments = new[] { (-1f, 4f), (4f, 9f), (9f, 15f) };
             foreach (var x in westAisles) foreach (var z in westSegments) Add(0.25f / 6f, x.Item1, x.Item2, z.Item1, z.Item2);
 
-            var southAisles = new[] { (-7.55f, -5.45f), (-12.55f, -10.45f) };
-            var southSegments = new[] { (-3.5f, 0.05f), (0.05f, 3.6f) };
+            var southAisles = new[] { (-6.05f, -3.2f), (-12.3f, -9.45f) };
+            var southSegments = new[] { (-1f, 2.55f), (2.55f, 6.1f) };
             foreach (var z in southAisles) foreach (var x in southSegments) Add(0.25f / 4f, x.Item1, x.Item2, z.Item1, z.Item2);
             return list.ToArray();
         }
@@ -587,9 +588,9 @@ namespace SortThem.Editor
         const string CashModel = "Assets/_Game/Art/Models/CashRegister/kasa.fbx";
         const string CashTextures = "Assets/_Game/Art/Models/CashRegister/Textures";
         const float CashW = 0.46f;
-        static readonly Vector3 CounterCenter = new Vector3(6.2f, 0f, -5.16f);
+        static readonly Vector3 CounterCenter = new Vector3(Inner + 10.2f, 0f, Inner - 1.16f);
         const float CounterL = 3.6f, CounterD = 0.8f, CounterH = 0.9f;
-        const float DoorCenterX = 11.1f;
+        const float DoorCenterX = Max - 2.9f;
 
         public static void BuildCounter()
         {
@@ -1018,17 +1019,17 @@ namespace SortThem.Editor
             float westEdge = WestX + slabW * 0.5f;
             float southW = Max + 1f - westEdge;
             float southCx = westEdge + southW * 0.5f;
-            BuildSlab("Floor_W", room, new Vector3(WestX, -0.1f, 0f), new Vector3(slabW, 0.2f, ArmLen + 2f), _woodFloor, 1.2f);
+            BuildSlab("Floor_W", room, new Vector3(WestX, -0.1f, Mid), new Vector3(slabW, 0.2f, ArmLen + 2f), _woodFloor, 1.2f);
             BuildSlab("Floor_S", room, new Vector3(southCx, -0.1f, SouthZ), new Vector3(southW, 0.2f, slabW), _woodFloor, 1.2f);
-            BuildSlab("Ceiling_W", room, new Vector3(WestX, RoomH + 0.15f, 0f), new Vector3(slabW, 0.3f, ArmLen + 2f), _ceilingPlaster, 2.5f);
+            BuildSlab("Ceiling_W", room, new Vector3(WestX, RoomH + 0.15f, Mid), new Vector3(slabW, 0.3f, ArmLen + 2f), _ceilingPlaster, 2.5f);
             BuildSlab("Ceiling_S", room, new Vector3(southCx, RoomH + 0.15f, SouthZ), new Vector3(southW, 0.3f, slabW), _ceilingPlaster, 2.5f);
 
-            BuildWallCollider("Wall_W", room, new Vector3(Min - WallT * 0.5f, RoomH * 0.5f, 0f), new Vector3(WallT, RoomH, ArmLen + WallT * 2f));
+            BuildWallCollider("Wall_W", room, new Vector3(Min - WallT * 0.5f, RoomH * 0.5f, Mid), new Vector3(WallT, RoomH, ArmLen + WallT * 2f));
             BuildWallCollider("Wall_N", room, new Vector3(WestX, RoomH * 0.5f, Max + WallT * 0.5f), new Vector3(WingW + WallT * 2f, RoomH, WallT));
             BuildWallCollider("Wall_IE", room, new Vector3(Inner + WallT * 0.5f, RoomH * 0.5f, (Inner + Max) * 0.5f + WallT * 0.5f), new Vector3(WallT, RoomH, armLen + WallT));
             BuildWallCollider("Wall_IN", room, new Vector3((Inner + Max) * 0.5f + WallT * 0.5f, RoomH * 0.5f, Inner + WallT * 0.5f), new Vector3(armLen + WallT, RoomH, WallT));
             BuildWallCollider("Wall_E", room, new Vector3(Max + WallT * 0.5f, RoomH * 0.5f, SouthZ), new Vector3(WallT, RoomH, WingW + WallT * 2f));
-            BuildWallCollider("Wall_S", room, new Vector3(0f, RoomH * 0.5f, Min - WallT * 0.5f), new Vector3(ArmLen + WallT * 2f, RoomH, WallT));
+            BuildWallCollider("Wall_S", room, new Vector3(Mid, RoomH * 0.5f, Min - WallT * 0.5f), new Vector3(ArmLen + WallT * 2f, RoomH, WallT));
 
             var runs = new[]
             {
@@ -1197,16 +1198,16 @@ namespace SortThem.Editor
             beams.SetParent(room, false);
             var posts = PostBounds(room);
             float y = RoomH - 0.18f;
-            int n = Mathf.RoundToInt(ArmLen / Module);
-            for (int i = 0; i <= n; i++)
+            float armLen = Max - Inner;
+            int m = Mathf.RoundToInt(armLen / Module);
+            int c = Mathf.RoundToInt(WingW / Module);
+            for (int i = 0; i <= c + m; i++)
             {
-                float z = Min + i * (ArmLen / n);
+                float z = i <= c ? Min + i * (WingW / c) : Inner + (i - c) * (armLen / m);
                 float x1 = z < Inner - BeamT ? Inner - BeamT * 0.5f + BeamJoint : Inner;
                 BeamSpan("Beam_W_" + i, beams, posts, false, z, y, Min, x1);
                 if (i % 2 == 0) AddLamps(beams, new Vector3(WestX, y, z), Vector3.right, WingW, "W" + i);
             }
-            float armLen = Max - Inner;
-            int m = Mathf.RoundToInt(armLen / Module);
             for (int i = 0; i <= m; i++)
             {
                 float x = Inner + i * (armLen / m);
@@ -1373,7 +1374,7 @@ namespace SortThem.Editor
             slots.Add((new Vector3(wingCenters[0], 0f, Inner - wallOff), 180f));
             slots.Add((new Vector3(wingCenters[0], 0f, SouthZ + pairOff), 0f));
             slots.Add((new Vector3(wingCenters[0], 0f, SouthZ - pairOff), 180f));
-            foreach (float x in wallCenters) slots.Add((new Vector3(-x, 0f, Min + wallOff), 0f));
+            foreach (float x in wallCenters) slots.Add((new Vector3(Min + Max - x, 0f, Min + wallOff), 0f));
             if (slots.Count < need) Debug.LogError($"SortThem: {need} categories, only {slots.Count} rack slots");
             if (slots.Count > need) slots.RemoveRange(need, slots.Count - need);
 
@@ -1411,7 +1412,7 @@ namespace SortThem.Editor
             slots.Add((new Vector3(wingCenters[0], 0f, Inner - wallOff), 180f));
             slots.Add((new Vector3(wingCenters[0], 0f, SouthZ + pairOff), 0f));
             slots.Add((new Vector3(wingCenters[0], 0f, SouthZ - pairOff), 180f));
-            foreach (float x in wallCenters) slots.Add((new Vector3(-x, 0f, Min + wallOff), 0f));
+            foreach (float x in wallCenters) slots.Add((new Vector3(Min + Max - x, 0f, Min + wallOff), 0f));
             if (slots.Count < need) Debug.LogError($"SortThem: {need} categories, only {slots.Count} rack slots");
             if (slots.Count > need) slots.RemoveRange(need, slots.Count - need);
 

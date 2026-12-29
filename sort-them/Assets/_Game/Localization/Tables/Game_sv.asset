@@ -1703,6 +1703,91 @@ MonoBehaviour:
       f\xF6rm\xE5gor. Du f\xE5r tillbaka mellanskillnaden:"
     m_Metadata:
       m_Items: []
+  - m_Id: 41581795932626944
+    m_Localized: "S\xC5 SPELAR DU"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456064
+    m_Localized: "Ta bilar fr\xE5n h\xF6gen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456065
+    m_Localized: "St\xE4ll 10 likadana p\xE5 en hylla, i tv\xE5 rader"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456066
+    m_Localized: "F\xE5 ${0} f\xF6r varje bil"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456067
+    m_Localized: "K\xF6p uppgraderingar och priser i automaterna bakom dig!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456068
+    m_Localized: Vi har flyttat!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456069
+    m_Localized: "Butiken har en ny hall med bredare g\xE5ngar och mer plats. Bilarna
+      p\xE5 hyllorna, pengarna och uppgraderingarna \xE4r kvar. Vi flyttar resten."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456070
+    m_Localized: "Nu k\xF6r vi!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456071
+    m_Localized: Klart! Kom in.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456072
+    m_Localized: "Sl\xE5r in bilarna i bubbelplast\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456073
+    m_Localized: "Tankar tankbilen\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456074
+    m_Localized: "Byter till vinterd\xE4ck\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456075
+    m_Localized: "Luftar bromsarna\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456076
+    m_Localized: "Letar efter lastbilsnycklarna\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456077
+    m_Localized: "Klistrar p\xE5 lappen \"\xD6mt\xE5ligt\"\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456078
+    m_Localized: "Ber racerbilarna att inte k\xF6ra om\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456079
+    m_Localized: "Sl\xE4pper f\xF6rbi brandbilen\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456080
+    m_Localized: "Putsar str\xE5lkastarna\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456081
+    m_Localized: "R\xE4knar hjulen. Ett f\xF6r mycket\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456082
+    m_Localized: "Parkerar bussen p\xE5 tredje f\xF6rs\xF6ket\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41581796058456083
+    m_Localized: "Plockar skruvar under hyllan\u2026"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

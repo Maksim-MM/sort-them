@@ -34,8 +34,8 @@ namespace SortThem.Editor
             }
         }
 
-        const float ArmLen = 28f, WingW = 10f;
-        const float Min = -ArmLen * 0.5f, Max = ArmLen * 0.5f, Inner = Min + WingW;
+        const float ArmLen = LevelBuilder.ArmLen, WingW = LevelBuilder.WingW;
+        const float Min = LevelBuilder.Min, Max = LevelBuilder.Max, Inner = LevelBuilder.Inner;
         const float ProbeStep = 2.5f;
         const float SmallPropSize = 0.5f;
         static readonly float[] ProbeHeights = { 0.2f, 1.0f, 2.2f, 3.8f };
@@ -243,23 +243,23 @@ namespace SortThem.Editor
             var group = new GameObject("ReflectionProbes").transform;
             group.SetParent(parent, false);
 
-            AddReflection(group, "Reflection_W", new Vector3((Min + Inner) * 0.5f, 1.8f, 0f), new Vector3(WingW, 5f, ArmLen));
+            AddReflection(group, "Reflection_W", new Vector3((Min + Inner) * 0.5f, 1.8f, LevelBuilder.Mid), new Vector3(WingW, 5f, ArmLen), 1.5f);
             AddReflection(group, "Reflection_S", new Vector3((Inner + Max) * 0.5f, 1.8f, (Min + Inner) * 0.5f), new Vector3(Max - Inner, 5f, WingW));
             return 2;
         }
 
-        static void AddReflection(Transform parent, string name, Vector3 center, Vector3 size)
+        static void AddReflection(Transform parent, string name, Vector3 center, Vector3 size, float lift = 0f)
         {
             var go = new GameObject(name);
             go.transform.SetParent(parent, false);
-            go.transform.position = center;
+            go.transform.position = center + Vector3.up * lift;
             var probe = go.AddComponent<ReflectionProbe>();
             probe.mode = ReflectionProbeMode.Baked;
             probe.size = size;
-            probe.center = Vector3.zero;
+            probe.center = Vector3.down * lift;
             probe.boxProjection = true;
-            probe.resolution = 128;
-            probe.hdr = false;
+            probe.resolution = 256;
+            probe.hdr = true;
             probe.shadowDistance = 20f;
         }
 
@@ -271,6 +271,7 @@ namespace SortThem.Editor
             {
                 var flags = GameObjectUtility.GetStaticEditorFlags(mr.gameObject);
                 if ((flags & StaticEditorFlags.ContributeGI) == 0) continue;
+                if (mr.transform.root.name == DecorBuilder.RootName) continue;
 
                 string n = mr.gameObject.name;
                 bool unlit = mr.sharedMaterial != null && mr.sharedMaterial.shader != null &&
