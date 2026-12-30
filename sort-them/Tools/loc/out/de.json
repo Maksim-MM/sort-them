@@ -431,5 +431,8 @@
   "ui.move_line9": "Scheinwerfer werden poliert…",
   "ui.move_line10": "Räder werden gezählt. Eins zu viel…",
   "ui.move_line11": "Der Bus wird im dritten Anlauf eingeparkt…",
-  "ui.move_line12": "Schrauben unterm Regal werden eingesammelt…"
+  "ui.move_line12": "Schrauben unterm Regal werden eingesammelt…",
+  "ui.newer_title": "Update nötig",
+  "ui.newer_text": "Dein Fortschritt wurde in einer neueren Version des Spiels gespeichert und ist sicher. Aktualisiere das Spiel oder schließe es und öffne es neu.",
+  "ui.newer_go": "Ohne Speichern spielen"
 }

@@ -1789,6 +1789,19 @@ MonoBehaviour:
     m_Localized: "Catando parafusos debaixo da estante\u2026"
     m_Metadata:
       m_Items: []
+  - m_Id: 41842662037250048
+    m_Localized: "Atualiza\xE7\xE3o necess\xE1ria"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41842662158884864
+    m_Localized: "Seu progresso foi salvo em uma vers\xE3o mais nova do jogo e est\xE1
+      seguro. Atualize o jogo ou feche e abra de novo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41842662158884865
+    m_Localized: Jogar sem salvar
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

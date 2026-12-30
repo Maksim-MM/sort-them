@@ -677,7 +677,7 @@ namespace SortThem
             {
                 if (car.State != CarState.Loose) continue;
                 var p = car.transform.position;
-                bool outside = p.y < Config.FloorY - 0.5f || Mathf.Abs(p.x) > half.x || Mathf.Abs(p.z) > half.z || p.y > Config.FloorY + half.y * 2f;
+                bool outside = p.y < Config.FloorY - 0.5f || Mathf.Abs(p.x) > half.x || Mathf.Abs(p.z) > half.z || p.y > Config.FloorY + half.y * 2f || !HallMove.Inside(p);
                 if (!outside) continue;
                 var target = Config.UnstuckCenter + new Vector3(UnityEngine.Random.Range(-1.5f, 1.5f), UnityEngine.Random.Range(0f, 1f), UnityEngine.Random.Range(-1.5f, 1.5f));
                 car.SetLoose(target, UnityEngine.Random.rotation, false);

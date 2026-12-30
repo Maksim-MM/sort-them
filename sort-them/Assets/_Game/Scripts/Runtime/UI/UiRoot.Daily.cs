@@ -135,7 +135,7 @@ namespace SortThem
             if (_daily == null || AnyOpen || GameManager.I.RefundSpins > 0) return;
             var gm = GameManager.I;
             if (gm == null || !gm.Ready || !gm.TutorialDone || Tutorial.Running || Ads.Busy) return;
-            if (!DailyRewards.Enabled) return;
+            if (!DailyRewards.Enabled || gm.Save.NewerSave) return;
             if (!DailyRewards.CanClaim && _dailyShown) return;
             if (Platform.QuickStart && !_dailyShown && (_dailyDelay += Time.unscaledDeltaTime) < 2f) return;
             _dailyShown = true;

@@ -426,5 +426,8 @@
   "ui.move_line9": "Pusser frontlyktene…",
   "ui.move_line10": "Teller hjulene. Ett for mye…",
   "ui.move_line11": "Parkerer bussen på tredje forsøk…",
-  "ui.move_line12": "Plukker opp bolter under reolen…"
+  "ui.move_line12": "Plukker opp bolter under reolen…",
+  "ui.newer_title": "Oppdatering kreves",
+  "ui.newer_text": "Fremgangen din er lagret i en nyere versjon av spillet og er trygg. Oppdater spillet, eller lukk det og åpne det på nytt.",
+  "ui.newer_go": "Spill uten å lagre"
 }

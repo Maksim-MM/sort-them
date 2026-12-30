@@ -138,7 +138,7 @@ namespace SortThem
         public bool ControlsOpen => _controls != null && _controls.gameObject.activeSelf;
         public bool CreditsOpen => _credits != null && _credits.gameObject.activeSelf;
         public bool Fading => _fade != null && _fade.gameObject.activeSelf;
-        public bool AnyOpen => TerminalOpen || SlotOpen || PrizeOpen || PauseOpen || SettingsOpen || ControlsOpen || CreditsOpen || UpgradeOpen || ConfirmOpen || DailyOpen || RefundOpen || MoveOpen || Fading;
+        public bool AnyOpen => TerminalOpen || SlotOpen || PrizeOpen || PauseOpen || SettingsOpen || ControlsOpen || CreditsOpen || UpgradeOpen || ConfirmOpen || DailyOpen || RefundOpen || MoveOpen || NewerOpen || Fading;
 
         void Awake()
         {
@@ -182,6 +182,7 @@ namespace SortThem
             if (Platform.IsWeb) BuildDaily();
             BuildFade();
             BuildMove();
+            BuildNewer();
             if (!gm.Ready) StartCoroutine(FadeInWhenReady());
             gm.StatsChanged += RefreshStats;
             gm.Economy.Changed += _ => { RefreshStats(); RefreshTerminal(); RefreshSlot(); };
@@ -266,6 +267,7 @@ namespace SortThem
             if ((gm.Ready || !Platform.QuickStart) && (GameInput.Ui.Pause.Pressed() || TouchInput.Consume(TouchButton.Pause)))
             {
                 if (MoveOpen) CloseMove();
+                else if (NewerOpen) CloseNewer();
                 else if (RefundOpen) CloseRefund();
                 else if (DailyOpen) ClaimDaily();
                 else if (TerminalOpen) CloseTerminal();
@@ -1162,6 +1164,7 @@ namespace SortThem
             }
             _fadeSpinner.gameObject.SetActive(false);
             _fadeText.text = "";
+            yield return NewerRoutine();
             yield return MoveRoutine();
             for (float t = 0f; t < 0.4f; t += Time.unscaledDeltaTime) { _fade.alpha = 1f - t / 0.4f; yield return null; }
             _fade.gameObject.SetActive(false);
@@ -1516,13 +1519,13 @@ namespace SortThem
         {
             if (!AnyOpen) return;
             var gm = GameManager.I;
-            var list = new List<Selectable>(MoveOpen ? _moveButtons : RefundOpen ? _refundButtons : DailyOpen ? _dailyButtons : TerminalOpen ? TerminalCandidates() : SlotOpen ? _slotButtons : PrizeOpen ? _prizeButtons : UpgradeOpen ? _upgradeButtons : ConfirmOpen ? _confirmButtons : SettingsOpen ? _settingsItems : ControlsOpen ? _controlsItems : CreditsOpen ? _creditsItems : _pauseButtons);
+            var list = new List<Selectable>(MoveOpen ? _moveButtons : NewerOpen ? _newerButtons : RefundOpen ? _refundButtons : DailyOpen ? _dailyButtons : TerminalOpen ? TerminalCandidates() : SlotOpen ? _slotButtons : PrizeOpen ? _prizeButtons : UpgradeOpen ? _upgradeButtons : ConfirmOpen ? _confirmButtons : SettingsOpen ? _settingsItems : ControlsOpen ? _controlsItems : CreditsOpen ? _creditsItems : _pauseButtons);
             if (_focused != null && !Selectable_(_focused)) _focused = Step(list, _focused, 1) ?? FirstCandidate(list);
             if (_focused == null) _focused = FirstCandidate(list);
 
             if (GameInput.Ui.Cancel.Pressed())
             {
-                if (MoveOpen) CloseMove(); else if (RefundOpen) CloseRefund(); else if (DailyOpen) ClaimDaily(); else if (TerminalOpen) CloseTerminal(); else if (SlotOpen) CloseSlot(); else if (PrizeOpen) ClosePrize(); else if (UpgradeOpen) CloseUpgrade(); else if (ConfirmOpen) CloseConfirm(); else if (SettingsOpen) CloseSettings(true); else if (ControlsOpen) CloseControls(true); else if (CreditsOpen) CloseCredits(true); else ClosePause();
+                if (MoveOpen) CloseMove(); else if (NewerOpen) CloseNewer(); else if (RefundOpen) CloseRefund(); else if (DailyOpen) ClaimDaily(); else if (TerminalOpen) CloseTerminal(); else if (SlotOpen) CloseSlot(); else if (PrizeOpen) ClosePrize(); else if (UpgradeOpen) CloseUpgrade(); else if (ConfirmOpen) CloseConfirm(); else if (SettingsOpen) CloseSettings(true); else if (ControlsOpen) CloseControls(true); else if (CreditsOpen) CloseCredits(true); else ClosePause();
                 return;
             }
             {

@@ -1794,6 +1794,19 @@ MonoBehaviour:
     m_Localized: "Zbieramy \u015Brubki spod rega\u0142u\u2026"
     m_Metadata:
       m_Items: []
+  - m_Id: 41842662037250048
+    m_Localized: Potrzebna aktualizacja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41842662158884864
+    m_Localized: "Tw\xF3j post\u0119p zapisano w nowszej wersji gry i jest bezpieczny.
+      Zaktualizuj gr\u0119 albo zamknij j\u0105 i otw\xF3rz ponownie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41842662158884865
+    m_Localized: Graj bez zapisywania
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

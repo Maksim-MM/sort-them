@@ -7,7 +7,7 @@ namespace SortThem.Editor
 {
     public static class SaveTools
     {
-        static readonly string[] PrefKeys = { "sortthem.save", "settings.music", "settings.sfx", "settings.sens_x", "settings.sens_y", "settings.vibration", "settings.track", "settings.locale" };
+        static readonly string[] PrefKeys = { "sortthem.save", "sortthem.save.backup", "settings.music", "settings.sfx", "settings.sens_x", "settings.sens_y", "settings.vibration", "settings.track", "settings.locale" };
 
         static string SdkSavePath => Path.Combine(Application.persistentDataPath, "UpscaleSaves", "SortThem.txt");
 

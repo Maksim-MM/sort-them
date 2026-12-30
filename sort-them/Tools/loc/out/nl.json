@@ -426,5 +426,8 @@
   "ui.move_line9": "Koplampen oppoetsen…",
   "ui.move_line10": "Wielen tellen. Eentje te veel…",
   "ui.move_line11": "Bus inparkeren, derde poging…",
-  "ui.move_line12": "Boutjes onder de stelling oprapen…"
+  "ui.move_line12": "Boutjes onder de stelling oprapen…",
+  "ui.newer_title": "Update nodig",
+  "ui.newer_text": "Je voortgang is opgeslagen in een nieuwere versie van het spel en is veilig. Werk het spel bij, of sluit het en open het opnieuw.",
+  "ui.newer_go": "Spelen zonder opslaan"
 }

@@ -1788,6 +1788,19 @@ MonoBehaviour:
     m_Localized: "Plockar skruvar under hyllan\u2026"
     m_Metadata:
       m_Items: []
+  - m_Id: 41842662037250048
+    m_Localized: "Uppdatering kr\xE4vs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41842662158884864
+    m_Localized: "Dina framsteg \xE4r sparade i en nyare version av spelet och \xE4r
+      i s\xE4kerhet. Uppdatera spelet, eller st\xE4ng det och \xF6ppna det igen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41842662158884865
+    m_Localized: Spela utan att spara
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

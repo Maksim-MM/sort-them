@@ -198,6 +198,9 @@ namespace SortThem.Editor
             LocUtil.Set("ui.move_line10", "Пересчитываем колёса. Одно лишнее…", "Counting the wheels. One extra…");
             LocUtil.Set("ui.move_line11", "Паркуем автобус с третьей попытки…", "Parking the bus on the third try…");
             LocUtil.Set("ui.move_line12", "Собираем болтики под стеллажом…", "Picking up bolts from under the rack…");
+            LocUtil.Set("ui.newer_title", "Нужна новая версия", "Update Needed");
+            LocUtil.Set("ui.newer_text", "Твой прогресс сохранён в более новой версии игры и никуда не делся. Обнови игру или закрой её и открой заново.", "Your progress was saved in a newer version of the game and is safe. Update the game, or close it and open it again.");
+            LocUtil.Set("ui.newer_go", "Играть без сохранения", "Play without saving");
             LocUtil.Set("ui.slot_bonus_cd", "откат ×{0}", "cooldown ×{0}");
             LocUtil.Set("ui.slot_bonus_radius", "радиус ×{0}", "radius ×{0}");
             LocUtil.Set("ui.slot_bonus_duration", "действие ×{0}", "duration ×{0}");

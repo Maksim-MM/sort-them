@@ -431,5 +431,8 @@
   "ui.move_line9": "Lucidiamo i fari…",
   "ui.move_line10": "Contiamo le ruote. Ce n'è una di troppo…",
   "ui.move_line11": "Parcheggiamo l'autobus al terzo tentativo…",
-  "ui.move_line12": "Raccogliamo i bulloni sotto lo scaffale…"
+  "ui.move_line12": "Raccogliamo i bulloni sotto lo scaffale…",
+  "ui.newer_title": "Aggiornamento necessario",
+  "ui.newer_text": "I tuoi progressi sono stati salvati in una versione più recente del gioco e sono al sicuro. Aggiorna il gioco, oppure chiudilo e riaprilo.",
+  "ui.newer_go": "Gioca senza salvare"
 }

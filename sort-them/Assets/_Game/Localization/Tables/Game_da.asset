@@ -1787,6 +1787,19 @@ MonoBehaviour:
     m_Localized: "Samler bolte op under reolen\u2026"
     m_Metadata:
       m_Items: []
+  - m_Id: 41842662037250048
+    m_Localized: "Opdatering kr\xE6ves"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41842662158884864
+    m_Localized: "Dine fremskridt er gemt i en nyere version af spillet og er i sikkerhed.
+      Opdater spillet, eller luk det og \xE5bn det igen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41842662158884865
+    m_Localized: Spil uden at gemme
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -6,5 +6,7 @@ namespace SortThem
         void Stage(byte[] data);
         void Commit();
         void Clear();
+        bool TryLoadBackup(out byte[] data);
+        void StageBackup(byte[] data);
     }
 }

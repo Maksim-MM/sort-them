@@ -426,5 +426,8 @@
   "ui.move_line9": "Kiillotetaan ajovaloja…",
   "ui.move_line10": "Lasketaan renkaita. Yksi liikaa…",
   "ui.move_line11": "Pysäköidään bussia kolmatta kertaa…",
-  "ui.move_line12": "Poimitaan pultteja hyllyn alta…"
+  "ui.move_line12": "Poimitaan pultteja hyllyn alta…",
+  "ui.newer_title": "Päivitys tarvitaan",
+  "ui.newer_text": "Edistymisesi on tallennettu pelin uudemmassa versiossa ja se on tallessa. Päivitä peli tai sulje se ja avaa uudelleen.",
+  "ui.newer_go": "Pelaa tallentamatta"
 }

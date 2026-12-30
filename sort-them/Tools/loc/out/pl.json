@@ -431,5 +431,8 @@
   "ui.move_line9": "Polerujemy reflektory…",
   "ui.move_line10": "Liczymy koła. Jedno za dużo…",
   "ui.move_line11": "Parkujemy autobus za trzecim razem…",
-  "ui.move_line12": "Zbieramy śrubki spod regału…"
+  "ui.move_line12": "Zbieramy śrubki spod regału…",
+  "ui.newer_title": "Potrzebna aktualizacja",
+  "ui.newer_text": "Twój postęp zapisano w nowszej wersji gry i jest bezpieczny. Zaktualizuj grę albo zamknij ją i otwórz ponownie.",
+  "ui.newer_go": "Graj bez zapisywania"
 }

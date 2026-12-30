@@ -426,5 +426,8 @@
   "ui.move_line9": "Putsar strålkastarna…",
   "ui.move_line10": "Räknar hjulen. Ett för mycket…",
   "ui.move_line11": "Parkerar bussen på tredje försöket…",
-  "ui.move_line12": "Plockar skruvar under hyllan…"
+  "ui.move_line12": "Plockar skruvar under hyllan…",
+  "ui.newer_title": "Uppdatering krävs",
+  "ui.newer_text": "Dina framsteg är sparade i en nyare version av spelet och är i säkerhet. Uppdatera spelet, eller stäng det och öppna det igen.",
+  "ui.newer_go": "Spela utan att spara"
 }

@@ -426,5 +426,8 @@
   "ui.move_line9": "Pudser forlygterne…",
   "ui.move_line10": "Tæller hjulene. Der er et for meget…",
   "ui.move_line11": "Parkerer bussen i tredje forsøg…",
-  "ui.move_line12": "Samler bolte op under reolen…"
+  "ui.move_line12": "Samler bolte op under reolen…",
+  "ui.newer_title": "Opdatering kræves",
+  "ui.newer_text": "Dine fremskridt er gemt i en nyere version af spillet og er i sikkerhed. Opdater spillet, eller luk det og åbn det igen.",
+  "ui.newer_go": "Spil uden at gemme"
 }

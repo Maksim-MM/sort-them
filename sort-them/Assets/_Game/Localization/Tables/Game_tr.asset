@@ -1795,6 +1795,19 @@ MonoBehaviour:
     m_Localized: "Raf\u0131n alt\u0131ndaki c\u0131vatalar\u0131 topluyoruz\u2026"
     m_Metadata:
       m_Items: []
+  - m_Id: 41842662037250048
+    m_Localized: "G\xFCncelleme gerekli"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41842662158884864
+    m_Localized: "\u0130lerlemen oyunun daha yeni bir s\xFCr\xFCm\xFCnde kaydedildi
+      ve g\xFCvende. Oyunu g\xFCncelle ya da kapat\u0131p yeniden a\xE7."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41842662158884865
+    m_Localized: Kaydetmeden oyna
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

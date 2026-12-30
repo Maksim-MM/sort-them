@@ -1,17 +1,11 @@
 using System;
-using System.Collections.Generic;
-using System.IO;
 using UnityEngine;
 
 namespace SortThem
 {
     public class SaveService
     {
-        const int Magic = 0x53545331;
-        const int Version = 2;
-        const byte LayoutRev = 3;
         const int RefundDoneFlag = 4;
-        const float PosScale = 200f;
 
         readonly GameManager _gm;
         readonly ISaveStorage _storage;
@@ -23,6 +17,7 @@ namespace SortThem
 
         public event Action<string> Saved;
         public DateTime LastSaveTime { get; private set; }
+        public bool NewerSave { get; private set; }
 
         public SaveService(GameManager gm, ISaveStorage storage)
         {
@@ -81,7 +76,7 @@ namespace SortThem
 
         void Write(string reason, bool force)
         {
-            if (!_gm.Ready || _gm.Shuffling) return;
+            if (!_gm.Ready || _gm.Shuffling || NewerSave) return;
             try
             {
                 var data = Serialize();
@@ -125,6 +120,7 @@ namespace SortThem
 
         public void ClearSave()
         {
+            if (NewerSave) return;
             _storage.Clear();
             _staged = null;
             _requested = null;
@@ -133,179 +129,116 @@ namespace SortThem
 
         public bool Load()
         {
-            if (!_storage.TryLoad(out var data)) return false;
             try
             {
-                return Deserialize(data);
+                var status = SaveData.Choose(_storage, _gm.Cars.Count, out var save);
+                NewerSave = status == SaveStatus.Newer;
+                if (NewerSave) Debug.LogWarning("SortThem: save was written by a newer build, saving is off");
+                if (status != SaveStatus.Ok) return false;
+                Apply(save);
+                return true;
             }
             catch (Exception e)
             {
                 Debug.LogError("SortThem: load failed: " + e);
+                if (_storage.TryLoad(out var data)) _storage.StageBackup(data);
                 return false;
             }
         }
 
         byte[] Serialize()
         {
-            using var ms = new MemoryStream(_gm.Cars.Count * 12 + 256);
-            using var w = new BinaryWriter(ms);
-            w.Write(Magic);
-            w.Write(Version);
-            w.Write(_gm.Economy.Balance);
-            w.Write(_gm.CollectiblesMask);
-            w.Write(_gm.Crates);
+            var save = new SaveData
+            {
+                Balance = _gm.Economy.Balance,
+                CollectiblesMask = _gm.CollectiblesMask,
+                Crates = _gm.Crates,
+                Flags = (byte)((_gm.RegisterPaid ? 1 : 0) | (_gm.TutorialDone ? 2 : 0) | (_gm.RefundSpins > 0 ? 0 : RefundDoneFlag)),
+                Bombs = (byte)Mathf.Min(255, _gm.PendingBombs),
+                BlueprintsMask = _gm.BlueprintsMask,
+                BombsDrawn = (byte)Mathf.Min(255, _gm.BombsDrawn),
+            };
             var specials = _gm.Catalog != null ? _gm.Catalog.Specials : null;
-            w.Write((byte)(specials != null ? specials.Length : 0));
-            if (specials != null) foreach (var sp in specials) w.Write((byte)Mathf.Clamp(_gm.SpecialLevel(sp != null ? sp.Car : null), 0, 255));
+            if (specials != null)
+            {
+                save.SpecialLevels = new byte[specials.Length];
+                for (int i = 0; i < specials.Length; i++) save.SpecialLevels[i] = (byte)Mathf.Clamp(_gm.SpecialLevel(specials[i] != null ? specials[i].Car : null), 0, 255);
+            }
 
             var upgrades = _gm.Upgrades.All;
-            w.Write((byte)upgrades.Count);
-            foreach (var u in upgrades)
-            {
-                w.Write((byte)u.Kind);
-                w.Write((byte)_gm.Upgrades.Level(u));
-            }
+            save.Upgrades = new (byte, byte)[upgrades.Count];
+            for (int i = 0; i < upgrades.Count; i++) save.Upgrades[i] = ((byte)upgrades[i].Kind, (byte)_gm.Upgrades.Level(upgrades[i]));
 
             var inv = _gm.Inventory;
-            w.Write((byte)(inv != null ? inv.Items.Count : 0));
-            if (inv != null) foreach (var car in inv.Items) w.Write((ushort)car.InstanceId);
-            w.Write((byte)(inv != null ? inv.ActiveIndex : 0));
-
-            w.Write(_gm.Cars.Count);
-            foreach (var car in _gm.Cars)
+            if (inv != null)
             {
-                w.Write((byte)car.State);
-                switch (car.State)
-                {
-                    case CarState.Placed:
-                        w.Write((ushort)(car.Shelf != null ? car.Shelf.ShelfId : 0));
-                        w.Write((byte)car.SlotIndex);
-                        break;
-                    case CarState.Loose:
-                        var p = car.transform.position;
-                        var q = car.transform.rotation;
-                        w.Write(Q16(p.x));
-                        w.Write(Q16(p.y));
-                        w.Write(Q16(p.z));
-                        w.Write(Q8(q.x));
-                        w.Write(Q8(q.y));
-                        w.Write(Q8(q.z));
-                        w.Write(Q8(q.w));
-                        break;
-                }
-            }
-            w.Write((byte)((_gm.RegisterPaid ? 1 : 0) | (_gm.TutorialDone ? 2 : 0) | (_gm.RefundSpins > 0 ? 0 : RefundDoneFlag)));
-            w.Write((byte)Mathf.Min(255, _gm.PendingBombs));
-            w.Write(_gm.BlueprintsMask);
-#if UNITY_WEBGL
-            w.Write((ushort)_gm.GiftClaimed.Count);
-            foreach (int id in _gm.GiftClaimed) w.Write((ushort)id);
-#endif
-            w.Write((byte)Mathf.Min(255, _gm.BombsDrawn));
-            w.Write(LayoutRev);
-            w.Flush();
-            return ms.ToArray();
-        }
-
-        bool Deserialize(byte[] data)
-        {
-            using var ms = new MemoryStream(data);
-            using var r = new BinaryReader(ms);
-            if (r.ReadInt32() != Magic) return false;
-            int version = r.ReadInt32();
-            if (version != Version) return false;
-            float balance = r.ReadSingle();
-            long collectiblesMask = r.ReadInt64();
-            int crates = r.ReadInt32();
-            int specialCount = r.ReadByte();
-            var specials = _gm.Catalog != null ? _gm.Catalog.Specials : null;
-            for (int i = 0; i < specialCount; i++)
-            {
-                int level = r.ReadByte();
-                if (specials != null && i < specials.Length && specials[i] != null) _gm.SetSpecialLevel(specials[i].Car, level);
+                save.Inventory = new ushort[inv.Items.Count];
+                for (int i = 0; i < inv.Items.Count; i++) save.Inventory[i] = (ushort)inv.Items[i].InstanceId;
+                save.ActiveIndex = (byte)inv.ActiveIndex;
             }
 
-            int upgradeCount = r.ReadByte();
-            for (int i = 0; i < upgradeCount; i++)
-            {
-                var kind = (UpgradeKind)r.ReadByte();
-                int level = r.ReadByte();
-                _gm.Upgrades.SetLevel(kind, level);
-            }
-
-            int invCount = r.ReadByte();
-            var invIds = new int[invCount];
-            for (int i = 0; i < invCount; i++) invIds[i] = r.ReadUInt16();
-            int activeIndex = r.ReadByte();
-
-            int carCount = r.ReadInt32();
-            if (carCount != _gm.Cars.Count)
-            {
-                Debug.LogWarning("SortThem: save car count mismatch, ignoring save");
-                return false;
-            }
-
-            var shelves = _gm.Shelves;
-            var loose = new List<(CarInstance car, Vector3 p, Quaternion q)>();
-            for (int i = 0; i < carCount; i++)
+            save.Cars = new CarRecord[_gm.Cars.Count];
+            for (int i = 0; i < save.Cars.Length; i++)
             {
                 var car = _gm.Cars[i];
-                var state = (CarState)r.ReadByte();
-                switch (state)
-                {
-                    case CarState.Placed:
-                    {
-                        int shelfId = r.ReadUInt16();
-                        int slot = r.ReadByte();
-                        if (shelfId >= 0 && shelfId < shelves.Count)
-                        {
-                            var shelf = shelves[shelfId];
-                            if (!shelf.TryPlace(car, slot, false))
-                            {
-                                int free = shelf.Accepts(car.Data) ? shelf.FirstFreeSlot() : -1;
-                                if (free < 0 || !shelf.TryPlace(car, free, false)) Unstick(car);
-                            }
-                        }
-                        else Unstick(car);
-                        break;
-                    }
-                    case CarState.Loose:
-                    {
-                        var p = new Vector3(D16(r.ReadInt16()), D16(r.ReadInt16()), D16(r.ReadInt16()));
-                        var q = new Quaternion(D8(r.ReadSByte()), D8(r.ReadSByte()), D8(r.ReadSByte()), D8(r.ReadSByte()));
-                        if (q.x == 0f && q.y == 0f && q.z == 0f && q.w == 0f) q = Quaternion.identity;
-                        q.Normalize();
-                        loose.Add((car, p, q));
-                        break;
-                    }
-                    case CarState.Held:
-                        car.SetHeld();
-                        break;
-                }
+                save.Cars[i] = car.State == CarState.Loose
+                    ? SaveData.Loose(car.transform.position, car.transform.rotation)
+                    : new CarRecord { State = car.State, Shelf = (ushort)(car.Shelf != null ? car.Shelf.ShelfId : 0), Slot = (byte)car.SlotIndex };
             }
 
-            int flags = r.BaseStream.Position < r.BaseStream.Length ? r.ReadByte() : 0;
-            int bombs = r.BaseStream.Position < r.BaseStream.Length ? r.ReadByte() : 0;
-            _gm.ApplyBlueprintsMask(r.BaseStream.Position + 4 <= r.BaseStream.Length ? r.ReadInt32() : 0);
-#if UNITY_WEBGL
-            _gm.GiftClaimed.Clear();
-            int gifts = r.BaseStream.Position + 2 <= r.BaseStream.Length ? r.ReadUInt16() : 0;
-            for (int i = 0; i < gifts && r.BaseStream.Position + 2 <= r.BaseStream.Length; i++) _gm.GiftClaimed.Add(r.ReadUInt16());
-#endif
-            _gm.BombsDrawn = r.BaseStream.Position < r.BaseStream.Length ? r.ReadByte() : 0;
-            int layoutRev = r.BaseStream.Position < r.BaseStream.Length ? r.ReadByte() : 0;
-            foreach (var (car, p, q) in loose)
-                car.SetLoose(layoutRev < 2 ? HallMove.Map(p) : p, layoutRev < 1 && (q * Vector3.up).y < 0f ? q * Quaternion.Euler(0f, 0f, 180f) : q, true);
+            save.Gifts = new ushort[_gm.GiftClaimed.Count];
+            int g = 0;
+            foreach (int id in _gm.GiftClaimed) save.Gifts[g++] = (ushort)id;
+            return save.Write();
+        }
 
-            _gm.MovePending = layoutRev < LayoutRev;
+        void Apply(SaveData save)
+        {
+            var specials = _gm.Catalog != null ? _gm.Catalog.Specials : null;
+            for (int i = 0; i < save.SpecialLevels.Length; i++)
+                if (specials != null && i < specials.Length && specials[i] != null) _gm.SetSpecialLevel(specials[i].Car, save.SpecialLevels[i]);
+            foreach (var (kind, level) in save.Upgrades) _gm.Upgrades.SetLevel((UpgradeKind)kind, level);
+
+            var shelves = _gm.Shelves;
+            for (int i = 0; i < save.Cars.Length; i++)
+            {
+                var car = _gm.Cars[i];
+                var record = save.Cars[i];
+                if (record.State == CarState.Held) car.SetHeld();
+                if (record.State != CarState.Placed) continue;
+                if (record.Shelf < shelves.Count)
+                {
+                    var shelf = shelves[record.Shelf];
+                    if (shelf.TryPlace(car, record.Slot, false)) continue;
+                    int free = shelf.Accepts(car.Data) ? shelf.FirstFreeSlot() : -1;
+                    if (free < 0 || !shelf.TryPlace(car, free, false)) Unstick(car);
+                }
+                else Unstick(car);
+            }
+
+            _gm.ApplyBlueprintsMask(save.BlueprintsMask);
+            _gm.GiftClaimed.Clear();
+            foreach (ushort id in save.Gifts) _gm.GiftClaimed.Add(id);
+            _gm.BombsDrawn = save.BombsDrawn;
+
+            bool map = HallMove.NeedsMap(save);
+            for (int i = 0; i < save.Cars.Length; i++)
+            {
+                if (save.Cars[i].State != CarState.Loose) continue;
+                var p = SaveData.Position(save.Cars[i]);
+                var q = SaveData.Rotation(save.Cars[i]);
+                if (save.Layout < 1 && (q * Vector3.up).y < 0f) q *= Quaternion.Euler(0f, 0f, 180f);
+                _gm.Cars[i].SetLoose(map ? HallMove.Map(p) : p, q, true);
+            }
+            _gm.MovePending = save.Layout < SaveData.LayoutRev;
 
             var inv = _gm.Inventory;
             if (inv != null)
             {
                 inv.Items.Clear();
-                foreach (var id in invIds)
+                foreach (ushort id in save.Inventory)
                 {
-                    if (id < 0 || id >= _gm.Cars.Count) continue;
+                    if (id >= _gm.Cars.Count) continue;
                     var car = _gm.Cars[id];
                     if (inv.Items.Count < inv.Capacity)
                     {
@@ -314,21 +247,20 @@ namespace SortThem
                     }
                     else Unstick(car);
                 }
-                inv.ActiveIndex = Mathf.Clamp(activeIndex, 0, Mathf.Max(0, inv.Items.Count - 1));
+                inv.ActiveIndex = Mathf.Clamp(save.ActiveIndex, 0, Mathf.Max(0, inv.Items.Count - 1));
                 inv.NotifyChanged();
             }
             foreach (var car in _gm.Cars)
                 if (car.State == CarState.Held && (inv == null || !inv.Items.Contains(car))) Unstick(car);
 
-            _gm.Economy.SetBalance(balance);
-            _gm.ApplyCollectiblesMask(collectiblesMask);
-            _gm.SetCrates(crates);
-            _gm.RegisterPaid = (flags & 1) != 0;
-            _gm.TutorialDone = (flags & 2) != 0;
-            _gm.RefundSpins = (flags & RefundDoneFlag) != 0 ? 0 : PriceRefund.Spins(_gm.Upgrades.SlotPrizesWon, _gm.BombsDrawn);
-            _gm.SpawnBombs(bombs);
+            _gm.Economy.SetBalance(save.Balance);
+            _gm.ApplyCollectiblesMask(save.CollectiblesMask);
+            _gm.SetCrates(save.Crates);
+            _gm.RegisterPaid = (save.Flags & 1) != 0;
+            _gm.TutorialDone = (save.Flags & 2) != 0;
+            _gm.RefundSpins = (save.Flags & RefundDoneFlag) != 0 ? 0 : PriceRefund.Spins(_gm.Upgrades.SlotPrizesWon, _gm.BombsDrawn);
+            _gm.SpawnBombs(save.Bombs);
             _gm.UnstuckCars();
-            return true;
         }
 
         void Unstick(CarInstance car)
@@ -336,10 +268,5 @@ namespace SortThem
             var c = _gm.Config.UnstuckCenter;
             car.SetLoose(c + UnityEngine.Random.insideUnitSphere, UnityEngine.Random.rotation, false);
         }
-
-        static short Q16(float v) => (short)Mathf.Clamp(Mathf.RoundToInt(v * PosScale), short.MinValue, short.MaxValue);
-        static float D16(short v) => v / PosScale;
-        static sbyte Q8(float v) => (sbyte)Mathf.Clamp(Mathf.RoundToInt(v * 127f), -127, 127);
-        static float D8(sbyte v) => v / 127f;
     }
 }

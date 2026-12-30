@@ -431,5 +431,8 @@
   "ui.move_line9": "On astique les phares…",
   "ui.move_line10": "On compte les roues. Il y en a une de trop…",
   "ui.move_line11": "On gare le bus au troisième essai…",
-  "ui.move_line12": "On ramasse les boulons sous l'étagère…"
+  "ui.move_line12": "On ramasse les boulons sous l'étagère…",
+  "ui.newer_title": "Mise à jour requise",
+  "ui.newer_text": "Ta progression a été enregistrée dans une version plus récente du jeu et n'est pas perdue. Mets le jeu à jour, ou ferme-le et rouvre-le.",
+  "ui.newer_go": "Jouer sans sauvegarder"
 }

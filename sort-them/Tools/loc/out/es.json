@@ -431,5 +431,8 @@
   "ui.move_line9": "Sacando brillo a los faros…",
   "ui.move_line10": "Contando las ruedas. Sobra una…",
   "ui.move_line11": "Aparcando el autobús al tercer intento…",
-  "ui.move_line12": "Recogiendo tornillos de debajo de la estantería…"
+  "ui.move_line12": "Recogiendo tornillos de debajo de la estantería…",
+  "ui.newer_title": "Hace falta actualizar",
+  "ui.newer_text": "Tu progreso se guardó en una versión más reciente del juego y está a salvo. Actualiza el juego o ciérralo y vuelve a abrirlo.",
+  "ui.newer_go": "Jugar sin guardar"
 }

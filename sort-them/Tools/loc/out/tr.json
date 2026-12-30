@@ -431,5 +431,8 @@
   "ui.move_line9": "Farları parlatıyoruz…",
   "ui.move_line10": "Tekerlekleri sayıyoruz. Bir tane fazla…",
   "ui.move_line11": "Otobüsü üçüncü denemede park ediyoruz…",
-  "ui.move_line12": "Rafın altındaki cıvataları topluyoruz…"
+  "ui.move_line12": "Rafın altındaki cıvataları topluyoruz…",
+  "ui.newer_title": "Güncelleme gerekli",
+  "ui.newer_text": "İlerlemen oyunun daha yeni bir sürümünde kaydedildi ve güvende. Oyunu güncelle ya da kapatıp yeniden aç.",
+  "ui.newer_go": "Kaydetmeden oyna"
 }

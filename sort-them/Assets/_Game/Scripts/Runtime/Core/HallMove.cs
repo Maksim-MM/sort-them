@@ -8,6 +8,8 @@ namespace SortThem
     public static class HallMove
     {
         const float Extra = 1.25f;
+        const float Min = -14f, OldInner = -4f, OldMax = 14f, Inner = -1.5f, Max = 16.5f;
+        const int MovedCars = 20;
         const float FrameBudget = 0.008f;
         const float CastHeight = 8f;
         const float SettleShare = 0.3f;
@@ -35,6 +37,20 @@ namespace SortThem
             return t + Mathf.Lerp(Extra, Extra * 2f, Mathf.InverseLerp(-8.12f, -4.87f, t));
         }
 
+        static bool Within(Vector3 p, float inner, float max) =>
+            p.x > Min && p.z > Min && p.x < max && p.z < max && (p.x < inner || p.z < inner);
+
+        public static bool Inside(Vector3 p) => Within(p, Inner, Max);
+
+        public static bool NeedsMap(SaveData save)
+        {
+            if (save.Layout >= 2) return false;
+            int outside = 0;
+            foreach (var car in save.Cars)
+                if (car.State == CarState.Loose && !Within(SaveData.Position(car), OldInner, OldMax)) outside++;
+            return outside < MovedCars;
+        }
+
         public static Vector3 Map(Vector3 p) => new Vector3(Shift(p.x), p.y, Shift(p.z));
 
         public static IEnumerator Settle(List<CarInstance> cars, GameConfig cfg, Action<float> progress)
@@ -58,7 +74,7 @@ namespace SortThem
                 var p = car.transform.position;
                 var q = car.transform.rotation;
                 var from = p;
-                if (!Rest(car, ref p, ref q) || Through(from, p)) Relocate(car, cfg, rng, out p, out q);
+                if (!Rest(car, ref p, ref q) || Through(from, p) || !Inside(p)) Relocate(car, cfg, rng, out p, out q);
                 car.SetLoose(p, q, true);
                 car.Col.enabled = true;
                 Physics.SyncTransforms();
@@ -148,7 +164,7 @@ namespace SortThem
             var rng = new System.Random(queue.Count);
             foreach (var (car, start) in starts)
             {
-                if (!Through(start, car.transform.position)) continue;
+                if (!Through(start, car.transform.position) && Inside(car.transform.position)) continue;
                 car.Col.enabled = false;
                 Relocate(car, cfg, rng, out var p, out var q);
                 car.SetLoose(p, q, true);

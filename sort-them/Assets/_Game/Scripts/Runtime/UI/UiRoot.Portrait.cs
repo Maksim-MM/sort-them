@@ -355,6 +355,9 @@ namespace SortThem
             Stretch(_moveText.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(pad, pad + barH + 20f + moveLineH), new Vector2(-pad, pad + barH + 20f + moveLineH + moveTextH));
             FitWindow(_move, pad * 2f + barH + 20f + moveLineH + moveTextH, false, _moveButtons[0]);
 
+            Stretch(_newerText.rectTransform, Vector2.zero, Vector2.one, new Vector2(pad, pad), new Vector2(-pad, -pad));
+            FitWindow(_newer, pad * 2f + moveTextH, false, _newerButtons[0]);
+
             var question = _confirm.Find("Screen/Fill/Text").GetComponent<TMP_Text>();
             Stretch(question.rectTransform, Vector2.zero, Vector2.one, new Vector2(pad, pad), new Vector2(-pad, -pad));
             FitText(question, 26f, 18f, true, question.fontStyle);

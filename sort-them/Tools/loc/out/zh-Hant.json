@@ -426,5 +426,8 @@
   "ui.move_line9": "正在擦車燈…",
   "ui.move_line10": "正在數輪子，多了一個…",
   "ui.move_line11": "第三次嘗試停好公車…",
-  "ui.move_line12": "正在撿貨架下的螺絲…"
+  "ui.move_line12": "正在撿貨架下的螺絲…",
+  "ui.newer_title": "需要更新",
+  "ui.newer_text": "你的進度已在較新版本的遊戲中儲存，不會遺失。請更新遊戲，或關閉後重新開啟。",
+  "ui.newer_go": "不存檔繼續玩"
 }
